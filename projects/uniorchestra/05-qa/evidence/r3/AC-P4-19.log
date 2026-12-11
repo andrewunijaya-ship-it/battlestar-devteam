@@ -1,0 +1,14 @@
+AC: AC-P4-19
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%219?level=2 /jobs/acme%2Fpayments%23mr%219?level=3
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%219?level=2 -> 200 (11476 bytes)
+[body] /title="[0-9a-f]{10}"/ -> found
+$ GET /jobs/acme%2Fpayments%23mr%219?level=3 -> 200 (12962 bytes)
+[body] 'coder_round' -> found
+[gap] uniorchestra/templates/*.html :: /artifact/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

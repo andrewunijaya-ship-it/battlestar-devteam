@@ -1,0 +1,14 @@
+AC: AC-P2-06
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p2_06_independence_degraded
+
+--- output ---
+MODEL_PAIR_KEYS: ['arbiter', 'architecture', 'coder', 'correctness', 'security']
+strict with duplicate ids -> IndependenceError: duplicate model ids in model_pair: deepseek-flash
+degraded with duplicate ids -> {'independence': 'degraded', 'duplicate': ['deepseek-flash']}
+CONFIRMED: duplicates are labelled, not refused, in degraded mode (D9)
+[exit 0]
+
+--- verdict ---
+PASS

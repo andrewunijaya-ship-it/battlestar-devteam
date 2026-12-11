@@ -1,0 +1,45 @@
+TC-019 — QA: grade the delivered scope against the matrix (three clean runs)
+
+WHERE TO WORK
+- Your directory: projects/uniorchestra/05-qa/ (harness, evidence, reports). Nothing else.
+- Target: C:\Users\Admin\work\uniorchestra @ HEAD of `main` (record the sha you tested).
+  Read-only; do not edit the product repo, do not push, do not open branches.
+- Inputs: `01-spec/acceptance-matrix.md` (114 rows), `01-spec/uniorchestra-spec.en.md`,
+  `00-brief/gap-register.md`, `04-cr/` reports.
+
+LEADER RULING D13 (binding, written because it changes what "pass" can mean)
+Sign-off scope is the **delivered scope**: the rows the matrix marks `IMPLEMENTED` (45) or
+`PARTIAL` (22) = 67 rows. The 47 `NOT_IMPLEMENTED` rows are **open scope**: they are graded `OPEN`,
+never `PASS`, never `FAIL`, and they stay listed in the final report. QA must not widen or narrow
+this scope on its own; if a row's status is wrong (the code does something the matrix missed, or
+does not do what the matrix claims), report it to [Leader] as a matrix defect instead of grading it.
+
+WHAT TO BUILD / DO
+
+1. `05-qa/harness/` — one executable check per delivered row, each printing
+   `PASS|FAIL|CONDITION|OPEN <AC id> <command> <evidence path>`:
+   - pytest-backed rows: run the named test (`pytest <file>::<test> -q`) and use its exit code;
+   - HTTP rows: start the app on a scratch db/port, drive the route, assert status and body;
+   - CLI rows: run the command and assert output;
+   - inspection-only rows: a check script that greps the exact behaviour and fails loudly with the
+     missing pattern (no manual "looks right").
+   A row whose check cannot be executed on this host is `CONDITION` with the reason.
+
+2. `05-qa/2026-12-10-report-r1.md` (then r2, r3) with:
+   - tested sha, suite count you observed, harness row count (must equal 67 delivered + 47 open = 114);
+   - per-AC table: id, status, evidence (command + path);
+   - totals: PASS / FAIL / CONDITION / OPEN, and the OPEN list naming which are out of delivered scope;
+   - a "gates not run" section stating plainly what this host cannot exercise (GitLab write path,
+     TLS, Postgres concurrency, browser behaviour) — never implied as passed;
+   - three consecutive clean runs require **zero FAIL and zero CONDITION among the 67**, with every
+     run re-executing every check itself.
+
+3. `05-qa/evidence/<run>/` — raw command output per check, so a third party can reproduce without
+   trusting the report.
+
+RULES
+- A skipped or unexecuted check is `CONDITION`, not `PASS`. A flaky check is `FAIL` and stops the run.
+- Do not fix code, do not open issues in the product repo; report findings in your directory.
+- If a blocker is found (a delivered AC actually fails), stop after r1, report it, and do not run
+  r2/r3 pretending it will pass.
+- End with the hand-off: [QA] <verdict> - <pass/fail/condition/open counts>.

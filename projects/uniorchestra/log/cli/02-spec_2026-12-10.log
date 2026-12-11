@@ -1,0 +1,6 @@
+2026-12-10T16:14:37.6303203+08:00 [02-spec] [Spec] Spec ready: projects/uniorchestra/01-spec/uniorchestra-spec.en.md - 114 acceptance criteria, 5 open questions.
+[Spec] Matrix 45 IMPLEMENTED / 22 PARTIAL / 47 NOT_IMPLEMENTED; conflict register C1-C13, 5 OPEN (C2 budget, C4 block order, C7 I18 pair, C12 undefined invariants, C13 transfer cap).
+2026-12-10T16:14:37.6303203+08:00 [02-spec] artifact: projects/uniorchestra/01-spec/
+2026-12-10T16:15:51.6827346+08:00 ["[Spec]"] launched backend=hermes exit=0
+2026-12-10T16:15:51.6827346+08:00 ["[Spec]"] "[Spec]" task done - [Spec] uniorchestra-spec.en.md (373 clauses, §1-§71), 114-AC matrix (45/22/47), C1-C13 register (5 OPEN), glossary - draft for CR/QA, pending 5 owner rulings.
+2026-12-10T16:15:51.7361340+08:00 [02-spec] "[Spec]" task done - [Spec] uniorchestra-spec.en.md (373 clauses, §1-§71), 114-AC matrix (45/22/47), C1-C13 register (5 OPEN), glossary - draft for CR/QA, pending 5 owner rulings.

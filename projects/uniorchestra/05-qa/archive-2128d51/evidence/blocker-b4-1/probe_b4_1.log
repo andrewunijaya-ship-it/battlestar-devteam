@@ -1,0 +1,48 @@
+C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+[
+  {
+    "case": "A: stale team's job iterated first",
+    "stale_job": "job-9b72180e3551",
+    "live_job": "job-a657e9c301f8",
+    "job_iteration_order": [
+      "stale",
+      "live"
+    ],
+    "stale_lease_status": "stale",
+    "live_lease_expires_before": "2026-01-01T13:00:00+00:00",
+    "heartbeat_status": 409,
+    "heartbeat_detail": "team team-b does not hold the stale lease for job-9b72180e3551; holder is team-a",
+    "live_lease_expires_after": "2026-01-01T13:00:00+00:00",
+    "live_lease_extended": false,
+    "stale_lease_unchanged": true,
+    "live_team_last_heartbeat_before": "2026-01-01T12:30:00+00:00",
+    "live_team_last_heartbeat_after": "2026-01-01T12:32:00+00:00",
+    "registration_row_changed": true,
+    "second_heartbeat_status": 409
+  },
+  {
+    "case": "B: live team's job iterated first",
+    "stale_job": "job-db613ed3ade7",
+    "live_job": "job-7c1d89bd44da",
+    "job_iteration_order": [
+      "live",
+      "stale"
+    ],
+    "stale_lease_status": "stale",
+    "live_lease_expires_before": "2026-01-01T13:00:00+00:00",
+    "heartbeat_status": 409,
+    "heartbeat_detail": "team team-b does not hold the stale lease for job-db613ed3ade7; holder is team-a",
+    "live_lease_expires_after": "2026-01-01T13:02:00+00:00",
+    "live_lease_extended": true,
+    "stale_lease_unchanged": true,
+    "live_team_last_heartbeat_before": "2026-01-01T12:30:00+00:00",
+    "live_team_last_heartbeat_after": "2026-01-01T12:32:00+00:00",
+    "registration_row_changed": true,
+    "second_heartbeat_status": 409
+  }
+]
+
+B4-1 reproduced (409 from a foreign team's stale lease): True
+caller's own lease skipped in at least one iteration order: True
+409 response nevertheless changed the caller's registration row: True

@@ -1,0 +1,39 @@
+{
+  "run": "one-ac-p2-17",
+  "build": {
+    "head": "b6e938e29eedbbd05a92478951351aec150fdc94",
+    "head_subject": "2026-12-10T16:53:20+08:00 TC-018G: close CR round-2 blockers and majors",
+    "origin_main": "b6e938e29eedbbd05a92478951351aec150fdc94",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "suite": "395 passed, 1 warning in 36.79s",
+  "suite_exit": 0,
+  "rows": [
+    {
+      "id": "AC-P2-17",
+      "matrix_status": "PARTIAL",
+      "kind": "gap",
+      "status": "PASS",
+      "command": "python -m pytest -q tests/test_team_review_budget.py::test_non_arbiter_cannot_reallocate",
+      "evidence": "one-ac-p2-17/AC-P2-17.log",
+      "failures": [],
+      "defects": []
+    }
+  ],
+  "counts": {
+    "PASS": 1
+  },
+  "delivered_rows": 1,
+  "open_rows": 0,
+  "delivered_pass": 1,
+  "delivered_fail": 0,
+  "delivered_condition": 0,
+  "defects": [],
+  "matrix_status_counts": {
+    "IMPLEMENTED": 0,
+    "PARTIAL": 1,
+    "NOT_IMPLEMENTED": 0
+  }
+}

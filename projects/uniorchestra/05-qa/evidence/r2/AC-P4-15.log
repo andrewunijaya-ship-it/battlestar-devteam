@@ -1,0 +1,15 @@
+AC: AC-P4-15
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%2121?level=0
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%2121?level=0 -> 200 (7428 bytes)
+[body] '$12.00 / $20.00' -> found
+[present] uniorchestra/views/fold.py :: /def _budget_badge/ -> 1 hit(s)
+          uniorchestra/views/fold.py:162: def _budget_badge(rows: list[dict[str, Any]]) -> str | None:
+[gap] uniorchestra/templates/*.html :: /overrun/ -> 0 hit(s) (expect 0)
+[gap] uniorchestra/views/fold.py :: /overrun|realloc_source/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

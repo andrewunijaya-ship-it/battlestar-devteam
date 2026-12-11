@@ -1,0 +1,12 @@
+AC: AC-P3-10
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p3_10_arbiter_inputs
+
+--- output ---
+arbiter.aggregate signature: (reports: 'Iterable[Any]', *, approve_threshold: 'int' = 3, block_on_any: 'bool' = True, block_high_severity: 'bool' = True) -> 'ConflictMatrix'
+CONFIRMED: aggregate(reports, policy flags) only; no diff/prompt input
+[exit 0]
+
+--- verdict ---
+PASS

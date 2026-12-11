@@ -1,0 +1,19 @@
+AC: AC-P3-07
+matrix status: IMPLEMENTED
+check kind: pytest
+command: python -m pytest -q tests/test_team_review_budget.py::test_security_overrun_escalates_and_does_not_downgrade
+
+--- output ---
+$ C:/Users/Admin/work/uniorchestra/.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_team_review_budget.py::test_security_overrun_escalates_and_does_not_downgrade
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.04s
+[exit 0]
+
+--- verdict ---
+PASS

@@ -1,0 +1,14 @@
+AC: AC-P6-01
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p6_01_invariant_registry
+
+--- output ---
+registered: 16
+applicable: ['I-A', 'I-B', 'I-C', 'I-D', 'I-E', 'I-F', 'I-G']
+not applicable: ['L9', 'L10', 'L11', 'I2', 'I3', 'I4', 'I5', 'I9', 'I17']
+CONFIRMED: 16 registered, 7 executable, 9 NOT_APPLICABLE
+[exit 0]
+
+--- verdict ---
+PASS

@@ -1,0 +1,44 @@
+TC-023 — CR round 6: the Phase 2 write path and the reporting CLI
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-10-code-review-r6.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ HEAD of `main`; range `4c68e5b..HEAD`
+  (TC-020 write adapter, TC-021 hello-world job, TC-021F live fixes, TC-022 report/export).
+- Context: r5 approved `4c68e5b` — this range is **unreviewed**. Round 5's verdict does not cover it.
+
+WHY THIS RANGE IS THE RISKIEST SO FAR
+It is the first code that can **modify a real GitLab project**. Everything before it read or simulated.
+
+WHAT TO REVIEW
+
+1. `uniorchestra/gitlab_write.py` — the write path
+   - opt-in enforcement: is the check before every HTTP call, on every method, including any new
+     helper added later? Can a caller reach `_send` around `_project`?
+   - project-id semantics: `ensure_branch(project_id)` takes the GitLab id while
+     `project_write_optin(project_id)` takes the registry row id. Is that ambiguity exploitable
+     (write to the wrong project)? Recommend the smallest rename that removes it.
+   - branch guards: protected list, charset regex, target branch must be default.
+   - write cap: is `_write_count` process-global (shared across writers/tests)? Does it reset per run?
+     Can a long-lived process exhaust it and silently stop writing?
+   - MR reuse: on a duplicate branch/MR, is the returned object the existing one (not a new one)?
+   - token handling: no token in exceptions, decisions, or request logs.
+2. `uniorchestra/jobs/hello_world.py`
+   - marker dedupe by job id: does it parse the file body from the branch (not the default branch)?
+   - can two jobs with different ids collide on one branch name?
+   - does a failed write leave a half-created branch?
+3. `uniorchestra/__main__.py` job path
+   - actor stamping: is it the operator's real identity or a constant?
+   - does the local path write decisions the orca would otherwise write (double rows)?
+4. `uniorchestra/__main__.py` report/export
+   - CSV injection: an `inputs` field beginning `=`, `+`, `-` or `@` must be neutralised in CSV
+     (spreadsheet formula injection). Test it.
+   - JSONL: one object per line, unicode preserved, no wrapping.
+   - date filters: inclusive/exclusive semantics stated; timezone handling consistent (UTC).
+   - `--out` path handling: no traversal surprises, does not overwrite the DB.
+5. Tests: do they prove the **no HTTP call** claim (transport counter), not just an exception?
+
+RULES
+- Same finding format: `file:line — wrong — why — exact fix`, ranked BLOCKER / MAJOR / NIT.
+- Reproduce anything you call a defect, or label it as unverified.
+- Verdict: APPROVED / APPROVED WITH CONDITIONS / CHANGES REQUIRED, with counts, and name the sha.
+- End with `[CR] <verdict> - <counts>`.

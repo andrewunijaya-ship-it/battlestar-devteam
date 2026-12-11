@@ -1,0 +1,4 @@
+# QA evidence is raw command output: it must ship with the report, so the
+# repo-wide `*.log` rule is re-opened for this role directory only.
+!*.log
+__pycache__/

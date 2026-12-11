@@ -1,0 +1,13 @@
+2026-12-10T17:52:07.0642990+08:00 [04-trans-en] [Trans-EN] External EN file ready: projects/uniorchestra/09-trans-en/final-report.en.md - ready for publish.
+[Trans-EN] Rendered 11/11 headings, 4 tables / 26 data rows, 8 numbered risks, 8 decision records - numbers, shas, paths and status words identical to source.
+[Trans-EN] Untranslated by choice: orca, team_patch, team_review, IMPLEMENTED/PARTIAL/NOT_IMPLEMENTED, CHANGES REQUIRED, APPROVED, D13/D14, TC-018I, repo name and commit sha, paths, the phrase "CI is green; waiting for a human to merge", the status word "pending".
+2026-12-10T17:52:07.0642990+08:00 [04-trans-en] artifact: projects/uniorchestra/09-trans-en/final-report.en.md
+2026-12-10T17:52:25.5954700+08:00 ["[Trans-EN]"] launched backend=hermes exit=0
+2026-12-10T17:52:25.5954700+08:00 ["[Trans-EN]"] "[Trans-EN]" task done - [Trans] rendered projects/uniorchestra/09-trans-en/final-report.en.md - complete, structure verified, 4 tables intact.
+2026-12-10T17:52:25.6264886+08:00 [04-trans-en] "[Trans-EN]" task done - [Trans] rendered projects/uniorchestra/09-trans-en/final-report.en.md - complete, structure verified, 4 tables intact.
+2026-12-10T18:18:34.0669501+08:00 [04-trans-en] [Trans-EN] External EN file ready: projects/uniorchestra/09-trans-en/pending-decisions.en.md - ready for publish.
+2026-12-10T18:18:34.0669501+08:00 [04-trans-en] artifact: projects/uniorchestra/09-trans-en/pending-decisions.en.md
+2026-12-10T18:18:36+08:00 [04-trans-en] hub_push: failed (404 /groups/battlestar-devteam/messages) - queued under log/hub/
+2026-12-10T18:18:36+08:00 [04-trans-en] verification: 7 H2 headings, 19 bold lead-ins, P1..P6, option letters a-c, numbers, code spans and answer-format line identical to source; wording pass only.
+2026-12-10T18:18:50.9111395+08:00 ["[Trans-EN]"] launched backend=hermes exit=0
+2026-12-10T18:18:50.9111395+08:00 ["[Trans-EN]"] "[Trans-EN]" task done - [Trans] rendered projects/uniorchestra/09-trans-en/pending-decisions.en.md - complete, structure and all P1..P6 decisions verified identical to source.

@@ -1,0 +1,11 @@
+AC: AC-P2-07
+matrix status: NOT_IMPLEMENTED
+check kind: open
+command: n/a - out of delivered scope (D13)
+
+--- output ---
+NOT_IMPLEMENTED in the acceptance matrix: graded OPEN, never PASS or FAIL.
+Listed in the report's open-scope table; no check is claimed for this row.
+
+--- verdict ---
+OPEN

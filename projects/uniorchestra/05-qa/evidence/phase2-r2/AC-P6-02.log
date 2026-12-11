@@ -1,0 +1,12 @@
+AC: AC-P6-02
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p6_02_class_vocabulary
+
+--- output ---
+CLASSES: ('missing_reference', 'hash_mismatch', 'orphaned_record', 'duplicate_effect', 'stale_state', 'clock_skew')
+CONFIRMED: 6 classes with the renamed vocabulary the matrix states
+[exit 0]
+
+--- verdict ---
+PASS

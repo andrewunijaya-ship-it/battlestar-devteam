@@ -1,0 +1,95 @@
+TC-006 (part A) — team_review core: intake, context isolation, arbiter, budget, feedback
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit to main, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing: Phase-1 app + `uniorchestra/team_patch/` + `uniorchestra/orca/` (175 tests green).
+  Do not modify them; add a new package.
+
+READ FIRST (read-only)
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-006-team-review.md
+- ...\source\Final_2.md  sections 15-23   (boundaries, roles, state machine, artifact contract, budget, feedback, approval)
+- ...\source\Final_3.md  sections 25-34   (prompt contract principles, scoring, arbitration, calibration hooks)
+Do not copy the Chinese text into the repo.
+
+WHAT TO BUILD — new package `uniorchestra/team_review/`, pure library. No model calls, no HTTP.
+
+1. `contract.py`
+   - `HandoffBundle`: handoff_id, job_id, context_bundle {intent_hash, plan_hash, patch_hash,
+     pre_review_report_hash, test_report_hash, docs_patch_hash, lint_report_hash,
+     commit_ref_hash, pr_hash, ci_status_hash, budget_consumed, coder_round}, reason,
+     context_hash (sha256 over the sorted bundle).
+   - `Report` dataclass: report_id, reviewer (correctness|security|architecture|policy),
+     patch_hash, reviewer_model, prompt_version, verdict (approve|request_changes|block),
+     severity (low|medium|high), findings, hash.
+   - `ReviewVerdict`: verdict_id, job_id, patch_hash, aggregate
+     (approve|request_changes|block|escalate), blocking_reasons (max 5), model_pair
+     {coder, correctness, security, architecture, arbiter}, requires_human, reports, hash.
+
+2. `intake.py`
+   - `validate(bundle, current) -> HandoffContext | RejectReport`:
+     required hashes present and matching the current artifacts -> else `stale_input` reject;
+     budget_consumed within the job cap -> else `budget_exceeded`; missing bundle key ->
+     `context_missing`. A rejected handoff never enters review.
+
+3. `context.py` — I16 information isolation
+   - `WHITELISTS` exactly: correctness = intent, plan, patch, test_report;
+     security = intent, patch, lint_report(sast only), dependency_changes;
+     architecture = intent, plan, patch, docs_patch;
+     policy = intent, pr_checklist, plan_target_files, repo_config.
+   - `project_for(reviewer, artifacts)` returns ONLY the allowed keys and replaces the rest
+     with the sentinel `[REDACTED]`; never returns another reviewer's report or the coder's
+     internal decisions (history isolation). A test asserts every reviewer sees no forbidden key
+     and that `LintReport` never reaches correctness, `TestReport` never reaches security.
+
+4. `arbiter.py` — aggregation, rules first
+   - `aggregate(reports, *, approve_threshold=3, block_on_any=True, block_high_severity=True)`
+   - any `block` -> BLOCKED; all `approve` -> APPROVED; >= threshold approve and no
+     `request_changes` with severity high -> APPROVED; equal split with blocks
+     (2 approve / 2 block) -> ESCALATED; anything else -> REQUEST_CHANGES.
+   - `severity=high` on request_changes counts as block when `block_high_severity`.
+   - Return `ConflictMatrix`: per reviewer verdict + severity, and the conflicting pairs.
+
+5. `budget.py`
+   - `ReviewBudget(total_usd)`: 20% of the job cap, split intake 0 / correctness 30 /
+     security 30 / architecture 20 / policy 10 / arbiter 10, reserve 5%.
+   - `charge(reviewer, usd)`: hard cap per reviewer -> `ReviewBudgetError`. Security overrun
+     never downgrades a model: it returns `Escalate(reason="security_budget")`.
+   - `reallocate(from_role, to_role, usd, by="arbiter")`: only the arbiter may move budget;
+     any other caller raises; every move returns a decision dict
+     {from_agent, to_agent, amount, reason} for the decision log.
+
+6. `protocol.py` — feedback loop and round ceiling
+   - `MAX_REVIEW_ROUNDS = 2`: a third review request escalates instead of looping.
+   - `feedback_for(verdict)`: at most 5 blocking reasons, each <= 200 chars, bound to
+     `patch_hash`. Feedback for a different patch_hash raises `StaleInput`.
+   - `adopt_suggested_patch(...)` must REFUSE: a SuggestedPatch is advice only (I17); the coder
+     must regenerate. Provide `is_adoptable()` returning False and a test that adoption raises.
+
+7. `independence.py`
+   - `check_model_pair(models, mode)`: strict -> all five ids distinct or raise
+     `IndependenceError`; degraded -> return `{"independence": "degraded", "duplicate": [...]}`
+     and never claim strict. Default mode is strict.
+
+8. Tests `tests/test_team_review_*.py` (no network)
+   - intake: hash mismatch -> stale_input; missing key -> context_missing; over-budget reject.
+   - context: whitelist exactness per reviewer; [REDACTED] placement; no cross-reviewer leakage.
+   - arbiter: every branch of the rule set, the 2/2 escalation, high-severity equivalence,
+     threshold configurability, conflict matrix contents.
+   - budget: split totals (30/30/20/10/10 within 20%), hard cap enforcement, security overrun
+     escalates and does not downgrade, non-arbiter reallocation refused, realloc decision shape.
+   - protocol: round ceiling, 5-reason cap, 200-char cap, stale feedback rejected,
+     suggested patch not adoptable.
+   - independence: strict raises on duplicates; degraded labels correctly.
+
+RULES
+- English in code and comments; type hints; no new dependencies.
+- Existing 175 tests stay green.
+- Commit message: "TC-006: team_review core (intake, isolation, arbiter, budget, feedback)".
+- `docs/dev-notes-TC-006.md`: AC mapping, ambiguities, what is missing (prompts, model calls,
+  calibration, 2.G rendering), test count.
+- Ambiguity policy: implement the conservative reading and list it; never invent a rule.
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.

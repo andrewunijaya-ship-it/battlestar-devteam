@@ -1,0 +1,43 @@
+TC-044 — CR round 10: the CR r9 fixes (money, persistence, gating, identity, concurrency, imports)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-11-code-review-r10.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ HEAD; range **`9eecd18..HEAD`** (TC-040, TC-041, TC-042,
+  TC-043 — verify the base yourself with `git log --oneline 9eecd18..HEAD` before you start; r9 was
+  reviewed at `9eecd18`).
+- Prior: r9 = 1 BLOCKER / 9 MAJOR / 9 NIT at `9eecd18`.
+
+WHAT TO VERIFY — by reproduction, not by reading the dev notes
+
+1. **B9-1 (was blocker) — money.** Charge must be derived from `usage.prompt_tokens/completion_tokens`
+   through roster rates. Reproduce: run the review path with a stub client returning known usage, assert
+   the charged amount equals `Σ(prompt*in + completion*out)` to the cent, and assert a job budget below
+   that makes `review_budget_exhausted` fire. A payload-supplied `review_cost` must not be the charge.
+2. **M9-1** — with persistence forced to fail, the job escalates (`verdict_not_recorded`) and never
+   reaches `REVIEWING.APPROVED`.
+3. **M9-2** — a job payload setting `review=false` is refused (`review_disable_not_allowed`) and the job
+   escalates; only the operator flag produces `review_skipped`.
+4. **M9-9** — same `(job_id, patch_hash)` twice: one verdict, `review_reused`, zero extra model calls
+   (transport counter), zero extra charge.
+5. **M9-3 / TC-042 — identity.** Two provider names, one endpoint: `provider_count == 1`, `strict` refuses,
+   the note names the endpoint. Two keys on one endpoint must also count as **one**. Two real endpoints
+   with distinct ids must satisfy `strict`. Check the normaliser (`https://API.DeepSeek.com/v1/` equals
+   `https://api.deepseek.com/v1`).
+6. **M9-4 — one alert.** Two concurrent sweeps, separate connections, same 4 h-old verdict: exactly one
+   alert decision and one notifier delivery. Confirm the mechanism is a claim (`UPDATE ... WHERE
+   sla_alerted_at IS NULL RETURNING`), not a re-read.
+7. **M9-5 — fences.** Server-side expiry in SQL + fencing token; after a steal the old owner's write is
+   refused (`StaleFence`) and the new owner's succeeds.
+8. **M9-6 — projections.** The reviewer prompt must be assembled from the projection and the hash must
+   cover what was sent; assert the prompt contains projected fields and none excluded (no other
+   reviewer's verdict, no `issue_body` for the coder role).
+9. **M9-7 — the hash proof executes.** It must run in the hermetic CI step, not be deselected. Confirm by
+   the CI log, not by the marker name.
+10. **TC-043 — import graph.** Every module must import in a fresh subprocess; `grep -rn team_patch
+    uniorchestra/team_review uniorchestra/reliability` must be empty. Reproduce the original failure on
+    `6fbc82d` to prove the new test would have caught it.
+
+RULES
+- Any finding: `file:line — wrong — why — exact fix`, reproduced or labelled unverified.
+- Verdict + counts + reviewed sha; carry-forward table for r9 ids (closed / still open).
+- If everything holds, say APPROVED and stop. End with `[CR] <verdict> - <counts>`.

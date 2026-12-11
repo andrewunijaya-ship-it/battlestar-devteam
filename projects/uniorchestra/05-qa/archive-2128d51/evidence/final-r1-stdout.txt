@@ -1,0 +1,121 @@
+PASS AC-P1-01 python -m pytest -q tests/test_team_patch_engine.py::test_mutated_patch_makes_test_report_stale_and_rolls_back 05-qa/evidence/final-r1/AC-P1-01.log
+OPEN AC-P1-02 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-02.log
+OPEN AC-P1-03 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-03.log
+OPEN AC-P1-04 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-04.log
+PASS AC-P1-05 python -m pytest -q tests/test_team_patch_engine.py::test_fourth_coder_round_goes_to_handoff_never_a_fifth 05-qa/evidence/final-r1/AC-P1-05.log
+PASS AC-P1-06 python -m pytest -q tests/test_team_patch_engine.py::test_reviewer_and_coder_models_must_differ 05-qa/evidence/final-r1/AC-P1-06.log
+PASS AC-P1-07 scripted probe + pattern scan 05-qa/evidence/final-r1/AC-P1-07.log
+OPEN AC-P1-08 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-08.log
+PASS AC-P1-09 python -m pytest -q tests/test_team_patch_engine.py::test_public_api_without_docs_blocks_back_to_editing 05-qa/evidence/final-r1/AC-P1-09.log
+PASS AC-P1-10 python -m pytest -q tests/test_team_patch_engine.py::test_lint_only_runs_from_final_reviewing tests/test_team_patch_engine.py::test_lint_requires_the_stable_patch_digest 05-qa/evidence/final-r1/AC-P1-10.log
+PASS AC-P1-11 python -m pytest -q tests/test_team_patch_engine.py::test_commit_bound_to_a_different_patch_is_refused 05-qa/evidence/final-r1/AC-P1-11.log
+PASS AC-P1-12 python -m pytest -q tests/test_team_patch_engine.py::test_pr_opens_into_awaiting_ci_never_succeeded 05-qa/evidence/final-r1/AC-P1-12.log
+PASS AC-P1-13 scripted probe + pattern scan 05-qa/evidence/final-r1/AC-P1-13.log
+PASS AC-P1-14 python -m pytest -q tests/test_team_patch_engine.py::test_awaiting_ci_does_not_hold_a_worker_slot tests/test_orca_queue.py::test_awaiting_ci_does_not_consume_a_worker_slot 05-qa/evidence/final-r1/AC-P1-14.log
+PASS AC-P1-15 python -m pytest -q tests/test_team_patch_engine.py::test_two_consecutive_failures_poison_the_job 05-qa/evidence/final-r1/AC-P1-15.log
+OPEN AC-P1-16 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-16.log
+PASS AC-P1-17 python -m pytest -q tests/test_views.py::test_loop_count_from_repeated_editing_rows tests/test_why.py::test_full_chain_in_order 05-qa/evidence/final-r1/AC-P1-17.log
+OPEN AC-P1-18 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P1-18.log
+PASS AC-P2-01 GET /jobs/acme%2Fpayments%23mr%2120?level=3 05-qa/evidence/final-r1/AC-P2-01.log
+PASS AC-P2-02 python -m pytest -q tests/test_team_patch_engine.py::test_ci_red_rolls_back_to_editing 05-qa/evidence/final-r1/AC-P2-02.log
+OPEN AC-P2-03 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-03.log
+PASS AC-P2-04 python -m pytest -q tests/test_team_review_intake.py::test_hash_mismatch_is_stale_input tests/test_team_review_intake.py::test_hash_mismatch_on_any_upstream_artifact_is_stale 05-qa/evidence/final-r1/AC-P2-04.log
+PASS AC-P2-05 python -m pytest -q tests/test_team_review_context.py::test_correctness_never_sees_lint_report_but_sees_test_report 05-qa/evidence/final-r1/AC-P2-05.log
+PASS AC-P2-06 python harness/exec_checks.py p2_06_independence_degraded 05-qa/evidence/final-r1/AC-P2-06.log
+OPEN AC-P2-07 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-07.log
+PASS AC-P2-08 python -m pytest -q tests/test_team_review_arbiter.py::test_two_approve_two_blocks_escalates 05-qa/evidence/final-r1/AC-P2-08.log
+PASS AC-P2-09 python -m pytest -q tests/test_team_review_protocol.py::test_third_review_request_escalates 05-qa/evidence/final-r1/AC-P2-09.log
+PASS AC-P2-10 python -m pytest -q tests/test_team_review_budget.py::test_security_overrun_escalates_and_does_not_downgrade 05-qa/evidence/final-r1/AC-P2-10.log
+OPEN AC-P2-11 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-11.log
+PASS AC-P2-12 python -m pytest -q tests/test_orca_wiring.py::test_patch_executor_stops_at_green_ci_without_a_human_merge 05-qa/evidence/final-r1/AC-P2-12.log
+OPEN AC-P2-13 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-13.log
+OPEN AC-P2-14 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-14.log
+OPEN AC-P2-15 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-15.log
+OPEN AC-P2-16 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P2-16.log
+PASS AC-P2-17 python -m pytest -q tests/test_team_review_budget.py::test_non_arbiter_cannot_reallocate 05-qa/evidence/final-r1/AC-P2-17.log
+PASS AC-P2-18 python -m pytest -q tests/test_team_review_protocol.py::test_feedback_caps_reasons_and_characters 05-qa/evidence/final-r1/AC-P2-18.log
+PASS AC-P3-01 python -m pytest -q tests/test_team_review_context.py::test_whitelists_are_exactly_the_contract tests/test_team_review_context.py::test_only_whitelisted_values_survive 05-qa/evidence/final-r1/AC-P3-01.log
+OPEN AC-P3-02 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-02.log
+OPEN AC-P3-03 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-03.log
+PASS AC-P3-04 python harness/exec_checks.py p3_04_prompt_version_aggregation 05-qa/evidence/final-r1/AC-P3-04.log
+OPEN AC-P3-05 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-05.log
+OPEN AC-P3-06 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-06.log
+PASS AC-P3-07 python -m pytest -q tests/test_team_review_budget.py::test_security_overrun_escalates_and_does_not_downgrade 05-qa/evidence/final-r1/AC-P3-07.log
+OPEN AC-P3-08 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-08.log
+PASS AC-P3-09 python -m pytest -q tests/test_team_review_arbiter.py::test_two_approve_two_blocks_escalates tests/test_team_review_arbiter.py::test_three_approve_one_medium_request_changes_approves 05-qa/evidence/final-r1/AC-P3-09.log
+PASS AC-P3-10 python harness/exec_checks.py p3_10_arbiter_inputs 05-qa/evidence/final-r1/AC-P3-10.log
+OPEN AC-P3-11 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-11.log
+PASS AC-P3-12 python -m pytest -q tests/test_team_review_arbiter.py::test_conflict_matrix_contents 05-qa/evidence/final-r1/AC-P3-12.log
+OPEN AC-P3-13 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-13.log
+OPEN AC-P3-14 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-14.log
+OPEN AC-P3-15 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-15.log
+PASS AC-P3-16 python -m pytest -q tests/test_ledger_sampling.py::test_write_plan_persists_the_sampled_rows tests/test_ledger_metrics.py::test_monthly_report_has_strata_false_negatives_and_trend 05-qa/evidence/final-r1/AC-P3-16.log
+PASS AC-P3-17 python -m pytest -q tests/test_ledger_actions.py::test_unconfirmed_action_executes_at_day_seven 05-qa/evidence/final-r1/AC-P3-17.log
+OPEN AC-P3-18 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P3-18.log
+PASS AC-P4-01 python -m pytest -q tests/test_ledger_sampling.py::test_every_stratum_reaches_min_per_stratum 05-qa/evidence/final-r1/AC-P4-01.log
+PASS AC-P4-02 python -m pytest -q tests/test_ledger_store.py::test_store_exposes_no_update_or_delete_path tests/test_ledger_store.py::test_sample_dataclass_is_frozen tests/test_ledger_store.py::test_correction_appends_a_superseding_row 05-qa/evidence/final-r1/AC-P4-02.log
+PASS AC-P4-03 python -m pytest -q tests/test_ledger_queries.py::test_forward_query_returns_the_full_calibration_state 05-qa/evidence/final-r1/AC-P4-03.log
+PASS AC-P4-04 python -m pytest -q tests/test_ledger_metrics.py::test_recompute_matches_stored_formula_version 05-qa/evidence/final-r1/AC-P4-04.log
+PASS AC-P4-05 python -m pytest -q tests/test_ledger_metrics.py::test_hand_computed_agreement_and_weighted_false_negative 05-qa/evidence/final-r1/AC-P4-05.log
+PASS AC-P4-06 python -m pytest -q tests/test_ledger_actions.py::test_action_without_evidence_is_refused 05-qa/evidence/final-r1/AC-P4-06.log
+PASS AC-P4-07 python -m pytest -q tests/test_ledger_actions.py::test_unconfirmed_action_executes_at_day_seven 05-qa/evidence/final-r1/AC-P4-07.log
+PASS AC-P4-08 python -m pytest -q tests/test_ledger_actions.py::test_thirty_days_without_improvement_rolls_back tests/test_ledger_actions.py::test_two_rollbacks_in_a_row_pause_auto_adjust 05-qa/evidence/final-r1/AC-P4-08.log
+PASS AC-P4-09 python -m pytest -q tests/test_ledger_sampling.py::test_incidents_are_sampled_100_percent_and_do_not_consume_quota 05-qa/evidence/final-r1/AC-P4-09.log
+PASS AC-P4-10 python -m pytest -q tests/test_ledger_sampling.py::test_expired_sample_is_redrawn_as_a_new_row tests/test_ledger_sampling.py::test_expire_requires_the_expiry_window 05-qa/evidence/final-r1/AC-P4-10.log
+PASS AC-P4-11 GET /jobs/acme%2Fpayments%23mr%219 /jobs/acme%2Fpayments%23mr%216 05-qa/evidence/final-r1/AC-P4-11.log
+PASS AC-P4-12 GET /jobs 05-qa/evidence/final-r1/AC-P4-12.log
+PASS AC-P4-13 GET /jobs/acme%2Fpayments%23mr%216?level=2 05-qa/evidence/final-r1/AC-P4-13.log
+PASS AC-P4-14 GET /jobs/acme%2Fpayments%23mr%218 05-qa/evidence/final-r1/AC-P4-14.log
+PASS AC-P4-15 GET /jobs/acme%2Fpayments%23mr%2121?level=0 05-qa/evidence/final-r1/AC-P4-15.log
+PASS AC-P4-16 GET /jobs/acme%2Fpayments%23mr%219?level=1 05-qa/evidence/final-r1/AC-P4-16.log
+OPEN AC-P4-17 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P4-17.log
+OPEN AC-P4-18 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P4-18.log
+PASS AC-P4-19 GET /jobs/acme%2Fpayments%23mr%219?level=2 /jobs/acme%2Fpayments%23mr%219?level=3 05-qa/evidence/final-r1/AC-P4-19.log
+PASS AC-P4-20 GET /jobs/acme%2Fpayments%23mr%2120?level=3 05-qa/evidence/final-r1/AC-P4-20.log
+PASS AC-P5-01 python -m pytest -q tests/test_ledger_queries.py::test_forward_query_returns_the_full_calibration_state 05-qa/evidence/final-r1/AC-P5-01.log
+PASS AC-P5-02 python -m pytest -q tests/test_ledger_queries.py::test_reverse_query_returns_samples_and_decisions 05-qa/evidence/final-r1/AC-P5-02.log
+PASS AC-P5-03 python -m pytest -q tests/test_ledger_queries.py::test_chain_query_returns_decisions_and_calibration 05-qa/evidence/final-r1/AC-P5-03.log
+PASS AC-P5-04 python -m pytest -q tests/test_ledger_queries.py::test_query_plans_do_not_scan_ledger_tables 05-qa/evidence/final-r1/AC-P5-04.log
+PASS AC-P5-05 python -m pytest -q tests/test_ledger_store.py::test_sample_requires_a_verdict_id tests/test_ledger_store.py::test_blind_review_requires_an_existing_sample tests/test_ledger_store.py::test_comparison_requires_a_blind_review tests/test_ledger_queries.py::test_missing_tenant_is_refused 05-qa/evidence/final-r1/AC-P5-05.log
+PASS AC-P5-06 python -m pytest -q tests/test_recon_alerts.py::test_repeat_run_updates_occurrences_instead_of_opening_a_second_alert 05-qa/evidence/final-r1/AC-P5-06.log
+PASS AC-P5-07 python -m pytest -q tests/test_ledger_queries.py::test_missing_tenant_is_refused tests/test_ledger_store.py::test_tenant_isolation_on_reads 05-qa/evidence/final-r1/AC-P5-07.log
+OPEN AC-P5-08 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-08.log
+OPEN AC-P5-09 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-09.log
+OPEN AC-P5-10 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-10.log
+OPEN AC-P5-11 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-11.log
+PASS AC-P5-12 GET /jobs 05-qa/evidence/final-r1/AC-P5-12.log
+PASS AC-P5-13 GET /jobs/acme%2Fpayments%23mr%2120 05-qa/evidence/final-r1/AC-P5-13.log
+OPEN AC-P5-14 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-14.log
+OPEN AC-P5-15 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-15.log
+OPEN AC-P5-16 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-16.log
+OPEN AC-P5-17 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-17.log
+OPEN AC-P5-18 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-18.log
+PASS AC-P5-19 GET /jobs/acme%2Fpayments%23mr%2120?level=3 05-qa/evidence/final-r1/AC-P5-19.log
+OPEN AC-P5-20 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P5-20.log
+PASS AC-P6-01 python harness/exec_checks.py p6_01_invariant_registry 05-qa/evidence/final-r1/AC-P6-01.log
+PASS AC-P6-02 python harness/exec_checks.py p6_02_class_vocabulary 05-qa/evidence/final-r1/AC-P6-02.log
+PASS AC-P6-03 python harness/exec_checks.py p6_03_severity_vocabulary 05-qa/evidence/final-r1/AC-P6-03.log
+PASS AC-P6-04 python -m pytest -q tests/test_recon_alerts.py::test_repeat_run_updates_occurrences_instead_of_opening_a_second_alert 05-qa/evidence/final-r1/AC-P6-04.log
+PASS AC-P6-05 python -m pytest -q tests/test_recon_alerts.py::test_missing_reference_and_hash_mismatch_refuse_auto_fix tests/test_recon_alerts.py::test_orphaned_record_auto_fix_deletes_the_synthetic_row tests/test_recon_alerts.py::test_duplicate_effect_auto_fix_deletes_the_duplicate 05-qa/evidence/final-r1/AC-P6-05.log
+PASS AC-P6-06 python -m pytest -q tests/test_recon_alerts.py::test_legal_state_machine_path_and_assignment tests/test_recon_alerts.py::test_illegal_transition_jumps_raise 05-qa/evidence/final-r1/AC-P6-06.log
+PASS AC-P6-07 python -m pytest -q tests/test_recon_report.py::test_sla_breach_is_flagged_on_later_run 05-qa/evidence/final-r1/AC-P6-07.log
+PASS AC-P6-08 python -m pytest -q tests/test_recon_alerts.py::test_false_positive_requires_two_confirmations_and_a_reason tests/test_recon_alerts.py::test_false_positive_pattern_suppresses_later_runs 05-qa/evidence/final-r1/AC-P6-08.log
+OPEN AC-P6-09 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-09.log
+OPEN AC-P6-10 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-10.log
+OPEN AC-P6-11 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-11.log
+OPEN AC-P6-12 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-12.log
+OPEN AC-P6-13 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-13.log
+OPEN AC-P6-14 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-14.log
+OPEN AC-P6-15 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-15.log
+OPEN AC-P6-16 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-16.log
+OPEN AC-P6-17 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-17.log
+OPEN AC-P6-18 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-18.log
+OPEN AC-P6-19 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-19.log
+OPEN AC-P6-20 n/a - out of delivered scope (D13) 05-qa/evidence/final-r1/AC-P6-20.log
+
+--- summary ---
+build: 2128d519bb302fb676d2c065b74b1f20f7bd78de  suite: 399 passed, 1 warning in 22.43s
+rows: 114 = 67 delivered + 47 open
+totals: OPEN=47 PASS=67
+delivered: PASS=67 FAIL=0 CONDITION=0
+run verdict: CLEAN

@@ -1,0 +1,17 @@
+row: TC020-W1 (TC-020) - write refusal without opt-in makes zero HTTP calls
+criterion: The hello-world executor on an un-opted project returns failed with reason=not_opted_in, the mock transport counter shows 0 requests, and no decision row is written; the same job succeeds once opted in.
+
+--- output ---
+$ python harness/phase2_checks.py tc020_refusal_zero_calls
+repo: C:\Users\Admin\work\uniorchestra
+status='failed' detail="project acme/payments is not opted in for writes; enable 'allow merge requests' on /projects first"
+decision reasons=['refused']
+transport calls=[]
+decisions in registry before=0 after=0
+control after opt-in: status='done' calls=7
+control reasons=['planning_done', 'rebasing_done', 'pre_review_done', 'pre_review_done', 'testing_done', 'docs_done', 'lint_done', 'branch_created', 'file_written', 'mr_opened', 'commit_done', 'pr_opened']
+CONFIRMED: un-opted project refused with reason=not_opted_in and 0 HTTP calls; same mock/job succeeded after opt-in
+[exit 0]
+
+--- verdict ---
+PASS

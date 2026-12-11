@@ -1,0 +1,54 @@
+TC-018 — code review of the UniOrchestra build (e29cdf8..3906d2a)
+
+WHERE TO WORK
+- Your directory: projects/uniorchestra/04-cr/ (write the report there only).
+- Review target: C:\Users\Admin\work\uniorchestra, branch main, commits e29cdf8..3906d2a.
+  Read-only. Do NOT edit the product repo, do NOT push, do NOT create branches.
+
+READ FIRST
+- projects/uniorchestra/01-spec/uniorchestra-spec.en.md (normative, clause-numbered)
+- projects/uniorchestra/01-spec/acceptance-matrix.md (114 rows; 45 IMPLEMENTED / 22 PARTIAL / 47 NOT_IMPLEMENTED)
+- projects/uniorchestra/00-brief/gap-register.md (G-01…G-26)
+- projects/uniorchestra/00-brief/decisions-2026-12-10.md and decisions-owner-2026-12-10.md (D1-D12)
+
+WHAT TO PRODUCE
+`04-cr/2026-12-10-code-review.md` with:
+1. Scope: commits reviewed, file count, lines, test count (run the suite yourself and report the
+   number you observed, not the number in the dev notes).
+2. Verdict per area: `security`, `error handling`, `concurrency`, `data integrity`,
+   `spec conformance`, `test quality` — each with blockers/majors/nits, each finding as
+   `file:line — what is wrong — why it matters — exact fix`.
+3. Matrix spot-check: pick 10 AC rows marked IMPLEMENTED and verify the named test actually
+   asserts the AC (not just that it exists). Report each as confirmed / overstated, with the
+   test line that proves it.
+4. Gate list: what you could not verify on this host (GitLab write path, TLS, Postgres, browser
+   behaviour) and why. Never imply a gate passed that you did not run.
+
+SPECIFIC THINGS TO LOOK AT (do not limit yourself to these)
+- `uniorchestra/app.py`: no auth on any route; token saved in plaintext; webhook route has no
+  rate limit or replay window; `save_settings` probes then persists — confirm the ordering holds
+  on every exception path.
+- `uniorchestra/decisions.py`: `BEGIN IMMEDIATE` + seq allocation; is the chain safe if two
+  processes write concurrently (SQLite WAL)? State the failure mode honestly.
+- `uniorchestra/orca/server.py`: in-memory state — what happens on restart? Are leases lost while
+  jobs are in flight? Is `/orca/jobs` idempotent for a repeated enqueue?
+- `uniorchestra/agent.py`: does a failing executor leave the job leased until TTL? Does the agent
+  retry or spin?
+- `uniorchestra/poller.py`: cursor advancement on partial pages; 429 handling; does a renamed
+  project break the path lookup?
+- `uniorchestra/ledger/*`: can a caller mutate a sample through the store API? Is `formula_version`
+  enforced on recompute?
+- `uniorchestra/recon/*`: are NOT_APPLICABLE invariants visible in the run output (they should be),
+  and can the auto-fix whitelist be bypassed?
+- SQL: any string interpolation into queries (injection), any query without `tenant_id` where the
+  ledger contract requires it.
+
+RULES
+- English. Findings must be evidence-based: quote the line, give the file:line.
+- Do not fix anything. Do not propose a rewrite; propose the smallest correct change.
+- Rank: BLOCKER (must not ship), MAJOR (fix before the next phase), NIT (note only).
+- If you find nothing in an area, say "no findings" and name what you checked.
+- End with the one-line hand-off: [CR] <verdict> - <blockers/majors/nits counts>.
+
+DONE WHEN
+- The report exists with a clear verdict: APPROVED / APPROVED WITH CONDITIONS / CHANGES REQUIRED.

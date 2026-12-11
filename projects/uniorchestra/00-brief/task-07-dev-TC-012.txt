@@ -1,0 +1,65 @@
+TC-012 — Token scope diagnostics: make a 403 actionable, don't dead-end the link
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit to main, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-012-token-scope-diagnostics.md
+- Current code: `uniorchestra/gitlab.py`, `uniorchestra/projects.py`,
+  `uniorchestra/app.py` (route `/settings/gitlab`), `uniorchestra/settings_store.py`,
+  tests `tests/test_projects.py`, `tests/test_settings.py`.
+
+THE FAILURE, AS OBSERVED (real, against https://gitlab.com)
+A fine-grained personal access token was pasted. The app calls `GET /api/v4/user` first and got
+`403 insufficient_granular_scope`. GitLab requires the **User: Read** permission on a fine-grained
+token for that endpoint; a classic token needs `read_api` (or `api`). The token was valid — the
+permission was missing — and the app dead-ended with a raw GitLab error string.
+
+WHAT TO CHANGE
+
+1. `gitlab.py`
+   - Add `TokenScopeError(GitLabError)` carrying `required: list[str]`, `host`, `status`.
+   - In `current_user()`: on 403 with body code `insufficient_granular_scope` OR `insufficient_scope`,
+     call `GET /personal_access_tokens/self` and return that identity
+     (username from `user.username`/`user_id` when present, plus `scopes` and `expires_at`) with
+     `grant="fine_grained"`. If the self call also fails, raise `TokenScopeError` naming
+     `User: Read` and the classic alternative (`read_api`).
+   - Never include the token in an exception message, a log line, or a decision input.
+
+2. `projects.py::link_account`
+   - Accept the self-endpoint identity path: link the account, then import projects with whatever
+     the token can read. If `/projects` itself is refused, link nothing and raise
+     `TokenScopeError` naming `Project: Read`.
+   - Record `account_linked_partial` (not `account_linked`) when the link came from the self
+     endpoint instead of `/user`, with the scopes found.
+   - Do not persist a token that failed both probes: `link_account` must not leave a partially
+     linked account row behind on failure (no account row, no project rows).
+
+3. `app.py::save_settings`
+   - Validation order: probe FIRST, persist SECOND. Today the token is saved before validation,
+     which left a bad token in settings. If the probe raises `TokenScopeError`, keep the previous
+     token untouched and return a 400 whose message names the fix:
+     "This token cannot read its own user. Add **User: Read** to the fine-grained token, or use a
+     classic token with **read_api**."
+   - Keep the raw GitLab text out of the user-facing message (log it server-side only, no token).
+
+4. Tests `tests/test_token_scopes.py` (httpx.MockTransport, no network)
+   - `/user` 403 granular + `/personal_access_tokens/self` 200 -> account linked, projects
+     imported, decision `account_linked_partial`.
+   - `/user` 403 granular + self 403 -> TokenScopeError; no account row; previous token unchanged;
+     message names `User: Read` and `read_api`.
+   - `/user` 200 + `/projects` 403 -> TokenScopeError naming `Project: Read`; no partial rows.
+   - Assert the token string never appears in the response body, decision inputs, or any
+     `inputs` JSON in the database.
+   - Existing 175 tests stay green.
+
+RULES
+- Do not change the happy path behaviour for classic `read_api` tokens.
+- English only; no new dependencies.
+- Commit message: "TC-012: token scope diagnostics and validation before persistence".
+- `docs/dev-notes-TC-012.md`: what changed, the exact scopes required, test count.
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.

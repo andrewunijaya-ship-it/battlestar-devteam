@@ -1,0 +1,65 @@
+TC-013 — GitLab poller: events without an inbound URL
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing: app + team_patch + orca + team_review (258 tests green). Add; do not rewrite.
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-013-poller.md
+- Code: `uniorchestra/events.py` (payload shape + ingest), `uniorchestra/gitlab.py`,
+  `uniorchestra/projects.py` (active_project_ids), `uniorchestra/db.py` (schema),
+  `uniorchestra/app.py` (webhook route for comparison).
+
+WHY
+The webhook cannot be tested on this host (NAT). Poll the API instead and feed the SAME
+ingest path, so decisions are produced identically whichever transport delivered the event.
+
+WHAT TO BUILD
+
+1. `uniorchestra/poller.py`
+   - `Poller(client, conn)`, method `poll_once(projects=None, now=None) -> PollSummary`.
+   - For each ACTIVE, non-archived project (use `projects.active_project_ids`):
+     - `GET /projects/{id}/merge_requests` params: `state=all`, `updated_after=<cursor>`,
+       `order_by=updated_at`, `sort=asc`, `per_page=100`; follow `x-next-page` until empty.
+     - `GET /projects/{id}/pipelines` with `updated_after`.
+     - `GET /projects/{id}/issues` with `updated_after`, `state=all`.
+   - Convert each object to the webhook payload shape `events.parse` accepts:
+       merge_request -> {"object_kind":"merge_request","user":{...},"project":{"id","path_with_namespace"},
+                          "object_attributes":{"iid","action","state","last_commit":{"id"}}}
+       pipeline      -> {"object_kind":"pipeline", ..., "object_attributes":{"id","status","sha"}}
+       issue         -> {"object_kind":"issue", ..., "object_attributes":{"iid","action","state"}}
+     Action derivation: new object -> "open"/"update"; state!=opened -> "close"/"merge" as appropriate;
+     pipeline status passes through unchanged. Document the derivation in a comment.
+   - UUID: `poll:<kind>:<object_id>:<updated_at>:<state>` — stable, so re-poll dedupes.
+   - Cursor: new table `poll_cursor(project_id, kind, cursor_at, PRIMARY KEY(project_id, kind))`
+     added to `db.SCHEMA` (CREATE TABLE IF NOT EXISTS — existing DBs pick it up on connect).
+     Advance a cursor ONLY after every page of that kind was fetched and ingested.
+     429: read `Retry-After`, stop that kind, do not advance, record a decision
+     `poll_rate_limited` with the wait seconds.
+   - Return `PollSummary(projects, objects_seen, events_stored, duplicates, skipped_inactive,
+     rate_limited)`.
+
+2. CLI in `__main__.py`: `poll` subcommand with `--once`, `--interval SECONDS`,
+   `--project PATH` (repeatable), `--db`.
+
+3. Tests `tests/test_poller.py` (httpx.MockTransport, no sleeps)
+   - MR list across two pages is fully ingested; two-page boundary has no gap.
+   - Second poll with an advanced cursor fetches only newer objects (assert request params).
+   - Re-poll of the same objects stores zero new events (dedupe proves idempotence).
+   - Deactivated project: assert zero HTTP requests for it.
+   - Archived project: also skipped.
+   - 429 with Retry-After: run stops, cursor unchanged, `poll_rate_limited` recorded.
+   - Unknown object shape: skipped, run continues, no exception escapes.
+   - Cursor is per (project, kind): advancing MRs does not skip pipelines.
+
+RULES
+- English only; type hints; no new dependencies; no writes to GitLab.
+- Existing 258 tests stay green.
+- Commit message: "TC-013: GitLab poller with cursor, dedupe and 429 handling".
+- `docs/dev-notes-TC-013.md`: derivation table (API field -> webhook field), cursor rules,
+  what is missing (notes, webhook parity for comments), test count.
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.

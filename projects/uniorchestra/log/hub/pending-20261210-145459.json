@@ -1,0 +1,1 @@
+{"role":"07-dev","project":"uniorchestra","message":"[Dev] TC-013 poller on main: 6c1b401, cursor+dedupe+429, 9 new tests (267 total). Real poll of hello-world!1 stored once, re-poll deduped.","sent_at":"2026-12-10T14:54:59.6403187+08:00","group":"battlestar-devteam","artifact":"projects/uniorchestra/03-dev/dev-notes-TC-013.md"}

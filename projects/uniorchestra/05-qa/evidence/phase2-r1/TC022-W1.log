@@ -1,0 +1,17 @@
+row: TC022-W1 (TC-022) - monthly report on an empty window writes no file
+criterion: `report monthly` on a window with no samples exits 0, prints 'no samples in window' and creates no file; a window with samples writes JSON and the five-line summary.
+
+--- output ---
+$ python harness/phase2_checks.py tc022_monthly_empty_window
+repo: C:\Users\Admin\work\uniorchestra
+empty window: exit=0 stdout='no samples in window'
+empty window: stderr='' file_exists=False
+seeded one calibrated sample at 2024-12-10T03:00:00+00:00
+filled window: exit=0 stdout='samples: 1\nagreement: 1.000\nweighted agreement: 1.000\nfalse negatives: 0\nactions: 0 rollbacks: 0'
+filled window: total_samples=1 keys=['alerts', 'by_reviewer', 'false_negative_section', 'false_negatives', 'formula_version', 'generated_at']...
+filled window: summary lines=5
+CONFIRMED: empty window: exit 0, 'no samples in window', no file; same command with samples writes JSON + 5-line summary
+[exit 0]
+
+--- verdict ---
+PASS

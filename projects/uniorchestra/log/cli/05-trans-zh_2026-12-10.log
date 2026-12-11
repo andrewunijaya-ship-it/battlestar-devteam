@@ -1,0 +1,13 @@
+2026-12-10T17:51:51.8611355+08:00 [05-trans-zh] [Trans-ZH] ZH localized file ready: projects/uniorchestra/10-trans-zh/final-report.zh.md. EN hand-off note attached.
+[Trans-ZH] Rendered 11/11 headings, 4 tables / 26 data rows, 8 risk items, 8 bullets - numbers, shas, paths and status words byte-identical.
+[Trans-ZH] Untranslated by choice: identifiers and states (orca, team_patch, team_review, IMPLEMENTED/PARTIAL/NOT_IMPLEMENTED, PASSED/OPEN, D13/D14, TC-018I), repo and commit sha, the quoted stuck reason.
+2026-12-10T17:51:51.8611355+08:00 [05-trans-zh] artifact: projects/uniorchestra/10-trans-zh/final-report.zh.md
+2026-12-10T17:52:11.5588789+08:00 ["[Trans-ZH]"] launched backend=hermes exit=0
+2026-12-10T17:52:11.5588789+08:00 ["[Trans-ZH]"] "[Trans-ZH]" task done - [Trans] rendered projects/uniorchestra/10-trans-zh/final-report.zh.md - complete, structure verified, 4 tables intact.
+2026-12-10T17:52:11.5905046+08:00 [05-trans-zh] "[Trans-ZH]" task done - [Trans] rendered projects/uniorchestra/10-trans-zh/final-report.zh.md - complete, structure verified, 4 tables intact.
+2026-12-10T18:18:33.0584494+08:00 [05-trans-zh] [Trans-ZH] ZH localized file ready: projects/uniorchestra/10-trans-zh/pending-decisions.zh.md. EN hand-off note attached.
+[Trans-ZH] EN hand-off: 7 headings, items P1-P6, 20 option letters and 8 code spans identical to source; ids, numbers and recommendations unchanged; risk wording not softened.
+2026-12-10T18:18:33.0584494+08:00 [05-trans-zh] artifact: projects/uniorchestra/10-trans-zh/pending-decisions.zh.md
+2026-12-10T18:18:41.2431106+08:00 [05-trans-zh] [Trans] rendered projects/uniorchestra/10-trans-zh/pending-decisions.zh.md - complete, 7 headings / items P1-P6 / 20 option letters / 8 code spans verified identical; hub_push: failed (404, queued).
+2026-12-10T18:18:58.9934897+08:00 ["[Trans-ZH]"] launched backend=hermes exit=0
+2026-12-10T18:18:58.9934897+08:00 ["[Trans-ZH]"] "[Trans-ZH]" task done - [Trans] rendered projects/uniorchestra/10-trans-zh/pending-decisions.zh.md - complete, structure/ids/numbers verified, hub push queued (404).

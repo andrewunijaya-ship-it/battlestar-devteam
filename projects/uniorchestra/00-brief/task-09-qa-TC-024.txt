@@ -1,0 +1,36 @@
+TC-024 — QA: three clean runs on the Phase 2 head
+
+WHERE TO WORK
+- Your directory: projects/uniorchestra/05-qa/. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ HEAD of `main` (record the sha; it is later than
+  `4c68e5b`, so this is a new sign-off, not a re-run of TC-019F).
+- Reuse the harness. If a row's check is now wrong because the code changed (write path, report/export),
+  say which row and why; do not silently relax it.
+
+CONTEXT
+TC-019F signed `4c68e5b`. Since then: TC-020 (write adapter + opt-in), TC-021 (hello-world job),
+TC-021F (live defect fixes), TC-022 (monthly report + export), TC-023F and TC-023G (write-path
+blockers). **CR round 8 APPROVED the code at `72d997a` (0 blocker / 0 major / 2 nits)**; the current
+head adds one docs-only commit (`8479f17`, `docs/dev-notes-TC-023G.md`). Record the sha you test and
+state that delta — do not silently test a different tree than the one CR approved.
+
+WHAT TO DO
+1. Run the harness three times: `2026-12-10-phase2-report-r1|r2|r3.md`, evidence in
+   `evidence/phase2-r1|r2|r3/`.
+2. Extend coverage for the new surface, one row each, with real checks:
+   - write refusal without opt-in (assert zero HTTP calls via the mock transport counter);
+   - branch/file/MR idempotence on re-run (`branch_reused`, `file_unchanged`, `mr_reused`);
+   - one marker line per job id in the produced diff;
+   - `report monthly` on an empty window writes no file and says so;
+   - `export decisions` row count equals the decision table, order by seq, hashes present;
+   - CSV neutralises a formula-leading `inputs` value (if the code does not, that is a FAIL, not a
+     CONDITION).
+3. Keep the D13 rule: grade the 67 delivered rows (plus any row the new cards genuinely close), report
+   the rest OPEN, never PASS on an unexecuted check.
+4. Update `TC-019-report.md`'s successor index — write `TC-024-report.md` — naming the sha, the three
+   runs, and the OPEN list.
+
+RULES
+- A skipped or unexecuted check is CONDITION. A flaky check is FAIL and stops the run.
+- Do not edit the product repo.
+- End with `[QA] <verdict> - <pass/fail/condition/open>`.

@@ -1,0 +1,62 @@
+TC-037 — CR round 9: the Phase 3–5 build (largest range so far)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-11-code-review-r9.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra`, range **`a4f6b83..HEAD`** (record the sha you reviewed).
+- Prior sign-off: CR r8 approved `72d997a`; QA passed `8479f17`. Everything after that is unreviewed:
+  TC-028 (brain roster), TC-029 (reliability), TC-030 (review semantics), TC-031 (decision view),
+  TC-032 (calibration/budget), TC-033 (timeline modes), TC-034 (source adapter), TC-035 (hermetic suite),
+  TC-036 (review wired into the pipeline).
+
+WHY THIS ROUND MATTERS MOST
+This range contains the only code that spends money (model calls), the only code that can write to
+GitLab through a second credential, and the first code that claims a verdict is independent. A defect
+here is not cosmetic.
+
+REVIEW, IN THIS ORDER
+
+1. **TC-036 wiring (engine.py + states)**
+   - Can a job reach `REVIEWING.APPROVED` without a verdict row? Trace every transition.
+   - Is the verdict recorded **before** the state advances (crash between the two must not lose it)?
+   - Re-running the same job: does it produce a second verdict, a second charge, a second sample?
+   - Budget: is the review spend debited from the job's `review` allocation exactly once, and is
+     exhaustion a typed refusal (`review_budget_exhausted`) rather than a silent APPROVED?
+   - `--no-review`: does it record `review_skipped` with a reason, and can that flag be reached in a
+     fleet run where it should not be?
+   - Sampling: is `sha256(job_id) % 100 < 5` deterministic, idempotent across re-runs, and does it
+     sample failures too (or only approvals, which biases calibration)?
+2. **TC-028 models/llm**
+   - Key handling: no key in exceptions/logs/decisions; `LLMConfigError` message safe.
+   - Roster validation: can `strict` be saved with duplicates via the CLI, the page, or a direct settings
+     write? Is the check on every write path?
+   - `roster_hash`: does it cover provider identity, not just model id (a provider swap must move it)?
+   - Temperature: enforced at call time or only at config time?
+3. **TC-029 reliability**
+   - Lock steal: can two holders own one lock after expiry (clock skew, slow query)?
+   - SLA sweep: idempotent across concurrent sweeps (two processes)? Duplicate alerts impossible?
+   - DLQ transition: what happens on the third escalation?
+   - Replay: prove it cannot call a model or GitLab (not just that it didn't in a test).
+4. **TC-030 semantics**
+   - Context isolation: is `issue_body` absent by construction, or filtered by a key list that a new field
+     could bypass?
+   - Rules-first: is the rules decision recorded even when it is a PASS (so "no model call" is auditable)?
+   - Parallel timing test: does it assert the *shape* (no serial loop) or only a wall clock that a fast
+     mock could satisfy serially?
+5. **TC-031/032/033 views**
+   - `override_approve`: server-side refusal on non-escalated and on <50 chars — and is the CSRF check
+     before or after the state check?
+   - Mode C: is the 2 s claim measured server-side with a real 1000-row fixture, and is the statement
+     count actually bounded (no N+1)?
+   - Calibration rail: ids only, no copied decision text.
+6. **TC-034 adapter**
+   - Does the core import any provider module? Is the guard test real (greps shipped code, not tests)?
+   - Parity test: same event, same decision rows, same `why` text — or does it normalise away a real
+     difference?
+7. **TC-035 hermetic**
+   - Does `addopts = -m "not live"` hide anything else? Is the live test's skip reason explicit?
+   - Does the CI hermetic step actually fail on a key-reading test (look for the temporary-test proof)?
+
+OUTPUT
+- `file:line — wrong — why — exact fix`, ranked BLOCKER / MAJOR / NIT, each reproduced or labelled
+  unverified. Carry-forward ids only for earlier findings.
+- Verdict + counts + sha. End with `[CR] <verdict> - <counts>`.

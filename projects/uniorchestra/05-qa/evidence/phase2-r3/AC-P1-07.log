@@ -1,0 +1,15 @@
+AC: AC-P1-07
+matrix status: PARTIAL
+check kind: gap
+command: scripted probe + pattern scan
+
+--- output ---
+[present] uniorchestra/team_patch/engine.py :: /def _on_tests/ -> 1 hit(s)
+          uniorchestra/team_patch/engine.py:400: def _on_tests(self, data: dict[str, Any]) -> dict[str, Any] | None:
+[present] uniorchestra/team_patch/engine.py :: /def _on_ci/ -> 1 hit(s)
+          uniorchestra/team_patch/engine.py:649: def _on_ci(self, data: dict[str, Any]) -> dict[str, Any] | None:
+[gap] uniorchestra/team_patch/*.py :: /action_key/ -> 0 hit(s) (expect 0)
+[gap] uniorchestra/**/*.py :: /ci\.trigger/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

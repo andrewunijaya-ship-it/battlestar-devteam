@@ -1,0 +1,67 @@
+TC-015 — 2.G decision view: Level 0-3 folding + correlation timeline
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing: `uniorchestra/app.py` (dashboard, Jinja templates), `decisions.py` (hash-chained log),
+  `why.py` (summarize + control rows), `orca/server.py` (job decisions), 284 tests green.
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-015-decision-view.md
+- ...\source\Final_4.md §43-§46 (Level 0-3, loop/rollback presentation)
+- ...\source\Final_3.md §33-§34 (review presentation, conflict matrix shape — render only what exists)
+- Existing styles: `uniorchestra/templates/base.html` (use its tokens; do not restyle the app)
+
+WHAT TO BUILD
+
+1. `uniorchestra/views/__init__.py` + `uniorchestra/views/fold.py`
+   - `load_jobs(conn)` -> list of correlations with: project path, subject (if any), current state,
+     last activity, size (row count).
+   - `fold(conn, correlation_id, level=None) -> FoldedJob` with:
+       L0: one line — current_state, age (humanised), loop count, CI wait minutes, budget badge
+           (None when no budget rows exist — do not invent one)
+       L1: ordered sub-state summary, retry/loop counts, stuck reason (reuse `why.summarize`)
+       L2: per-state detail — actor, sha[:10], artifact/evidence hash[:10], reason code
+       L3: raw decision rows (seq, at, stage, reason, inputs JSON)
+   - Default level by status: SUCCEEDED -> 0; FAILED / HANDOFF / ESCALATED / blocked_on_ci -> 1.
+   - `AWAITING_CI` wait = time since the ci_done row; reported as `ci_wait_minutes` and EXCLUDED
+     from `team_minutes` (team time = last team row minus first, minus CI wait if terminal).
+   - Rows with `inputs.confidence == "approximate"` get `approximate=True` at L2.
+
+2. Routes in `app.py` (same app, same templates dir)
+   - `GET /jobs` — table of L0 rows; filters `?state=` and `?project=` (substring, case-insensitive).
+   - `GET /jobs/{correlation_id}` — folded view, `?level=0..3`; unknown correlation -> 404 page.
+   - `GET /timeline/{correlation_id}` — vertical rail of state nodes with time deltas; ORCA rows
+     shown as control markers, visually distinct (e.g. smaller, muted).
+   - Link from the existing dashboard ("Recent decisions") to `/jobs`.
+   - URL-encode correlation ids containing `#` and `!` correctly in links (use `quote`), and make
+     the route accept them as a path segment: test with `haryatimokhtar/x#mr!1` style ids.
+
+3. Templates `templates/jobs.html`, `templates/job_view.html`, `templates/timeline.html`
+   - Server-rendered only. `<details>` may be used for L3. No JS framework, no external assets.
+   - Empty state for zero decisions; a one-line explanation when a job has only control rows.
+
+4. Tests `tests/test_views.py`
+   - folding levels for: SUCCEEDED (default 0), FAILED (1), blocked_on_ci/INTEGRATING.AWAITING_CI (1),
+     a job with only ORCA rows (state QUEUED, L0 line renders).
+   - ci_wait excluded from team_minutes (construct rows with known timestamps).
+   - loop count from repeated CODING.EDITING rows.
+   - approximate marker only where confidence=approximate.
+   - filters: state and project substring.
+   - URL encoding: a correlation id containing `#` and `!` is reachable at `/jobs/<quoted>`; raw
+     `#` in a browser is a fragment, so assert the quoted form and that the page renders.
+   - 500 decisions: `fold()` on a synthetic 500-row chain completes and the list route stays under
+     1.0s (measure with `time.perf_counter` inside the test; print the number).
+
+RULES
+- English only; type hints; no new dependencies; SQLite queries only (no full-table scans per row —
+  one query for the list, one for the detail).
+- Existing 284 tests stay green.
+- Commit message: "TC-015: 2.G decision view with Level 0-3 folding and timeline".
+- `docs/dev-notes-TC-015.md`: level table, which ACs of the spec this covers (AC-P3-11..18,
+  AC-P4-11..20, AC-P6-11..19 as applicable), measured numbers, what is missing (calibration
+  badges, budget realloc, mode C).
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.

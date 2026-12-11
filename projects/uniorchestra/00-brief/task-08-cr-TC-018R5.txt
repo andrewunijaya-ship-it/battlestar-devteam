@@ -1,0 +1,29 @@
+TC-018R5 — CR round 5: confirm B4-1 (final, short)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-10-code-review-r5.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ `4c68e5b`; changed range `2128d51..4c68e5b`.
+- Prior: r1, r2, r3, r4.
+
+WHAT TO CHECK — only this diff, and answer one question: **is `4c68e5b` the sha you approve for
+QA sign-off?**
+
+1. B4-1 close-out, reproduced by you:
+   - two teams, both CI leases stale, team B heartbeats -> `200`, `rejected` names A's job, B's lease
+     revived, A's lease untouched, B pulls in the same cycle and completes;
+   - direct `POST /orca/jobs/{id}/renew` by a non-holder -> `409`;
+   - a heartbeat with nothing stale -> `rejected: []`;
+   - the foreign rejection writes exactly one `ORCA/lease_foreign_heartbeat` decision, with no token
+     and no subject.
+2. Agent change: a non-401 4xx on heartbeat no longer ends the cycle; `_last_heartbeat` advances so
+   the same response is not retried every poll.
+3. New-surface risks in this diff only: can `rejected` grow unbounded per request? does the collect
+   path still extend every one of the caller's active leases? does the decision row leak the holder's
+   job subject? any way for a foreign heartbeat to mutate the lease (status, expires_at)?
+4. Carried items: state honestly whether the six round-2 majors and the round-3 nits still block a
+   deployment, or are recorded-only.
+
+RULES
+- Same finding format, ranked. Do not re-review closed rounds.
+- If everything holds, say APPROVED and stop; there is no value in manufacturing nits.
+- End with `[CR] <verdict> - <blockers/majors/nits>` and the sha in the verdict line.

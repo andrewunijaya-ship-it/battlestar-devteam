@@ -1,0 +1,20 @@
+AC: AC-P1-17
+matrix status: PARTIAL
+check kind: gap
+command: python -m pytest -q tests/test_views.py::test_loop_count_from_repeated_editing_rows tests/test_why.py::test_full_chain_in_order
+
+--- output ---
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_views.py::test_loop_count_from_repeated_editing_rows tests/test_why.py::test_full_chain_in_order
+..                                                                       [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.25s
+[exit 0]
+[gap] tests/*.py :: /firewall/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

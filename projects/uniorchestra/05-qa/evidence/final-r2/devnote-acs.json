@@ -1,0 +1,151 @@
+{
+  "source": "docs/dev-notes-TC-018I.md:57-63",
+  "not_matrix_rows": true,
+  "probe_exit": 0,
+  "acs": {
+    "AC1": {
+      "status": "PASS",
+      "tests": [
+        {
+          "id": "tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller",
+          "passed": true
+        },
+        {
+          "id": "tests/test_tc018h_orca.py::test_agent_heartbeat_does_not_stop_the_pull_cycle",
+          "passed": true
+        },
+        {
+          "id": "tests/test_tc018h_orca.py::test_agent_heartbeat_ignores_a_non_401_4xx_and_still_pulls",
+          "passed": true
+        }
+      ],
+      "probe_checks": [
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "heartbeat is 200",
+          "held": true,
+          "detail": "got 200: {\"team_id\":\"team-b\",\"load\":0.0,\"health\":\"ok\",\"last_heartbeat\":\"2026-01-01T12:36:00+00:00\",\"rejected\":[{\"job_id\":\"job-5e964c8f6ce8\",\"holder\":\"team-a\",\"reason\":\"foreign_stale_lease\"}],\"extended\":[],\"rev"
+        },
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "caller's own stale lease revived",
+          "held": true,
+          "detail": "revived=[{'job_id': 'job-8c48d568fd57', 'lease_id': 'job-8c48d568fd57#3cb265de54e5', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        },
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "late result accepted (no 'result already recorded')",
+          "held": true,
+          "detail": "200 {\"job_id\":\"job-8c48d568fd57\",\"correlation_id\":\"probe-s1-b\",\"state\":\"done\",\"result\":{\"status\":\"done\",\"detail\":null},\"lease\":{\"job_id\":\"job-8c48d568fd57\",\"team_id\":\"team-b\",\"lease_id\":\"job-8c48d568fd57#"
+        },
+        {
+          "scenario": "S2 one request: foreign stale + own stale + own active",
+          "check": "revived = own stale job only",
+          "held": true,
+          "detail": "revived=[{'job_id': 'job-61084d5886e0', 'lease_id': 'job-61084d5886e0#3fc3c36fa46f', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        },
+        {
+          "scenario": "S2 one request: foreign stale + own stale + own active",
+          "check": "extended = own active job only",
+          "held": true,
+          "detail": "extended=[{'job_id': 'job-4f5c86437257', 'lease_id': 'job-4f5c86437257#d0fcbc03af9b', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        }
+      ],
+      "statement": "a foreign stale lease never blocks the caller's own lease maintenance or its pull cycle"
+    },
+    "AC2": {
+      "status": "PASS",
+      "tests": [
+        {
+          "id": "tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller",
+          "passed": true
+        }
+      ],
+      "probe_checks": [
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "rejected names team-a's job only",
+          "held": true,
+          "detail": "rejected=[{'job_id': 'job-5e964c8f6ce8', 'holder': 'team-a', 'reason': 'foreign_stale_lease'}]"
+        },
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "one ORCA/lease_foreign_heartbeat row",
+          "held": true,
+          "detail": "[('ORCA', {'holder': 'team-a', 'job_id': 'job-5e964c8f6ce8', 'reason': 'foreign_stale_lease'})]"
+        },
+        {
+          "scenario": "S2 one request: foreign stale + own stale + own active",
+          "check": "rejected = the foreign stale job only",
+          "held": true,
+          "detail": "rejected=[{'job_id': 'job-c64eb0c1cd9d', 'holder': 'team-a', 'reason': 'foreign_stale_lease'}]"
+        }
+      ],
+      "statement": "the rejection is visible per job and in one decision row per entry"
+    },
+    "AC3": {
+      "status": "PASS",
+      "tests": [
+        {
+          "id": "tests/test_tc018g_orca.py::test_renew_requires_the_lease_holders_team_id",
+          "passed": true
+        },
+        {
+          "id": "tests/test_tc018h_orca.py::test_renew_by_a_non_holder_on_a_stale_lease_is_still_409",
+          "passed": true
+        }
+      ],
+      "probe_checks": [
+        {
+          "scenario": "S3 direct renew by a non-holder",
+          "check": "non-holder renew on a stale lease is 409",
+          "held": true,
+          "detail": "got 409"
+        },
+        {
+          "scenario": "S3 direct renew by a non-holder",
+          "check": "lease unchanged by the refused renew",
+          "held": true,
+          "detail": "before={'job_id': 'job-cd6e2ab51e09', 'team_id': 'team-a', 'lease_id': 'job-cd6e2ab51e09#cb7992c34008', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None} after={'job_id': 'job-cd6e2ab51e09', 'team_id': 'team-a', 'lease_id': 'job-cd6e2ab51e09#cb7992c34008', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None}"
+        }
+      ],
+      "statement": "/renew by a non-holder remains 409"
+    },
+    "AC4": {
+      "status": "PASS",
+      "tests": [
+        {
+          "id": "tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller",
+          "passed": true
+        }
+      ],
+      "probe_checks": [
+        {
+          "scenario": "S1 two teams, both stale, team-b heartbeats",
+          "check": "no token and no subject in the decision inputs",
+          "held": true,
+          "detail": "[{'holder': 'team-a', 'job_id': 'job-5e964c8f6ce8', 'reason': 'foreign_stale_lease'}]"
+        }
+      ],
+      "statement": "no token or job subject appears in lease_foreign_heartbeat inputs"
+    },
+    "AC5": {
+      "status": "PASS",
+      "tests": [
+        {
+          "id": "full suite",
+          "passed": true
+        }
+      ],
+      "probe_checks": [],
+      "statement": "full suite green (399 + new)",
+      "suite": "403 passed, 1 warning in 31.96s",
+      "suite_exit": 0
+    }
+  },
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "CONDITION": 0
+  }
+}

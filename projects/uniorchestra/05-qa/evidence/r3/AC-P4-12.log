@@ -1,0 +1,13 @@
+AC: AC-P4-12
+matrix status: IMPLEMENTED
+check kind: http
+command: GET /jobs
+
+--- output ---
+$ GET /jobs -> 200 (9806 bytes)
+[body] '↻ 3' -> found
+[present] uniorchestra/templates/job_view.html :: /\u21bb \{\{ s\.count \}\}/ -> 1 hit(s)
+          uniorchestra/templates/job_view.html:75: <td>{% if s.loop %}<span class="loops">↻ {{ s.count }}</span>{% else %}1{% endif %}</td>
+
+--- verdict ---
+PASS

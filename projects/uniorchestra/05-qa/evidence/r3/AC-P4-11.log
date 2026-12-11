@@ -1,0 +1,13 @@
+AC: AC-P4-11
+matrix status: IMPLEMENTED
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%219 /jobs/acme%2Fpayments%23mr%216
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%219 -> 200 (7361 bytes)
+[body] 'default opens at L0' -> found
+$ GET /jobs/acme%2Fpayments%23mr%216 -> 200 (8563 bytes)
+[body] 'default opens at L1' -> found
+
+--- verdict ---
+PASS

@@ -1,0 +1,18 @@
+AC: AC-P4-13
+matrix status: IMPLEMENTED
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%216?level=2
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%216?level=2 -> 200 (9866 bytes)
+[body] 'stage_failed' -> found
+[body] 'human_rejected' -> found
+[present] uniorchestra/views/fold.py :: /reason: str/ -> 1 hit(s)
+          uniorchestra/views/fold.py:243: reason: str | None = None
+[present] uniorchestra/templates/job_view.html :: /s\.reason/ -> 3 hit(s)
+          uniorchestra/templates/job_view.html:77: <td class="mono">{{ s.reason_code }}</td>
+          uniorchestra/templates/job_view.html:123: {{ s.reason_code }}
+          uniorchestra/templates/job_view.html:124: {% if s.reason %}<div class="hint">{{ s.reason }}</div>{% endif %}
+
+--- verdict ---
+PASS

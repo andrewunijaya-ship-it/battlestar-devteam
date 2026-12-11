@@ -1,0 +1,12 @@
+AC: AC-P5-13
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%2120
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%2120 -> 200 (7480 bytes)
+[body] 'from the latest budget decision' -> found
+[gap] uniorchestra/templates/job_view.html :: /history|per-agent|transfer/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

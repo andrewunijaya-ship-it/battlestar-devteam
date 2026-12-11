@@ -1,0 +1,4 @@
+2026-12-11T10:52:00.4916571+08:00 [01-leader] [Leader] Owner answered P1 a / P2 a / P3 a / P4 b / P5 everything / P6 c. Sequence: Postgres (running) -> secrets+TLS -> scoped token -> models -> 47 ACs in batches A/B/C/D. Postgres 17.6 live on 55432.
+2026-12-11T10:52:00.4916571+08:00 [01-leader] artifact: projects/uniorchestra/00-brief/decisions-owner-2026-12-10-p1-p6.md
+2026-12-11T17:25:39.3942942+08:00 [01-leader] [Leader] Development stopped by owner. main @ 897c68d pushed, local=remote, CI green, 758 tests. Phases 0-2 signed; 3-5 code-complete with CR r10 0B/7M, six fixed. TC-048 veto roles reverted, CR r11 not run, QA deferred to UAT (D17).
+2026-12-11T17:25:39.3942942+08:00 [01-leader] artifact: projects/uniorchestra/00-brief/phase-status.md

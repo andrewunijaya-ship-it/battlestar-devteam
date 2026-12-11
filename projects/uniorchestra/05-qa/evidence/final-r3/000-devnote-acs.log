@@ -1,0 +1,426 @@
+repo: C:\Users\Admin\work\uniorchestra
+python: C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe
+
+=== probe_b4_1_closed.py (exit 0) ===
+{
+  "repo": "C:\\Users\\Admin\\work\\uniorchestra",
+  "scenarios": {
+    "S1 two teams, both stale, team-b heartbeats": {
+      "payload": {
+        "heartbeat_status": 200,
+        "response": {
+          "team_id": "team-b",
+          "load": 0.0,
+          "health": "ok",
+          "last_heartbeat": "2026-01-01T12:36:00+00:00",
+          "rejected": [
+            {
+              "job_id": "job-7fd10230bdf3",
+              "holder": "team-a",
+              "reason": "foreign_stale_lease"
+            }
+          ],
+          "extended": [],
+          "revived": [
+            {
+              "job_id": "job-53dad439748c",
+              "lease_id": "job-53dad439748c#6b5f9a44b54b",
+              "expires_at": "2026-01-01T13:06:00+00:00"
+            }
+          ]
+        },
+        "lease_a_before": {
+          "job_id": "job-7fd10230bdf3",
+          "team_id": "team-a",
+          "lease_id": "job-7fd10230bdf3#a81f7a4d737f",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        },
+        "lease_a_after": {
+          "job_id": "job-7fd10230bdf3",
+          "team_id": "team-a",
+          "lease_id": "job-7fd10230bdf3#a81f7a4d737f",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        },
+        "lease_b_before_status": "stale",
+        "job_b_after": {
+          "state": "blocked_on_ci",
+          "lease": {
+            "job_id": "job-53dad439748c",
+            "team_id": "team-b",
+            "lease_id": "job-53dad439748c#6b5f9a44b54b",
+            "issued_at": "2026-01-01T12:00:00+00:00",
+            "expires_at": "2026-01-01T13:06:00+00:00",
+            "renewed_at": "2026-01-01T12:36:00+00:00",
+            "status": "active",
+            "accepted": false,
+            "released_at": null
+          }
+        },
+        "late_result": {
+          "status": 200,
+          "body": {
+            "job_id": "job-53dad439748c",
+            "correlation_id": "probe-s1-b",
+            "state": "done",
+            "result": {
+              "status": "done",
+              "detail": null
+            },
+            "lease": {
+              "job_id": "job-53dad439748c",
+              "team_id": "team-b",
+              "lease_id": "job-53dad439748c#6b5f9a44b54b",
+              "issued_at": "2026-01-01T12:00:00+00:00",
+              "expires_at": "2026-01-01T13:06:00+00:00",
+              "renewed_at": "2026-01-01T12:36:00+00:00",
+              "status": "active",
+              "accepted": false,
+              "released_at": null
+            }
+          }
+        },
+        "decision_rows": [
+          {
+            "stage": "ORCA",
+            "reason_code": "lease_foreign_heartbeat",
+            "inputs": {
+              "holder": "team-a",
+              "job_id": "job-7fd10230bdf3",
+              "reason": "foreign_stale_lease"
+            }
+          }
+        ]
+      },
+      "checks": [
+        {
+          "check": "heartbeat is 200",
+          "held": true,
+          "detail": "got 200: {\"team_id\":\"team-b\",\"load\":0.0,\"health\":\"ok\",\"last_heartbeat\":\"2026-01-01T12:36:00+00:00\",\"rejected\":[{\"job_id\":\"job-7fd10230bdf3\",\"holder\":\"team-a\",\"reason\":\"foreign_stale_lease\"}],\"extended\":[],\"rev"
+        },
+        {
+          "check": "rejected names team-a's job only",
+          "held": true,
+          "detail": "rejected=[{'job_id': 'job-7fd10230bdf3', 'holder': 'team-a', 'reason': 'foreign_stale_lease'}]"
+        },
+        {
+          "check": "caller's own stale lease revived",
+          "held": true,
+          "detail": "revived=[{'job_id': 'job-53dad439748c', 'lease_id': 'job-53dad439748c#6b5f9a44b54b', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        },
+        {
+          "check": "foreign lease untouched (byte-identical)",
+          "held": true,
+          "detail": "before={'job_id': 'job-7fd10230bdf3', 'team_id': 'team-a', 'lease_id': 'job-7fd10230bdf3#a81f7a4d737f', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None} after={'job_id': 'job-7fd10230bdf3', 'team_id': 'team-a', 'lease_id': 'job-7fd10230bdf3#a81f7a4d737f', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None}"
+        },
+        {
+          "check": "revived lease is active and one CI TTL out",
+          "held": true,
+          "detail": "lease={'job_id': 'job-53dad439748c', 'team_id': 'team-b', 'lease_id': 'job-53dad439748c#6b5f9a44b54b', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:06:00+00:00', 'renewed_at': '2026-01-01T12:36:00+00:00', 'status': 'active', 'accepted': False, 'released_at': None}"
+        },
+        {
+          "check": "late result accepted (no 'result already recorded')",
+          "held": true,
+          "detail": "200 {\"job_id\":\"job-53dad439748c\",\"correlation_id\":\"probe-s1-b\",\"state\":\"done\",\"result\":{\"status\":\"done\",\"detail\":null},\"lease\":{\"job_id\":\"job-53dad439748c\",\"team_id\":\"team-b\",\"lease_id\":\"job-53dad439748c#"
+        },
+        {
+          "check": "one ORCA/lease_foreign_heartbeat row",
+          "held": true,
+          "detail": "[('ORCA', {'holder': 'team-a', 'job_id': 'job-7fd10230bdf3', 'reason': 'foreign_stale_lease'})]"
+        },
+        {
+          "check": "no token and no subject in the decision inputs",
+          "held": true,
+          "detail": "[{'holder': 'team-a', 'job_id': 'job-7fd10230bdf3', 'reason': 'foreign_stale_lease'}]"
+        }
+      ]
+    },
+    "S2 one request: foreign stale + own stale + own active": {
+      "payload": {
+        "heartbeat_status": 200,
+        "response": {
+          "team_id": "team-b",
+          "load": 0.0,
+          "health": "ok",
+          "last_heartbeat": "2026-01-01T12:36:00+00:00",
+          "rejected": [
+            {
+              "job_id": "job-90d413c66467",
+              "holder": "team-a",
+              "reason": "foreign_stale_lease"
+            }
+          ],
+          "extended": [
+            {
+              "job_id": "job-b9d9e9346b5d",
+              "lease_id": "job-b9d9e9346b5d#c7345a66fe73",
+              "expires_at": "2026-01-01T13:06:00+00:00"
+            }
+          ],
+          "revived": [
+            {
+              "job_id": "job-9973a2cc66c6",
+              "lease_id": "job-9973a2cc66c6#ed7b06a340c8",
+              "expires_at": "2026-01-01T13:06:00+00:00"
+            }
+          ]
+        },
+        "lease_a_before": {
+          "job_id": "job-90d413c66467",
+          "team_id": "team-a",
+          "lease_id": "job-90d413c66467#72b493ed425f",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        },
+        "lease_a_after": {
+          "job_id": "job-90d413c66467",
+          "team_id": "team-a",
+          "lease_id": "job-90d413c66467#72b493ed425f",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        },
+        "job_b1": {
+          "job_id": "job-9973a2cc66c6",
+          "team_id": "team-b",
+          "lease_id": "job-9973a2cc66c6#ed7b06a340c8",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:06:00+00:00",
+          "renewed_at": "2026-01-01T12:36:00+00:00",
+          "status": "active",
+          "accepted": false,
+          "released_at": null
+        },
+        "job_b2": {
+          "job_id": "job-b9d9e9346b5d",
+          "team_id": "team-b",
+          "lease_id": "job-b9d9e9346b5d#c7345a66fe73",
+          "issued_at": "2026-01-01T12:31:00+00:00",
+          "expires_at": "2026-01-01T13:06:00+00:00",
+          "renewed_at": "2026-01-01T12:36:00+00:00",
+          "status": "active",
+          "accepted": false,
+          "released_at": null
+        }
+      },
+      "checks": [
+        {
+          "check": "heartbeat is 200",
+          "held": true,
+          "detail": "got 200: {\"team_id\":\"team-b\",\"load\":0.0,\"health\":\"ok\",\"last_heartbeat\":\"2026-01-01T12:36:00+00:00\",\"rejected\":[{\"job_id\":\"job-90d413c66467\",\"holder\":\"team-a\",\"reason\":\"foreign_stale_lease\"}],\"extended\":[{\"job_"
+        },
+        {
+          "check": "rejected = the foreign stale job only",
+          "held": true,
+          "detail": "rejected=[{'job_id': 'job-90d413c66467', 'holder': 'team-a', 'reason': 'foreign_stale_lease'}]"
+        },
+        {
+          "check": "revived = own stale job only",
+          "held": true,
+          "detail": "revived=[{'job_id': 'job-9973a2cc66c6', 'lease_id': 'job-9973a2cc66c6#ed7b06a340c8', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        },
+        {
+          "check": "extended = own active job only",
+          "held": true,
+          "detail": "extended=[{'job_id': 'job-b9d9e9346b5d', 'lease_id': 'job-b9d9e9346b5d#c7345a66fe73', 'expires_at': '2026-01-01T13:06:00+00:00'}]"
+        },
+        {
+          "check": "foreign lease still untouched",
+          "held": true,
+          "detail": "before={'job_id': 'job-90d413c66467', 'team_id': 'team-a', 'lease_id': 'job-90d413c66467#72b493ed425f', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None} after={'job_id': 'job-90d413c66467', 'team_id': 'team-a', 'lease_id': 'job-90d413c66467#72b493ed425f', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None}"
+        }
+      ]
+    },
+    "S3 direct renew by a non-holder": {
+      "payload": {
+        "holder_renew_while_active": {
+          "status": 200,
+          "body": "{\"lease\":{\"job_id\":\"job-1d707107e0f2\",\"team_id\":\"team-a\",\"lease_id\":\"job-1d707107e0f2#1d3a66287059\",\"issued_at\":\"2026-01-01T12:00:00+00:00\",\"expires_at\":\"2026-01-01T12:30:00+00:00\",\"renewed_at\":\"2026-01-01T12:00:00+00:00\",\"status\":\"active\",\"accepted\":false,\"released_at\":null}}"
+        },
+        "non_holder_on_stale": {
+          "status": 409,
+          "body": "{\"detail\":\"team team-b does not hold the lease for job-1d707107e0f2\"}"
+        },
+        "holder_on_stale": {
+          "status": 409,
+          "body": "{\"detail\":\"lease is not active for job-1d707107e0f2\"}",
+          "note": "renew never revives a stale lease; revival is the heartbeat path"
+        },
+        "lease_before": {
+          "job_id": "job-1d707107e0f2",
+          "team_id": "team-a",
+          "lease_id": "job-1d707107e0f2#1d3a66287059",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        },
+        "lease_after": {
+          "job_id": "job-1d707107e0f2",
+          "team_id": "team-a",
+          "lease_id": "job-1d707107e0f2#1d3a66287059",
+          "issued_at": "2026-01-01T12:00:00+00:00",
+          "expires_at": "2026-01-01T13:31:00+00:00",
+          "renewed_at": "2026-01-01T12:00:00+00:00",
+          "status": "stale",
+          "accepted": false,
+          "released_at": null
+        }
+      },
+      "checks": [
+        {
+          "check": "holder renew on an active lease is 200",
+          "held": true,
+          "detail": "got 200"
+        },
+        {
+          "check": "non-holder renew on a stale lease is 409",
+          "held": true,
+          "detail": "got 409"
+        },
+        {
+          "check": "the 409 is about holding the lease, not about staleness",
+          "held": true,
+          "detail": "body={\"detail\":\"team team-b does not hold the lease for job-1d707107e0f2\"}"
+        },
+        {
+          "check": "lease unchanged by the refused renew",
+          "held": true,
+          "detail": "before={'job_id': 'job-1d707107e0f2', 'team_id': 'team-a', 'lease_id': 'job-1d707107e0f2#1d3a66287059', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None} after={'job_id': 'job-1d707107e0f2', 'team_id': 'team-a', 'lease_id': 'job-1d707107e0f2#1d3a66287059', 'issued_at': '2026-01-01T12:00:00+00:00', 'expires_at': '2026-01-01T13:31:00+00:00', 'renewed_at': '2026-01-01T12:00:00+00:00', 'status': 'stale', 'accepted': False, 'released_at': None}"
+        }
+      ]
+    },
+    "S4 heartbeat with nothing stale": {
+      "payload": {
+        "heartbeat_status": 200,
+        "response": {
+          "team_id": "team-a",
+          "load": 0.0,
+          "health": "ok",
+          "last_heartbeat": "2026-01-01T12:00:00+00:00",
+          "rejected": [],
+          "extended": [],
+          "revived": []
+        }
+      },
+      "checks": [
+        {
+          "check": "heartbeat is 200",
+          "held": true,
+          "detail": "got 200"
+        },
+        {
+          "check": "rejected present and empty",
+          "held": true,
+          "detail": "rejected=[]"
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "verdict": "B4-1 CLOSED"
+}
+
+=== AC1 named tests ===
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.45s
+[exit 0]
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_agent_heartbeat_does_not_stop_the_pull_cycle
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.49s
+[exit 0]
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_agent_heartbeat_ignores_a_non_401_4xx_and_still_pulls
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.05s
+[exit 0]
+AC1: PASS
+
+=== AC2 named tests ===
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.41s
+[exit 0]
+AC2: PASS
+
+=== AC3 named tests ===
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018g_orca.py::test_renew_requires_the_lease_holders_team_id
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.71s
+[exit 0]
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_renew_by_a_non_holder_on_a_stale_lease_is_still_409
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.28s
+[exit 0]
+AC3: PASS
+
+=== AC4 named tests ===
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_tc018h_orca.py::test_foreign_stale_lease_is_reported_per_job_and_does_not_block_the_caller
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.44s
+[exit 0]
+AC4: PASS
+
+=== AC5 full suite ===
+{"suite": "403 passed, 1 warning in 32.05s", "exit": 0}
+

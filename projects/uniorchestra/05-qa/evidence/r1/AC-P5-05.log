@@ -1,0 +1,24 @@
+AC: AC-P5-05
+matrix status: IMPLEMENTED
+check kind: pytest
+command: python -m pytest -q tests/test_ledger_store.py::test_sample_requires_a_verdict_id tests/test_ledger_store.py::test_blind_review_requires_an_existing_sample tests/test_ledger_store.py::test_comparison_requires_a_blind_review tests/test_ledger_queries.py::test_missing_tenant_is_refused
+
+--- output ---
+$ C:\Users\Admin\work\uniorchestra\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_ledger_store.py::test_sample_requires_a_verdict_id tests/test_ledger_store.py::test_blind_review_requires_an_existing_sample tests/test_ledger_store.py::test_comparison_requires_a_blind_review tests/test_ledger_queries.py::test_missing_tenant_is_refused
+......                                                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.54s
+[exit 0]
+[symbol] uniorchestra/ledger/store.py :: /def link_decision/ -> 2 hit(s)
+         uniorchestra/ledger/store.py:412: def link_decision(
+         uniorchestra/ledger/store.py:553: def link_decision(
+[symbol] uniorchestra/ledger/actions.py :: /def record_action/ -> 1 hit(s)
+         uniorchestra/ledger/actions.py:242: def record_action(
+
+--- verdict ---
+PASS

@@ -1,0 +1,40 @@
+TC-018R2 — CR round 2: verify the blocker fixes and look for what the fix broke
+
+WHERE TO WORK
+- Your directory: projects/uniorchestra/04-cr/ (write `2026-12-10-code-review-r2.md` there only).
+- Target: C:\Users\Admin\work\uniorchestra @ `66047ad` (fix commit; range `3906d2a..66047ad`
+  is what changed). Read-only. Do NOT edit the product repo or push.
+- Previous round: `2026-12-10-code-review.md` (4 BLOCKER / 23 MAJOR / 9 NIT).
+
+WHAT THIS ROUND MUST DO
+
+1. **Close-out check on the four blockers.** For each of B-S1, B-S2, B-C1, B-C2: re-run the
+   reproduction yourself at `66047ad` and report the observed output. "Closed" requires your own
+   command, not the dev's script output pasted into their notes. State CLOSED / STILL OPEN.
+2. **Review the new surface** (this is the main risk — the fix is new code):
+   - `uniorchestra/auth.py` — cookie signing (algorithm, key handling, expiry), CSRF token binding,
+     constant-time comparisons, what happens when the secret is absent or changes, whether the
+     operator token can leak through logs/errors/decisions.
+   - login route — brute force, token in URL, token in form body over plain HTTP (state it).
+   - `db.SCHEMA` additions — jobs/leases tables: do they carry `tenant_id`? Is the lease
+     `UNIQUE(job_id)` constraint present so two teams cannot hold one job? Are timestamps UTC?
+   - `orca` persistence — is every state transition written in the same transaction as the decision
+     row? Does `pull` double-issue under two concurrent requests (state the failure mode and whether
+     a test proves the answer)?
+   - `agent.py` renewal — does the renewal run on a separate thread/timer or only between
+     operations? What happens if renewal fails (network error)?
+   - `projects.set_active` / `save_settings` — confirm both write paths are atomic (read the code,
+     do not trust the test name).
+   - test hygiene — the shared auth fixture: does it authenticate legitimately, or does it bypass
+     the middleware (e.g. monkeypatching the dependency)? A bypass would make every auth test
+     meaningless; say which it is.
+3. **New-finding sweep** — anything introduced by TC-018F that is a blocker or major, same format:
+   `file:line — wrong — why — exact fix`.
+4. **QA readiness opinion**: one paragraph. Is the tree in a state where QA can grade the 114-row
+   matrix without the result being invalidated by a known blocker? If no, name the blocker(s).
+
+RULES
+- English. Evidence: quote the line or paste the command output. File:line for every finding.
+- Do not re-litigate resolved nits from round 1 unless the fix made them worse.
+- Verdict line: APPROVED / APPROVED WITH CONDITIONS / CHANGES REQUIRED, plus counts.
+- End with the hand-off: [CR] <verdict> - <blockers/majors/nits>.

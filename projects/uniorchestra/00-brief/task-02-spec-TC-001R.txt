@@ -1,0 +1,58 @@
+TC-001R — normative spec + AC matrix (revised: everything except the translation)
+
+WHERE TO WORK
+- Team repo: C:\Users\Admin\battlestar-devteam (your directories: projects/uniorchestra/01-spec/)
+- Source corpus (read-only, Chinese): projects/uniorchestra/00-brief/source/Final_1..6.md,
+  gitlab.md, Report_for_User_view.md, UniOrchestra.md, MANIFEST.md
+- Do NOT read or edit the product repo C:\Users\Admin\work\uniorchestra for this task, and do not
+  change any code. Your deliverable is text.
+- Do NOT write outside projects/uniorchestra/01-spec/. Do not edit 00-brief/.
+
+CONTEXT
+A product was built ahead of its spec (six Dev cards, 361 tests). That is recorded. Your job is to
+make the contract exist so CR and QA have something binding to grade, without pretending the whole
+114-AC corpus was implemented.
+
+DELIVERABLES (all in projects/uniorchestra/01-spec/)
+
+1. `uniorchestra-spec.en.md`
+   - English, clause-numbered `US-<part>.<section>.<n>`, mirroring Final_1..6 §1-§71 in order.
+   - One clause per normative statement, each citing `Final_n §x.y`.
+   - Tables preserved (artifact contracts, transition table, retry caps, class/severity maps).
+   - No new requirements, nothing invented, no omissions of normative statements.
+
+2. `acceptance-matrix.md`
+   - All 114 ACs (Part I §10 = 18, II §24 = 18, III §35 = 18, IV §47 = 20, V §58 = 20, VI §71 = 20),
+     renumbered `AC-P1-01` … `AC-P6-20`.
+   - Columns: AC id, check text (concise English), status, evidence, card.
+   - Status MUST be one of: `IMPLEMENTED` (verified by a named test/route/CLI), `PARTIAL` (name what
+     is missing), `NOT_IMPLEMENTED`, `NOT_APPLICABLE` (with reason).
+   - Evidence column: file:test name for pytest, route for HTTP, command for CLI. A status without
+     evidence is invalid — leave it `NOT_IMPLEMENTED`.
+   - Read the product repo **read-only** to fill evidence honestly: `uniorchestra/team_patch/`,
+     `orca/`, `team_review/`, `ledger/`, `recon/`, `poller.py`, `agent.py`, `views/`, `app.py`,
+     tests under `tests/`. Do not take the dev notes' word for it; if you cannot find the code,
+     the AC is NOT_IMPLEMENTED.
+
+3. `conflict-register.md`
+   - `C1..Cn`, one entry per contradiction: both sources quoted, the winner under the precedence in
+     `00-brief/source/MANIFEST.md`, and `OPEN` (owner must choose) or `SETTLED`.
+   - At minimum: sub-state count (5 in §1 vs 7 in §4/§6), budget percentages (team_patch 1.00 +
+     team_review 0.20), block-vs-review ordering (§15/§21 vs §6), the truncated merged starter.
+
+4. `glossary.md`
+   - One row per state, artifact, invariant (I11-I18), budget record and view construct, with the
+     Chinese source term beside the English one. `UniOrchestra` = system, `orca` = coordinator.
+
+RULES
+- English body; Chinese only as a quoted source term.
+- Every clause and AC cites its source. A claim with no citation is rejected.
+- No number may drift: retry caps, percentages, timeouts, AC counts must match the corpus exactly.
+- When the corpus is ambiguous, state the ambiguity in the conflict register — never resolve it
+  silently in the matrix.
+- Hand-off note at the top of `uniorchestra-spec.en.md`: what is covered, what is not (no
+  translation, no design decisions), and the digest of each source file you used.
+
+DONE WHEN
+- The four files exist, the matrix has 114 rows, and every row has a valid status.
+- End with the hand-off line: [Spec] <what you produced> - <status>.

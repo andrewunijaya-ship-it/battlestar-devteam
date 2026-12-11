@@ -1,0 +1,14 @@
+AC: AC-P5-12
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs
+
+--- output ---
+$ GET /jobs -> 200 (9806 bytes)
+[body] 'realloc $0.03' -> found
+[present] uniorchestra/views/fold.py :: /realloc \$\{/ -> 1 hit(s)
+          uniorchestra/views/fold.py:184: return f"realloc ${float(amount):.2f}"
+[gap] uniorchestra/templates/*.html :: /\U0001f4b0/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

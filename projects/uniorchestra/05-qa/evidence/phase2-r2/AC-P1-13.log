@@ -1,0 +1,16 @@
+AC: AC-P1-13
+matrix status: PARTIAL
+check kind: gap
+command: scripted probe + pattern scan
+
+--- output ---
+[present] uniorchestra/team_patch/engine.py :: /approval_id/ -> 2 hit(s)
+          uniorchestra/team_patch/engine.py:634: "approval_id": pr.approval_id,
+          uniorchestra/team_patch/engine.py:645: "approval_id": pr.approval_id,
+[present] uniorchestra/team_patch/engine.py :: /blocked_on_approval/ -> 1 hit(s)
+          uniorchestra/team_patch/engine.py:202: "blocked_on_approval": waiting_approval,
+[gap] uniorchestra/**/*.py :: /class\s+Approval\b/ -> 0 hit(s) (expect 0)
+[gap] uniorchestra/**/*.py :: /approved_body_hash/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

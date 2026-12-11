@@ -1,0 +1,141 @@
+2026-12-10T12:50:30.1470823+08:00 [Leader] Project created: projects/uniorchestra - owner Leader. Workspace ready.
+2026-12-10T12:52:44.1003200+08:00 [Leader] Project opened: uniorchestra - brief, 6 decisions, 10 task cards; source corpus frozen (10 files, 368337 bytes).
+2026-12-10T12:52:44.1003200+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T13:09:21.3137921+08:00 [Dev] Phase-1 slice + project registry on main: commit e29cdf8, 30 tests green, CI 48477189173 success. Not CR-reviewed, not QA-run.
+2026-12-10T13:09:21.3137921+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T13:09:24.2596345+08:00 [Leader] Owner ODs answered (D7-D12); gap register written: 25 gaps, 8 must-fix before real use. Phase 1 delivered, phases 2-5 not started.
+2026-12-10T13:09:24.2596345+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:08:41.9044376+08:00 "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:08:41.9044376+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:14:36.4197720+08:00 "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:14:36.4197720+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:16:21.7309196+08:00 [Dev] TC-004 team_patch core on main: commit c644eaf, fix 15311da, 125 tests green, CI success. No CR yet.
+2026-12-10T14:16:21.7309196+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:16:22.2047377+08:00 [Leader] TC-004 accepted on evidence (125 tests, CI green). Gap register updated: phase 2 partly built. TC-012 token scopes queued.
+2026-12-10T14:16:22.2047377+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:23:15.1237024+08:00 [Dev] TC-005 orca core on main: 6e70bd1, 50 new tests (175 total), CI 48486803093 success. Not wired to HTTP/Postgres, no CR.
+2026-12-10T14:23:15.1237024+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:32:21.1510075+08:00 [Dev] TC-006 team_review core on main: ffb1b8b, 78 new tests (253 total), CI 48488071442 success. No model calls, no CR.
+2026-12-10T14:32:21.1510075+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:35:22.3905402+08:00 [Dev] TC-012 token scope diagnostics on main: c7889d6, probe-before-persist, self-endpoint fallback, 5 new tests (258 total), CI 48488494473 success.
+2026-12-10T14:35:22.3905402+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:35:43.4104492+08:00 [Leader] Real GitLab linked (haryatimoktar, 65 projects imported). G-11 partially closed; event path still fixture-only. TC-006+TC-012 accepted, 258 tests.
+2026-12-10T14:35:43.4104492+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T14:54:59.6403187+08:00 [Dev] TC-013 poller on main: 6c1b401, cursor+dedupe+429, 9 new tests (267 total). Real poll of hello-world!1 stored once, re-poll deduped.
+2026-12-10T14:54:59.6403187+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T15:36:51.6302626+08:00 [Dev] TC-014/014F/014G on main: 2ba1e48, orca HTTP+dispatch+agent wired, decisions shipped in result, 284 tests. CR pending.
+2026-12-10T15:36:51.6302626+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T15:45:45.7639994+08:00 [Dev] TC-015/015F on main: 758b5a6, 2.G view with L0-L3, jobs/registry split, 302 tests. Screenshots committed.
+2026-12-10T15:45:45.7639994+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T15:56:57.2809356+08:00 [Dev] TC-016 on main: b785556, calibration ledger + sampling + metrics + correlation queries, 33 new tests (335 total). CR pending.
+2026-12-10T15:56:57.2809356+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:14:37.6303203+08:00 [Spec] Spec ready: projects/uniorchestra/01-spec/uniorchestra-spec.en.md - 114 acceptance criteria, 5 open questions.
+[Spec] Matrix 45 IMPLEMENTED / 22 PARTIAL / 47 NOT_IMPLEMENTED; conflict register C1-C13, 5 OPEN (C2 budget, C4 block order, C7 I18 pair, C12 undefined invariants, C13 transfer cap).
+2026-12-10T16:14:37.6303203+08:00 [02-spec] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:15:51.7361340+08:00 "[Spec]" task done - [Spec] uniorchestra-spec.en.md (373 clauses, §1-§71), 114-AC matrix (45/22/47), C1-C13 register (5 OPEN), glossary - draft for CR/QA, pending 5 owner rulings.
+2026-12-10T16:15:51.7361340+08:00 [02-spec] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:21:42.7165726+08:00 [CR] review e29cdf8..3906d2a changes-requested: 4 blockers - CI-wait lease re-dispatches and refuses its result; orca restart loses in-flight jobs; unauthenticated orca API; unauthenticated CSRF-able token write. 361 tests passed, 9/10 AC rows confirmed.
+2026-12-10T16:21:42.7165726+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:22:29.4076493+08:00 "[CR]" task done - Two of the four blockers (auth, in-memory state) touch recorded decisions G-01/G-06 — that is a scope ruling for [Leader], not a Dev fix list. The other two are...
+2026-12-10T16:22:29.4076493+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:23:05.9834969+08:00 [CR] TC-018 e29cdf8..3906d2a: CHANGES REQUIRED - 4 blockers (CSRF token swap, orca auth, CI-wait lease expiry, in-memory control plane), 23 majors, 9 nits.
+2026-12-10T16:23:05.9834969+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:36:51.9928885+08:00 [Dev] TC-018F on main: 66047ad, 4 CR blockers closed (auth+CSRF, orca bearer+team id, CI lease, restart durability), 383 tests, repro script included.
+2026-12-10T16:36:51.9928885+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:42:32.6354744+08:00 [CR] 66047ad changes-requested: 2 blockers - new session auth sends the GitLab webhook to /login (303) and neither operator nor orca token can be read by an operator. 4/4 round-1 blockers closed by own reproduction; 11 majors, 8 nits.
+2026-12-10T16:42:32.6354744+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:43:02.8041294+08:00 "[CR]" task done - ```
+2026-12-10T16:43:02.8041294+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T16:43:33.6686714+08:00 [CR] round 2 on 66047ad: 4 round-1 blockers CLOSED; 2 new blockers (webhook behind auth; unreachable secrets), 11 majors, 8 nits. QA not ready.
+2026-12-10T16:43:33.6686714+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:00:39.0789861+08:00 [CR] b6e938e approved-with-conditions: 2/2 round-2 blockers and 4/4 majors CLOSED by my own reproduction; 2 new majors (a stale lease cannot be rescued by a heartbeat, so a live team's job is failed silently; four full secrets printed in the dev note), 3 new nits, 7 majors carried. 395 tests pass. QA not ready: the matrix still has no auth/token rows.
+2026-12-10T17:00:39.0789861+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:01:11.2276138+08:00 "[CR]" task done - [CR] APPROVED WITH CONDITIONS - 0 blockers / 2 majors / 3 nits (7 majors, 8 nits carried)
+2026-12-10T17:01:11.2276138+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:10:02.9967466+08:00 [QA] PASS TC-019: 67/67 delivered criteria, 3 consecutive clean runs (r1-r3) on b6e938e; 47 rows OPEN as out-of-scope per D13.
+Not DoD-signed: no CR review of b6e938e yet (r2 verdict CHANGES REQUIRED targets 66047ad).
+Report: projects/uniorchestra/05-qa/TC-019-report.md
+2026-12-10T17:10:02.9967466+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:10:48.3198955+08:00 "[QA]" task done - `projects/uniorchestra/05-qa/TC-019-report.md` (index), `2026-12-10-report-r1|r2|r3.md`, `harness/`, `evidence/r1|r2|r3/` (115 logs each).
+2026-12-10T17:10:48.3198955+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:12:32.5026180+08:00 [QA] TC-019 on b6e938e: 3/3 CLEAN runs, 67/67 delivered PASS, 0 FAIL, 0 CONDITION, 47 OPEN (out of scope, D13). Leader re-ran the harness: identical result.
+2026-12-10T17:12:32.5026180+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:28:13.3545768+08:00 [CR] 2128d51 changes-required: the foreign-heartbeat 409 is raised inside the per-job loop, so any stale lease aborts every other team's heartbeat - a live team's leases are never revived, its job is abandoned at the deadline and its result refused 409. Both r3 conditions closed by my own reproduction; 399 tests pass.
+2026-12-10T17:28:13.3545768+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:28:33.7319894+08:00 "[CR]" task done - `[CR] CHANGES REQUIRED - 1 blocker / 0 majors / 5 nits (6 majors carried from round 2, M-N6 closed)`
+2026-12-10T17:28:33.7319894+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+BLOCKER: CR r4 returns CHANGES REQUIRED on the same sha (B4-1 foreign-heartbeat 409 aborts the per-job loop); reproduced by QA - 05-qa/evidence/blocker-b4-1/.
+Report: projects/uniorchestra/05-qa/TC-019-report.md - DoD sign-off withheld; @devops do not deploy this build.
+2026-12-10T17:31:23.5797803+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:38:03.9359078+08:00 [CR] APPROVED 2128d51..4c68e5b (sha 4c68e5b) - B4-1 closed; 0 blockers / 0 majors / 2 nits recorded.
+[CR] Reproduced: two-team stale heartbeat -> 200 + per-job rejected, non-holder renew -> 409, nothing stale -> rejected [], one ORCA/lease_foreign_heartbeat row with no token and no subject.
+[CR] Artefact: projects/uniorchestra/04-cr/2026-12-10-code-review-r5.md
+2026-12-10T17:38:03.9359078+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:38:26.9814509+08:00 "[CR]" task done - - I did not fix N5-1/N5-2 — no card covers them yet.
+2026-12-10T17:38:26.9814509+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:48:21.2389306+08:00 [QA] PASS TC-019F: 67/67 delivered criteria, 0 FAIL, 0 CONDITION across 3 clean runs on 4c68e5b; 47 rows OPEN (out of scope, D13). Out-of-band TC-018H/I AC map 5/5 in each run; B4-1 closed, measured by QA.
+CR r5 APPROVED 4c68e5b - DoD QA gate met. Not signed: no matrix row for the lease range (M-N10), M-N11 no TLS, no PR exists.
+Report: projects/uniorchestra/05-qa/TC-019-report.md
+2026-12-10T17:48:21.2389306+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:48:46.4211931+08:00 "[QA]" task done - [QA] PASS TC-019F: 67/67 delivered criteria, 0 FAIL, 0 CONDITION, 47 OPEN on 4c68e5b. Report: projects/uniorchestra/05-qa/TC-019-report.md.
+2026-12-10T17:48:46.4211931+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:51:44.1543050+08:00 [Trans-MS] MS localized file ready: projects/uniorchestra/08-trans-ms/final-report.ms.md. EN hand-off note attached.
+[Trans-MS] Rendered 11/11 headings, 4 tables / 26 data rows, 8 risk items, 8 bullets - numbers, shas, paths and status words byte-identical.
+[Trans-MS] Untranslated by choice: identifiers and states (orca, team_patch, team_review, IMPLEMENTED/PARTIAL/NOT_IMPLEMENTED, PASSED/OPEN, D13/D14, TC-018I), repo+commit sha, "CI is green; waiting for a human to merge", "pending" status word.
+2026-12-10T17:51:44.1543050+08:00 [03-trans-ms] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:51:51.8611355+08:00 [Trans-ZH] ZH localized file ready: projects/uniorchestra/10-trans-zh/final-report.zh.md. EN hand-off note attached.
+[Trans-ZH] Rendered 11/11 headings, 4 tables / 26 data rows, 8 risk items, 8 bullets - numbers, shas, paths and status words byte-identical.
+[Trans-ZH] Untranslated by choice: identifiers and states (orca, team_patch, team_review, IMPLEMENTED/PARTIAL/NOT_IMPLEMENTED, PASSED/OPEN, D13/D14, TC-018I), repo and commit sha, the quoted stuck reason.
+2026-12-10T17:51:51.8611355+08:00 [05-trans-zh] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:52:07.0642990+08:00 [Trans-EN] External EN file ready: projects/uniorchestra/09-trans-en/final-report.en.md - ready for publish.
+[Trans-EN] Rendered 11/11 headings, 4 tables / 26 data rows, 8 numbered risks, 8 decision records - numbers, shas, paths and status words identical to source.
+[Trans-EN] Untranslated by choice: orca, team_patch, team_review, IMPLEMENTED/PARTIAL/NOT_IMPLEMENTED, CHANGES REQUIRED, APPROVED, D13/D14, TC-018I, repo name and commit sha, paths, the phrase "CI is green; waiting for a human to merge", the status word "pending".
+2026-12-10T17:52:07.0642990+08:00 [04-trans-en] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:52:11.5905046+08:00 "[Trans-ZH]" task done - [Trans] rendered projects/uniorchestra/10-trans-zh/final-report.zh.md - complete, structure verified, 4 tables intact.
+2026-12-10T17:52:11.5905046+08:00 [05-trans-zh] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:52:14.7319855+08:00 "[Trans-MS]" task done - [Trans] rendered projects/uniorchestra/08-trans-ms/final-report.ms.md - complete; hub_push failed (404, queued)
+2026-12-10T17:52:14.7319855+08:00 [03-trans-ms] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:52:25.6264886+08:00 "[Trans-EN]" task done - [Trans] rendered projects/uniorchestra/09-trans-en/final-report.en.md - complete, structure verified, 4 tables intact.
+2026-12-10T17:52:25.6264886+08:00 [04-trans-en] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T17:54:34.9667917+08:00 [Leader] Closure package complete at 4c68e5b (CR approved r5, QA 3/3 clean 67/67). EN/MS/EN/ZH verified: heading+numeric+code-span diffs empty. project-closed withheld: owner monitoring decision pending.
+2026-12-10T17:54:34.9667917+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:04:34.6210118+08:00 [Leader] D15: monitoring waived (owner). Phase 1 signed on its scope; project stays active. Phase 2 opened: TC-020 write adapter dispatched.
+2026-12-10T18:04:34.6210118+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:18:33.0584494+08:00 [Trans-ZH] ZH localized file ready: projects/uniorchestra/10-trans-zh/pending-decisions.zh.md. EN hand-off note attached.
+[Trans-ZH] EN hand-off: 7 headings, items P1-P6, 20 option letters and 8 code spans identical to source; ids, numbers and recommendations unchanged; risk wording not softened.
+2026-12-10T18:18:33.0584494+08:00 [05-trans-zh] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:18:34.0669501+08:00 [Trans-EN] External EN file ready: projects/uniorchestra/09-trans-en/pending-decisions.en.md - ready for publish.
+2026-12-10T18:18:34.0669501+08:00 [04-trans-en] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:18:58.706291+08:00 "[Trans-MS]" [Trans-MS] MS localized file ready: projects/uniorchestra/08-trans-ms/pending-decisions.ms.md. EN hand-off note attached.
+2026-12-10T18:18:58.706291+08:00 [03-trans-ms] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:19:08.100418+08:00 "[Trans-MS]" task done - [Trans] rendered projects/uniorchestra/08-trans-ms/pending-decisions.ms.md - complete; hub_push failed (404, queued)
+2026-12-10T18:33:50.5074469+08:00 [Leader] Phase 2 exit met live: MRs !2/!3/!5 on hello-world, re-run reused branch+file+MR, one marker per job, actor recorded. TC-021F verified. TC-022 (report/export CLI) running.
+2026-12-10T18:33:50.5074469+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:38:39.2023419+08:00 [Dev] TC-022 on main: 8a0481c, report monthly + export decisions (jsonl/csv), 7 new tests (435 total). Empty window reported as empty.
+2026-12-10T18:38:39.2023419+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:44:59.6039977+08:00 [CR] CHANGES REQUIRED 4c68e5b..8a0481c (sha 8a0481c): 3 blockers / 6 majors / 11 nits. B6-1 the writer resolves registry id OR gitlab_id, so a job for acme/second committed to acme/third (reproduced). B6-2 CSV export writes a correlation_id beginning = as a live formula. B6-3 --out <db> truncates the decision log (malformed). 435 tests pass; three of the six majors are invisible to the suite.
+2026-12-10T18:44:59.6039977+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T18:45:17.5560584+08:00 "[CR]" task done - [CR] CHANGES REQUIRED - 3 blockers / 6 majors / 11 nits - sha 8a0481cfccc88f68c903ef98e7543797925024ae
+2026-12-10T18:45:17.5560584+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:03:05.0661777+08:00 [CR] PR n/a (main-only, D7) CHANGES REQUIRED at 6a42b99: 1 blocker / 0 card-major (4 closed) / 5 nits.
+B7-1 gitlab_id is not unique (UNIQUE is account_id+gitlab_id): two linked accounts resolving the same number read the other host's opt-in row - reproduced in both directions. B6-1/B6-2/B6-3 and M6-1..M6-4 all verified closed.
+QA: not ready; the symlink --out test skips on this host and must be recorded as a CONDITION.
+2026-12-10T19:03:05.0661777+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:03:32.4118097+08:00 "[CR]" task done - - Nothing fixed in the product tree; hub push 404 queued as designed (`pending-20261210-180434.json`); no push to any remote.
+2026-12-10T19:03:32.4118097+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:11:26.8841572+08:00 [Dev] TC-023G on main: B7-1 host-scoped resolution, M6-6 URL refusal, POSIX symlink CI green. Code 72d997a, docs 8479f17, 460 tests (1 platform skip).
+2026-12-10T19:11:26.8841572+08:00 [07-dev] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:14:34.9139099+08:00 [CR] APPROVED 72d997a: B7-1 host-scoped + 409 ambiguity, M6-6 _send refusal, M6-5 attribution, N7-1/3/4/5 closed. Symlink test executed in CI run 48532382413 (job test, 1 passed). 2 new nits, non-blocking.
+2026-12-10T19:14:34.9139099+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:14:48.8176776+08:00 "[CR]" task done - [CR] APPROVED - 0 blocker / 0 major / 2 new nits - sha 72d997a227c0e3dc87b488941706c1c32b09ec09
+2026-12-10T19:14:48.8176776+08:00 [08-cr] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:32:30.1145949+08:00 [QA] PASS TC-024: 73/73 criteria (67 matrix + 6 Phase 2). Report: projects/uniorchestra/05-qa/TC-024-report.md.
+2026-12-10T19:32:30.1145949+08:00 [09-qa] hub_push: failed (The remote server returned an error: (404) Not Found.)
+2026-12-10T19:32:51.1525078+08:00 [QA] committed locally 94e65c2 (05-qa reports + 369 evidence files); [Git] to push. Hub queue: 1 pending.
+2026-12-10T19:32:51.1525078+08:00 [09-qa] hub_push: failed (The remote server returned an error: (404) Not Found.)
+2026-12-10T19:33:15.2457274+08:00 "[QA]" task done - [QA] PASS - TC-024: 73/73 criteria (67 matrix + 6 Phase 2), 0 FAIL, 0 CONDITION, 47 OPEN on 8479f17.
+2026-12-10T19:33:15.2457274+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:35:02.3887525+08:00 [QA] TC-024 on 8479f17: PASS 73/73 (67 matrix + 6 Phase 2), 0 FAIL, 0 CONDITION, 47 OPEN. CR r8 approved code at 72d997a; head differs by docs only.
+2026-12-10T19:35:02.3887525+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:35:02.8096144+08:00 [Leader] Phase 2 signed: CR r8 APPROVED + QA PASS. 460 tests, live MRs !2/!3/!5. Phase 3/5 blocked on P1/P3; A/B on P6. Nit batch N8-1/2/3 recorded, not churned.
+2026-12-10T19:35:02.8096144+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
