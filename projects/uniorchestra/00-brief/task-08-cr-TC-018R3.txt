@@ -1,0 +1,28 @@
+TC-018R3 — CR round 3: confirm the round-2 fixes (short, targeted)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-10-code-review-r3.md`. Read-only product repo.
+- Target: C:\Users\Admin\work\uniorchestra @ `b6e938e`; changed range `66047ad..b6e938e`.
+- Prior rounds: `2026-12-10-code-review.md`, `2026-12-10-code-review-r2.md`.
+
+WHAT TO DO — short round, only the changed surface
+
+1. Close-out of round-2 blockers (reproduce yourself, state CLOSED / STILL OPEN):
+   - B-N1: an anonymous machine POST to `/webhooks/gitlab` with a valid `X-Gitlab-Token` is accepted
+     (not redirected); wrong secret -> 401; a browser cross-site POST -> 403.
+   - B-N2: `python -m uniorchestra token show` prints both secrets; `token rotate` invalidates the old
+     operator session and the old orca bearer; `TeamAgent` has a supported path to the orca token.
+2. Close-out of the four majors: renew identity (409 on foreign team), single-transaction
+   state+decision (inject a failure, prove neither survives), default idempotency key, stale-lease
+   deadline reaching a terminal state.
+3. New-surface review, limited to what TC-018G added: the token CLI (does it write the value into a
+   log or decision?), the auth exempt list (any other route now accidentally public?), the transaction
+   refactor (any path left on two connections?), the stale deadline (can it double-fail or requeue a
+   live job?).
+4. QA-readiness opinion: one paragraph, yes/no, with the reason.
+
+RULES
+- Findings in the same format: `file:line — wrong — why — exact fix`, ranked.
+- Do not re-open round-1/2 items that are closed unless the new commit made them worse.
+- Verdict: APPROVED / APPROVED WITH CONDITIONS / CHANGES REQUIRED + counts.
+- End with `[CR] <verdict> - <blockers/majors/nits>`.

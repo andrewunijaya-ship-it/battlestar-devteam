@@ -1,0 +1,15 @@
+row: TC022-W2 (TC-022) - export decisions is faithful: count, seq order, hashes
+criterion: JSONL export row count equals the decisions table, seq is ascending and equal to the table order, prev_hash/hash/inputs are byte-identical, and verify_chain still passes afterwards.
+
+--- output ---
+$ python harness/phase2_checks.py tc022_export_faithful
+repo: C:\Users\Admin\work\uniorchestra
+decision table rows=7 seqs=[1, 2, 3, 4, 5, 6, 7]
+export exit=0 stderr=''
+exported rows=7
+verify_chain after export=[]
+CONFIRMED: 7 exported rows == 7 table rows, seq order, prev_hash/hash/inputs identical, chain still valid
+[exit 0]
+
+--- verdict ---
+PASS

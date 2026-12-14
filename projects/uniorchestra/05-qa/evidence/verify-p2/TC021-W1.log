@@ -1,0 +1,15 @@
+row: TC021-W1 (TC-021) - branch / file / MR idempotence on re-run
+criterion: A second run of the same job id reports branch_reused, file_unchanged (reason=marker_present) and mr_reused, and issues no file write and no second MR create.
+
+--- output ---
+$ python harness/phase2_checks.py tc021_rerun_idempotent
+repo: C:\Users\Admin\work\uniorchestra
+run1 status='done' reasons=['planning_done', 'rebasing_done', 'pre_review_done', 'pre_review_done', 'testing_done', 'docs_done', 'lint_done', 'branch_created', 'file_written', 'mr_opened', 'commit_done', 'pr_opened'] iid=1
+run1 file content='# observed by job job-tc021-aaaabbbbcccc at 2026-12-10T00:00:00+00:00\n'
+run2 status='done' reasons=['planning_done', 'rebasing_done', 'pre_review_done', 'pre_review_done', 'testing_done', 'docs_done', 'lint_done', 'branch_reused', 'file_unchanged', 'mr_reused', 'commit_done', 'pr_opened'] iid=1
+run2 calls=[('POST', '/api/v4/projects/11/repository/branches', {}), ('GET', '/api/v4/projects/11/repository/files/hello.py', {'ref': 'uniorchestra/job-tc021-aaaabb-3d3b35f39805'}), ('GET', '/api/v4/projects/11/merge_requests', {'source_branch': 'uniorchestra/job-tc021-aaaabb-3d3b35f39805', 'state': 'opened', 'per_page': '100', 'target_branch': 'main'})]
+CONFIRMED: re-run of the same job id: branch_reused + file_unchanged(marker_present) + mr_reused, no file write, no second MR
+[exit 0]
+
+--- verdict ---
+PASS

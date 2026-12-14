@@ -1,0 +1,16 @@
+AC: AC-P2-01
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%2120?level=3
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%2120?level=3 -> 200 (11628 bytes)
+[body] /· state\b/ -> found
+[body] /· control\b/ -> found
+[body] 'PLANNING' -> found
+[body] 'CODING.EDITING' -> found
+[gap] uniorchestra/views/*.py :: /team_review/ -> 0 hit(s) (expect 0)
+[gap] uniorchestra/templates/*.html :: /team_review/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

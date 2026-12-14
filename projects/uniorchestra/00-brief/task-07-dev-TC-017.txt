@@ -1,0 +1,72 @@
+TC-017 — reconciliation: invariants, alerts, handling states (Part VI §59-§66)
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing: `decisions.py` (hash chain), `db.py` (projects, events, decisions, poll_cursor,
+  ledger_*), `ledger/`, `views/`, 335 tests green.
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-008-calibration-reconciliation.md
+- ...\source\Final_6.md §59-§66 (scope, invariants, 6 classes, schema, flow, severity, repair, states, reports)
+
+WHAT TO BUILD
+
+1. `uniorchestra/recon/invariants.py`
+   - A registry of checks, each `{id, description, sql_or_callable, severity, class}`.
+   - Implement the invariants this schema can actually express, at minimum:
+     I-A decision hash chain continuous (`decisions.verify_chain` empty);
+     I-B every `ledger_sample.verdict_id` resolves to a decision row;
+     I-C every `ledger_comparison.sample_id` resolves to a sample;
+     I-D every `events.project_id` resolves to a project;
+     I-E every `poll_cursor.project_id` resolves to a project;
+     I-F every job correlation that has an `ORCA/job_result` also has at least one pipeline row
+         (the TC-014G property, now a standing check);
+     I-G no decision row has `at` in the future relative to the run clock.
+   - For the remaining spec invariants that this schema cannot express (cross-store budget,
+     review-to-approval binding, tenant isolation), register them as `NOT_APPLICABLE` with the
+     reason — visible in the report, never silently dropped, never faked as passing.
+
+2. `uniorchestra/recon/classify.py`
+   - Six classes (missing_reference, hash_mismatch, orphaned_record, duplicate_effect,
+     stale_state, clock_skew) with a severity map (info/warning/critical) and a routing target.
+
+3. `uniorchestra/recon/alerts.py`
+   - `reconciliation_alert` table in `db.SCHEMA` with fields from §61 (alert_id, invariant,
+     classification, severity, entity, first_seen, last_seen, occurrences, status, assignee,
+     fix_kind, notes).
+   - Idempotence: one open alert per (invariant, entity); a repeat run increments `occurrences`
+     and updates `last_seen` instead of creating a second alert.
+   - State machine: open -> acknowledged -> investigating -> fixed | false_positive;
+     illegal transitions raise. `false_positive` requires two confirmations + a reason and appends
+     a pattern row.
+   - Auto-fix whitelist: only `orphaned_record` (delete-able synthetic rows) and `duplicate_effect`;
+     `missing_reference` and `hash_mismatch` are NEVER auto-fixed (raise + record the refusal).
+   - SLA: per-severity minutes; an alert past SLA is flagged `sla_breached` in the report.
+
+4. `uniorchestra/recon/report.py` + CLI
+   - `run_reconciliation(conn, now) -> ReconciliationRun` (checks, alerts created/repeated, by class,
+     by severity, sla_breached).
+   - CLI: `python -m uniorchestra recon [--once] [--db PATH]` printing a one-screen summary.
+   - `CALIBRATION`-style decision rows: append `RECON/run_completed` and `RECON/alert_opened`
+     so reconciliation itself is auditable.
+
+5. Tests `tests/test_recon_*.py`
+   - one fixture per invariant: a clean DB passes all; each violation is detected by its own check
+     and produces exactly one alert of the right class/severity.
+   - idempotence: two consecutive runs -> one alert, occurrences=2.
+   - whitelist: missing_reference/hash_mismatch auto-fix raises and records a refusal.
+   - state machine: legal path works, illegal jump raises; false_positive needs 2 confirmations.
+   - NOT_APPLICABLE invariants appear in the report with reasons and are not counted as failures.
+   - report totals add up (created + repeated == alerts seen).
+
+RULES
+- English only; type hints; no new dependencies; no network.
+- 335 existing tests stay green.
+- Commit message: "TC-017: reconciliation invariants, alerts and handling states".
+- `docs/dev-notes-TC-017.md`: which of the 12 spec invariants are implemented vs NOT_APPLICABLE
+  and why, the class/severity table, what is missing (routing to email/chat, monthly trend).
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.

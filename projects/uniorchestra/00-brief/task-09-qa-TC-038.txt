@@ -1,0 +1,44 @@
+TC-038 — QA: three clean runs on the Phase 3–5 head
+
+WHERE TO WORK
+- `projects/uniorchestra/05-qa/`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ HEAD of `main` after TC-036; record the sha.
+- Prior: TC-024 passed `8479f17` (73/73, 47 OPEN). Everything since is new surface.
+
+WHAT CHANGED THAT YOU MUST GRADE (new rows, one each)
+
+1. Roster and models: a saved roster with five distinct ids reports independence; a duplicated id is
+   refused in `strict` and recorded in `degraded`; `provider_count == 1` emits the single-provider
+   sentence; every verdict carries `roster_hash` and the five pairs.
+2. Locks: a second job cannot rebase the same branch (typed refusal, no partial write).
+3. Idempotency: retry in the same coder round creates no second artifact; duplicate `ci.finished` creates
+   no second `TestReport`.
+4. Budget: over-allocation refuses with the role named; reallocation requires a decision row.
+5. Escalation: 4 h boundary (3:59 none, 4:01 one), no duplicate alerts on a second sweep, two escalations
+   → DLQ.
+6. Review wiring: an MR opened by a job reaches `REVIEWING` and a verdict; `--no-review` records
+   `review_skipped`; no roster → `ESCALATED / no_roster_configured` (never APPROVED).
+7. Rules-first: a protected path produces a verdict with **zero** model calls.
+8. Decision view: fold levels derived from the verdict; 49-char override refused, 50 accepted; override on
+   a non-escalated verdict refused server-side.
+9. Timeline: mode A default, mode B dashed rail, mode C highlight; 1000 events render under 2 s.
+10. Adapter parity: the same logical event through both adapters yields identical decisions and identical
+    `why` text.
+11. Hermetic suite: the suite passes with no provider key in the environment.
+12. **Review spend is real (CR r9 B9-1)**: after a live job the verdict payload shows a non-zero review
+    charge derived from token usage, and setting the `review` allocation below that cost produces
+    `review_budget_exhausted`. A tree where a review costs `0.0` fails this row.
+13. **No advance without a verdict (M9-1)**: with persistence forced to fail, the job escalates
+    (`verdict_not_recorded`) and never reaches `REVIEWING.APPROVED`.
+14. **Roster hash proof executes**: the hash-movement test runs in the hermetic CI step (not deselected
+    by `addopts`), and changing one role changes the hash.
+
+RULES
+- D13 stands: grade the delivered rows; the rest stay OPEN, never PASS.
+- A skipped or unexecuted check is CONDITION. A flake is FAIL and stops the run.
+- For each row: the check, the command, the observed output (paste), and PASS/FAIL/CONDITION.
+- Do not edit the product repo. Do not invent a fixture: use the repo's own tests and CLI.
+
+DELIVERABLE
+`TC-038-report.md` naming the sha, three runs r1/r2/r3, evidence under `evidence/phase3-r{1,2,3}/`, the
+new-row table, and the updated OPEN count. End with `[QA] <verdict> - <pass/fail/condition/open>`.

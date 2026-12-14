@@ -1,0 +1,13 @@
+AC: AC-P3-04
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p3_04_prompt_version_aggregation
+
+--- output ---
+Report fields: ['findings', 'patch_hash', 'prompt_version', 'report_id', 'reviewer', 'reviewer_model', 'severity', 'verdict']
+ReviewVerdict fields: ['aggregate', 'blocking_reasons', 'job_id', 'model_pair', 'patch_hash', 'reports', 'requires_human', 'verdict_id']
+CONFIRMED: prompt_version on Report, absent from ReviewVerdict
+[exit 0]
+
+--- verdict ---
+PASS

@@ -1,0 +1,30 @@
+2026-12-10T13:09:21.3137921+08:00 [07-dev] [Dev] Phase-1 slice + project registry on main: commit e29cdf8, 30 tests green, CI 48477189173 success. Not CR-reviewed, not QA-run.
+2026-12-10T13:09:21.3137921+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/
+2026-12-10T14:08:41.8712721+08:00 ["[Dev]"] launched backend=opencode exit=1
+2026-12-10T14:08:41.8712721+08:00 ["[Dev]"] "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:08:41.9044376+08:00 [07-dev] "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:14:36.3852180+08:00 ["[Dev]"] launched backend=opencode exit=1
+2026-12-10T14:14:36.3852180+08:00 ["[Dev]"] "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:14:36.4197720+08:00 [07-dev] "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+2026-12-10T14:16:21.7309196+08:00 [07-dev] [Dev] TC-004 team_patch core on main: commit c644eaf, fix 15311da, 125 tests green, CI success. No CR yet.
+2026-12-10T14:16:21.7309196+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-004.md
+2026-12-10T14:23:15.1237024+08:00 [07-dev] [Dev] TC-005 orca core on main: 6e70bd1, 50 new tests (175 total), CI 48486803093 success. Not wired to HTTP/Postgres, no CR.
+2026-12-10T14:23:15.1237024+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-005.md
+2026-12-10T14:32:21.1510075+08:00 [07-dev] [Dev] TC-006 team_review core on main: ffb1b8b, 78 new tests (253 total), CI 48488071442 success. No model calls, no CR.
+2026-12-10T14:32:21.1510075+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-006.md
+2026-12-10T14:35:22.3905402+08:00 [07-dev] [Dev] TC-012 token scope diagnostics on main: c7889d6, probe-before-persist, self-endpoint fallback, 5 new tests (258 total), CI 48488494473 success.
+2026-12-10T14:35:22.3905402+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-012.md
+2026-12-10T14:54:59.6403187+08:00 [07-dev] [Dev] TC-013 poller on main: 6c1b401, cursor+dedupe+429, 9 new tests (267 total). Real poll of hello-world!1 stored once, re-poll deduped.
+2026-12-10T14:54:59.6403187+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-013.md
+2026-12-10T15:36:51.6302626+08:00 [07-dev] [Dev] TC-014/014F/014G on main: 2ba1e48, orca HTTP+dispatch+agent wired, decisions shipped in result, 284 tests. CR pending.
+2026-12-10T15:36:51.6302626+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-014.md
+2026-12-10T15:45:45.7639994+08:00 [07-dev] [Dev] TC-015/015F on main: 758b5a6, 2.G view with L0-L3, jobs/registry split, 302 tests. Screenshots committed.
+2026-12-10T15:45:45.7639994+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-015.md
+2026-12-10T15:56:57.2809356+08:00 [07-dev] [Dev] TC-016 on main: b785556, calibration ledger + sampling + metrics + correlation queries, 33 new tests (335 total). CR pending.
+2026-12-10T15:56:57.2809356+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-016.md
+2026-12-10T16:36:51.9928885+08:00 [07-dev] [Dev] TC-018F on main: 66047ad, 4 CR blockers closed (auth+CSRF, orca bearer+team id, CI lease, restart durability), 383 tests, repro script included.
+2026-12-10T16:36:51.9928885+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-018F.md
+2026-12-10T18:38:39.2023419+08:00 [07-dev] [Dev] TC-022 on main: 8a0481c, report monthly + export decisions (jsonl/csv), 7 new tests (435 total). Empty window reported as empty.
+2026-12-10T18:38:39.2023419+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-022.md
+2026-12-10T19:11:26.8841572+08:00 [07-dev] [Dev] TC-023G on main: B7-1 host-scoped resolution, M6-6 URL refusal, POSIX symlink CI green. Code 72d997a, docs 8479f17, 460 tests (1 platform skip).
+2026-12-10T19:11:26.8841572+08:00 [07-dev] artifact: projects/uniorchestra/03-dev/dev-notes-TC-023G.md

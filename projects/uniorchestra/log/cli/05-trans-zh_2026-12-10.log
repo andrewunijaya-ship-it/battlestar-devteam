@@ -9,3 +9,5 @@
 [Trans-ZH] EN hand-off: 7 headings, items P1-P6, 20 option letters and 8 code spans identical to source; ids, numbers and recommendations unchanged; risk wording not softened.
 2026-12-10T18:18:33.0584494+08:00 [05-trans-zh] artifact: projects/uniorchestra/10-trans-zh/pending-decisions.zh.md
 2026-12-10T18:18:41.2431106+08:00 [05-trans-zh] [Trans] rendered projects/uniorchestra/10-trans-zh/pending-decisions.zh.md - complete, 7 headings / items P1-P6 / 20 option letters / 8 code spans verified identical; hub_push: failed (404, queued).
+2026-12-10T18:18:58.9934897+08:00 ["[Trans-ZH]"] launched backend=hermes exit=0
+2026-12-10T18:18:58.9934897+08:00 ["[Trans-ZH]"] "[Trans-ZH]" task done - [Trans] rendered projects/uniorchestra/10-trans-zh/pending-decisions.zh.md - complete, structure/ids/numbers verified, hub push queued (404).

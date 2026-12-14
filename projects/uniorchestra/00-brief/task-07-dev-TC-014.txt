@@ -1,0 +1,69 @@
+TC-014 — wiring: orca HTTP service, dispatch loop, team agent
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing packages (do not rewrite): `uniorchestra/orca/` (contract, registry, router, leases, queue),
+  `uniorchestra/team_patch/` (engine + artifacts + states), `uniorchestra/team_review/`,
+  `uniorchestra/poller.py`, `events.py`, `decisions.py`, `app.py`, `db.py`. 267 tests green.
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-014-wiring.md
+- ...\source\Final_1.md §11 (A-4.3 contract, A-4.4 lease, A-4.5 handoff, I11) and
+  ...\source\Report_for_User_view.md Diagram D (dispatch over the network, lease-based)
+- Code you must reuse: `orca.registry.Registry`, `orca.router.route`, `orca.leases.InMemoryLeaseStore`,
+  `orca.queue.JobQueue`, `team_patch.engine.TeamPatchEngine`, `decisions.append`.
+
+WHAT TO BUILD
+
+1. `uniorchestra/orca/server.py`
+   - `create_orca_app(db_path) -> FastAPI` with routes:
+     POST /orca/teams/register            body: TeamRegistration fields
+     POST /orca/teams/{team_id}/heartbeat body: {load?}
+     POST /orca/jobs                      body: {correlation_id, required_capabilities[], model_tier?, subject}
+     POST /orca/jobs/pull?team_id=X       -> 200 {job, lease} or 204
+     POST /orca/jobs/{job_id}/renew       -> lease
+     POST /orca/jobs/{job_id}/result      body: {status, detail}
+     POST /orca/jobs/{job_id}/ack         -> 200
+     GET  /orca/fleet                     -> {teams:[...], totals:{...}}
+     GET  /orca/jobs/{job_id}             -> {state, lease, decisions[]}
+   - State lives in app.state (registry, queue, lease store, jobs dict). SQLite is used ONLY for
+     the decision log (existing `decisions.append`), so no new tables are needed.
+   - Enqueue routes immediately. If `route()` raises NoTeamAvailable, keep the job `pending` and
+     write an `ORCA/no_team` decision with the rejection reasons; return 409 with the reasons.
+   - `tick(now)` method: sweep expired leases -> requeue exactly once -> attempt re-route ->
+     write `ORCA/lease_expired` and `ORCA/job_routed` as appropriate. Must be callable from tests
+     with an injected clock.
+   - Decision stages: always `ORCA`, reason codes `job_queued`, `job_routed`, `lease_issued`,
+     `lease_renewed`, `job_result`, `job_acked`, `lease_expired`, `no_team`.
+
+2. `uniorchestra/agent.py`
+   - `TeamAgent(client, registration, executor, heartbeat_every=..., poll_every=...)` with
+     `start()/stop()/cancel()`; all timing injectable so tests never sleep.
+   - `patch_executor(job) -> JobResult`: builds a `TeamPatchEngine` for the job's correlation_id,
+     drives it through a deterministic sequence of stub artifacts (Intent -> Plan -> Patch ->
+     PreReview approve -> TestReport pass -> DocsPatch -> LintReport clean -> CommitRef -> PR ->
+     CIStatus green), and returns the final state. No model, no network, no GitLab.
+   - An executor that fails must report status `failed`; an executor that raises must not kill
+     the agent loop (log + report).
+
+3. Tests `tests/test_orca_wiring.py` (fastapi TestClient + injected clocks, no sleeps)
+   - happy path: agent registers -> job enqueued -> routed -> pulled -> result -> ack; the job's
+     decisions share one correlation_id and `why.summarize` renders them.
+   - no team qualifies -> 409 with reasons, job still pending, fleet unchanged.
+   - crash: pull, do not renew, tick past TTL -> requeued once -> second team completes it;
+     the job is never duplicated (total constant).
+   - AWAITING_CI does not hold a slot: with one job blocked, a second job routes.
+   - duplicate result rejected; duplicate ack is a no-op.
+   - bad team_id on pull -> 400/404, never a 500.
+
+RULES
+- English only; type hints; no new dependencies (fastapi/httpx/pytest already installed).
+- Do not change existing modules' public behaviour; additions are fine.
+- Commit message: "TC-014: orca HTTP service, dispatch loop and team agent".
+- `docs/dev-notes-TC-014.md`: route table, decision codes, the single-writer limitation,
+  what is missing (Postgres lease store, auth, real executor), test count.
+
+DONE WHEN
+- pytest passes (267 existing + new); pushed to main; hand-off line includes the commit sha.

@@ -1,0 +1,19 @@
+row: TC021-W2 (TC-021) - one marker line per job id in the produced diff
+criterion: Two runs of one job id leave exactly one marker line; a second job id adds exactly its own line; the diff against the base is the single marker line.
+
+--- output ---
+$ python harness/phase2_checks.py tc021_marker_per_job
+repo: C:\Users\Admin\work\uniorchestra
+statuses='done'/'done'/'done'
+branch A content='# observed by job job-tc021-marker-aaaa at 2026-12-10T01:00:00+00:00\n'
+branch B content='# observed by job job-tc021-marker-bbbb at 2026-12-10T02:00:00+00:00\n'
+marker lines: job A=1 (after two runs), job B=1
+diff against empty base:
+  +# observed by job job-tc021-marker-aaaa at 2026-12-10T01:00:00+00:00
+added lines=1
+file_written rows across both runs=1
+CONFIRMED: one marker line per job id: two runs of job A leave one line, job B leaves its own, diff = exactly one added line
+[exit 0]
+
+--- verdict ---
+PASS

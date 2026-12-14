@@ -1,0 +1,21 @@
+TC-018R4 — CR round 4: confirm TC-018H (short)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-10-code-review-r4.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ `2128d51`; changed range `b6e938e..2128d51`.
+- Prior: r1, r2, r3.
+
+WHAT TO CHECK (only this diff)
+1. M3-1 close-out: a holder heartbeat on a stale CI lease revives it and the late result is accepted;
+   a foreign heartbeat is 409 and changes nothing; no-heartbeat still abandons exactly once;
+   `renew_failed` is recorded once and does not kill the agent loop. Reproduce yourself.
+2. M3-2 close-out: no 40+ char secret-shaped string remains in `docs/` or `README.md`; the guard test
+   is not vacuous (state which patterns it exempts and why they are safe).
+3. New-surface review of the diff only: can revival resurrect a job that already finished? can the
+   revive path double-extend or skip a sweep cycle? does `renew_failed` leak a token or job subject?
+4. Verdict: is `2128d51` the sha you would approve for QA sign-off? State APPROVED (no conditions) /
+   APPROVED WITH CONDITIONS / CHANGES REQUIRED, with counts, and one line on any carried majors.
+
+RULES
+- Same finding format. Do not re-review closed rounds.
+- End with `[CR] <verdict> - <blockers/majors/nits>`.

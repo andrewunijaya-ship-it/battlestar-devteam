@@ -1,0 +1,32 @@
+TC-019F — QA: three clean runs on the final build (post TC-018H)
+
+WHERE TO WORK
+- Your directory: projects/uniorchestra/05-qa/. Do not touch the product repo, do not push.
+- Target: C:\Users\Admin\work\uniorchestra @ HEAD of `main` (record the exact sha you tested).
+- Reuse your existing harness. Do NOT rewrite it unless a row's check is wrong; if it is, say which
+  row and why in the report.
+
+CONTEXT
+Your TC-019 runs graded `b6e938e`. Since then the tree moved to `2128d51` (TC-018H: stale-lease
+revival, renew-failure surfacing, docs secret redaction + guard). Those changes are inside the
+delivered scope (lease behaviour, token handling), so the three clean runs must be redone on the
+new sha. The earlier reports stay on disk as the historical record.
+
+WHAT TO DO
+1. Run the harness three times against the current HEAD, writing:
+   - `2026-12-10-final-report-r1.md`, `-r2.md`, `-r3.md`
+   - evidence into `evidence/final-r1/`, `final-r2/`, `final-r3/`
+2. Each report: tested sha, suite result you observed, 114 rows, PASS/FAIL/CONDITION/OPEN, the OPEN
+   list, and the "gates not run" section (unchanged list is fine, but restate it).
+3. If any delivered row FAILs or is CONDITION: stop after that run, report it, do not run the rest.
+4. Update `TC-019-report.md` (the index) to point at the final runs, keeping the b6e938e runs linked
+   as superseded. State plainly which sha the sign-off covers.
+5. Two documentary items from your earlier index — `AC-P2-06` (matrix PARTIAL vs owner OD-3) and
+   `AC-P6-01` (evidence cites invariants absent from the registry) — remain open. Do not silently
+   fix the matrix; restate them in the final index as open documentary defects.
+
+RULES
+- A skipped or unexecuted check is CONDITION, never PASS. A flaky check is FAIL.
+- Three consecutive clean runs = zero FAIL and zero CONDITION among the 67 delivered rows, every
+  check re-executed in each run.
+- End with: [QA] <verdict> - <pass/fail/condition/open>.

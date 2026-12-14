@@ -1,0 +1,30 @@
+TC-023R7 — CR round 7: close-out of the write-path blockers (short)
+
+WHERE TO WORK
+- Write `projects/uniorchestra/04-cr/2026-12-10-code-review-r7.md`. Read-only product repo.
+- Target: `C:\Users\Admin\work\uniorchestra` @ `6a42b99`; changed range `8a0481c..6a42b99`.
+- Prior: r6 (`8a0481c`, 3 BLOCKER).
+
+WHAT TO CONFIRM — reproduce yourself, do not read the dev note
+
+1. **B6-1** wrong-project resolution: construct registry rows where one project's local id equals
+   another's `gitlab_id` (e.g. row id 1/gitlab 3 active, row id 3/gitlab 50 inactive) and call the
+   writer with `3`. It must reach the active project (a real HTTP path to `/projects/3`), never resolve
+   to the inactive row's guards. Also confirm the parameter names are now unambiguous.
+2. **B6-3** `--out` guards: equal to the DB path, a path outside the working tree, and a missing parent.
+   Each must refuse; the DB must be byte-identical afterwards (hash).
+3. **B6-2** CSV neutralisation: `csv_cell()` prefixes `= + - @`. Leader observation to judge: a value
+   with **leading whitespace then `=`** (`" {=x"`) is not neutralised, although the card asked for
+   "after a leading tab/space". Decide whether that is a blocker, a major, or a nit — and say why.
+   Also note that no current export column can begin with a formula character (`inputs` is JSON and
+   starts with `{`), so the risk is latent rather than live; say whether that changes the severity.
+4. **Majors**: per-run write budget (not a module global), project `default_branch` protected,
+   per-job decision filtering, collision-free branch suffix.
+5. **Platform gap**: `tests/test_report_and_export.py:341` skips on this host ("symlinks are not
+   available"). That means the symlink refusal is unverified here. State what that leaves open and
+   whether QA must record it as a CONDITION.
+
+RULES
+- Verdict: APPROVED / APPROVED WITH CONDITIONS / CHANGES REQUIRED, with counts and the sha.
+- Any finding: `file:line — wrong — why — fix`, reproduced or labelled unverified.
+- End with `[CR] <verdict> - <counts>`.

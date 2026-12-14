@@ -1,0 +1,82 @@
+TC-005 (part A) — orca control plane core: registry, router, leases, queue
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra (product repo, private GitHub), branch main ONLY.
+- Commit directly to main, then `git push origin main`. No branches, no pull requests, no gh-ship.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe   (tests: ./.venv/Scripts/python.exe -m pytest -q).
+- The tree already contains Phase-1 code and `uniorchestra/team_patch/` (125 tests green).
+  Leave both alone; this task adds a new package.
+
+READ FIRST (spec, Chinese, read-only)
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-005-orca-router-leases.md
+- ...\source\Final_1.md  section 11 (integration: A-4.3 contract, A-4.4 lease, A-4.5 handoff, I11)
+- ...\source\Report_for_User_view.md  Diagrams C, D, E (self-registration, lease dispatch, failure modes)
+
+WHAT TO BUILD — new package `uniorchestra/orca/`, pure library, no server, no storage, no network
+
+1. `contract.py`
+   - `TeamRegistration` dataclass: team_id, capabilities (set[str]), model_tier (low|std|high),
+     os, slots, budget_cap, budget_used, endpoint, registered_at, last_heartbeat, health
+     (ok|half|down), circuit_open (bool).
+   - `TeamContract` Protocol with exactly five members from A-4.3: can_handle(job),
+     capacity(), health(), execute(job), cancel(job). Nothing else may be required of a team —
+     a test asserts the Protocol's member set and that adding a member would break it.
+
+2. `registry.py`
+   - register(registration) -> upsert; a re-register refreshes heartbeat and capabilities.
+   - heartbeat(team_id, load=None) -> bool; unknown team returns False (do not create).
+   - expire(now, timeout=90s) -> list[team_id] removed after the heartbeat window.
+   - get/list/by_capability; duplicate registration with a different endpoint replaces it.
+   - No orca restart is needed for a new team to appear (assert via a test that registers after build).
+
+3. `router.py`
+   - `route(job, teams)` -> `RouteDecision(team_id, reasons, score)` or raise `NoTeamAvailable`
+     (never a silent drop — I11).
+   - Criteria, in order: required_capabilities subset of team.capabilities; free slots > 0;
+     budget_used < budget_cap; health == ok or half (half only if nothing else); circuit_open
+     excluded. Tier preference: high > std > low when the job asks for a tier; a job with no
+     tier takes the lowest tier that qualifies (cost discipline).
+   - Deterministic tie-break: lowest load ratio, then tier rank, then team_id (lexicographic).
+     Two identical inputs must always produce the same team.
+
+4. `leases.py`
+   - `LeaseStore` Protocol + `InMemoryLeaseStore`.
+   - issue(job_id, team_id, ttl=30m): one active lease per job; a second issue for the same
+     job returns the existing lease (idempotent) unless it expired.
+   - renew(job_id, at): extends from `at`; extend_for_ci(job_id, at) allowed only while the job
+     is in AWAITING_CI.
+   - sweep(now): expired leases become `expired` and return the job to the queue exactly once.
+   - ack(job_id): releases the lease and marks the result accepted; a second ack is a no-op.
+
+5. `queue.py`
+   - Job states: pending, leased, blocked_on_ci, done, failed. Counters: pending, in_flight
+     (leased only, NOT blocked_on_ci), blocked_on_ci, done, failed.
+   - `spillback(job)`: a full/blocked team returns the job to pending; invariant
+     total = pending + in_flight + blocked_on_ci + done + failed must hold after every operation.
+   - `snapshot()` -> dict for the future ops view (one row per team: capacity, load, tier,
+     budget) plus fleet totals.
+
+6. Tests `tests/test_orca_*.py` (pytest, no network, no sleeps)
+   - Register/heartbeat/expire; re-register updates; unknown heartbeat returns False.
+   - Route: capability mismatch never selected; over-budget team never selected; down team
+     excluded; half-health only when nothing healthy exists; tier preference both directions;
+     deterministic tie-break; NoTeamAvailable raised when nothing qualifies.
+   - Leases: idempotent issue; renew extends; extend_for_ci refused outside AWAITING_CI;
+     expiry requeues exactly once; ack is idempotent; a crashed team's job completes on
+     another team (simulate by expiring and re-routing).
+   - Queue: AWAITING_CI does not consume a slot; spillback never loses a job (100-iteration
+     invariant); counters match after each transition.
+   - Vocabulary: no GitLab terms in `uniorchestra/orca/` source (grep-style assertion over the
+     package files: merge_request, pipeline, approval_rule, project_id, label).
+
+RULES
+- English in code and comments. Type hints, dataclasses, no new dependencies.
+- Do not modify existing modules; the 125 existing tests must stay green.
+- Commit message: "TC-005: orca registry, router, leases and queue (pure core)".
+- Write `docs/dev-notes-TC-005.md`: what exists, AC mapping, what is deliberately missing
+  (HTTP transport, Postgres lease store, worker processes), test count.
+
+DONE WHEN
+- `pytest -q` passes (125 existing + new).
+- pushed to main; hand-off line `[Dev] ... - ...` includes the commit sha.

@@ -1,0 +1,19 @@
+AC: AC-P4-16
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%219?level=1
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%219?level=1 -> 200 (8800 bytes)
+[body] '↻ 3' -> found
+[present] uniorchestra/views/fold.py :: /loop: bool/ -> 1 hit(s)
+          uniorchestra/views/fold.py:262: loop: bool
+[present] uniorchestra/views/fold.py :: /\bfailed\b/ -> 5 hit(s)
+          uniorchestra/views/fold.py:152: failed = 0
+          uniorchestra/views/fold.py:158: failed += 1
+          uniorchestra/views/fold.py:159: return max(retries, failed)
+[gap] uniorchestra/templates/*.html :: /\u8d85\u4e0a\u9650/ -> 0 hit(s) (expect 0)
+[gap] uniorchestra/views/fold.py :: /max_round/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

@@ -9,3 +9,5 @@
 2026-12-10T18:18:34.0669501+08:00 [04-trans-en] artifact: projects/uniorchestra/09-trans-en/pending-decisions.en.md
 2026-12-10T18:18:36+08:00 [04-trans-en] hub_push: failed (404 /groups/battlestar-devteam/messages) - queued under log/hub/
 2026-12-10T18:18:36+08:00 [04-trans-en] verification: 7 H2 headings, 19 bold lead-ins, P1..P6, option letters a-c, numbers, code spans and answer-format line identical to source; wording pass only.
+2026-12-10T18:18:50.9111395+08:00 ["[Trans-EN]"] launched backend=hermes exit=0
+2026-12-10T18:18:50.9111395+08:00 ["[Trans-EN]"] "[Trans-EN]" task done - [Trans] rendered projects/uniorchestra/09-trans-en/pending-decisions.en.md - complete, structure and all P1..P6 decisions verified identical to source.

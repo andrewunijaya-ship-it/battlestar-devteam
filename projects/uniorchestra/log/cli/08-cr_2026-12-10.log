@@ -49,3 +49,6 @@ QA: not ready; the symlink --out test skips on this host and must be recorded as
 2026-12-10T19:03:32.3892629+08:00 ["[CR]"] "[CR]" task done - - Nothing fixed in the product tree; hub push 404 queued as designed (`pending-20261210-180434.json`); no push to any remote.
 2026-12-10T19:03:32.4118097+08:00 [08-cr] "[CR]" task done - - Nothing fixed in the product tree; hub push 404 queued as designed (`pending-20261210-180434.json`); no push to any remote.
 2026-12-10T19:14:34.9139099+08:00 [08-cr] [CR] APPROVED 72d997a: B7-1 host-scoped + 409 ambiguity, M6-6 _send refusal, M6-5 attribution, N7-1/3/4/5 closed. Symlink test executed in CI run 48532382413 (job test, 1 passed). 2 new nits, non-blocking.
+2026-12-10T19:14:48.7890293+08:00 ["[CR]"] launched backend=hermes exit=0
+2026-12-10T19:14:48.7890293+08:00 ["[CR]"] "[CR]" task done - [CR] APPROVED - 0 blocker / 0 major / 2 new nits - sha 72d997a227c0e3dc87b488941706c1c32b09ec09
+2026-12-10T19:14:48.8176776+08:00 [08-cr] "[CR]" task done - [CR] APPROVED - 0 blocker / 0 major / 2 new nits - sha 72d997a227c0e3dc87b488941706c1c32b09ec09

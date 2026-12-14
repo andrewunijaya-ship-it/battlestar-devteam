@@ -1,0 +1,461 @@
+[launch] role=07-dev backend=opencode project=uniorchestra card=C:\Users\Admin\battlestar-devteam\.launch\07-dev-2026-12-10.md
+[0m
+> build ┬╖ deepseek-flash
+I'll start by inspecting the existing work in the product repo and the spec.
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; dir uniorchestra\team_patch; dir tests
+Directory: C:\Users\Admin\work\uniorchestra\uniorchestra\team_patch
+
+[32;1mMode   [0m[32;1m              LastWriteTime[0m[32;1m         Length[0m[32;1m Name[0m
+[32;1m----   [0m [32;1m             -------------[0m [32;1m        ------[0m [32;1m----[0m
+-a---          10/12/2026  2:06 PM            854 __init__.py
+-a---          10/12/2026  2:08 PM           9478 artifacts.py
+-a---          10/12/2026  2:11 PM          31496 engine.py
+-a---          10/12/2026  2:07 PM          12042 states.py
+
+    Directory: C:\Users\Admin\work\uniorchestra\tests
+
+[32;1mMode   [0m[32;1m              LastWriteTime[0m[32;1m         Length[0m[32;1m Name[0m
+[32;1m----   [0m [32;1m             -------------[0m [32;1m        ------[0m [32;1m----[0m
+d----          10/12/2026  1:06 PM                [44;1m__pycache__[0m
+-a---          10/12/2026  1:05 PM              0 __init__.py
+-a---          10/12/2026  1:05 PM           3390 conftest.py
+-a---          10/12/2026  1:05 PM           1431 test_audit.py
+-a---          10/12/2026  1:06 PM           2411 test_projects.py
+-a---          10/12/2026  1:05 PM           1545 test_settings.py
+-a---          10/12/2026  1:06 PM           3295 test_webhook.py
+-a---          10/12/2026  1:05 PM           3369 test_why.py
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; git status; git log --oneline -3
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	uniorchestra/team_patch/
+
+nothing added to commit but untracked files present (use "git add" to track)
+e29cdf8 TC-001/TC-003: phase-1 control plane (read-only)
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py 
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/__init__.py 
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/states.py 
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py 
+> build ┬╖ deepseek-flash
+The existing code is substantial. Let me read the spec's key sections to verify correctness.
+[0m$ [0mcd C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief; (Get-Item source\Final_1.md).Length; (Get-Item TC-004-team-patch.md).Length
+35056
+3195
+[0m$ [0mcd C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief; Select-String -Path source\Final_1.md -Pattern '^#{1,4}\s' | Select-Object -First 120 | ForEach-Object { "$($_.LineNumber): $($_.Line)" }
+1: # Report: Mapping `battlestar-devteam` Ship-it  `team_patch`
+9: ## ??
+29: ## 1. ????
+42: ## 2. ?????
+44: ### 2.1 ship-it ???(battlestar-devteam)
+62: ### 2.2 team_patch(????)
+74: ## 3. ????
+87: ## 4. ?????(9 ?)
+89: ### ?? 1:Intent  `PLANNING`
+122: ### ?? 2:Rebase  `CODING.REBASING`(???)
+155: ### ?? 3:Review(??) `REVIEWING.PRE_REVIEWING`(???)
+189: ### ?? 4:Test  `TESTING`
+215: ### ?? 5:Docs  `CODING.DOCUMENTING`(???)
+246: ### ?? 6:Lint  `REVIEWING.FINAL_REVIEWING`(???)
+277: ### ?? 7:Commit  `INTEGRATING.COMMITTING`(???)
+311: ### ?? 8:PR  `INTEGRATING.PR_OPENING`(???)
+346: ### ?? 9:CI/Bots  `INTEGRATING.AWAITING_CI`(???)
+377: ## 5. ??????
+397: ## 6. ??????
+426: ## 7. ????????
+447: ## 8. ???????
+473: ## 9. ????
+521: ## 10. ????
+546: ## 11. ????????
+565: ## 12. ????
+567: ### ?? 1 - ????(2 ?)
+574: ### ?? 2 - ????(2-4 ?)
+580: ### ?? 3 - ???????(4-6 ?)
+586: ### ?? 4 - ?????(??)
+594: ## ?? A:?? schema
+596: ### A.1 `Intent`
+611: ### A.2 `Plan`
+626: ### A.3 `RebaseReport`
+640: ### A.4 `Patch`
+658: ### A.5 `PreReviewReport`
+673: ### A.6 `TestReport`
+689: ### A.7 `DocsPatch`
+702: ### A.8 `LintReport`
+715: ### A.9 `CommitRef`
+731: ### A.10 `PR`
+748: ### A.11 `CIStatus`
+763: ## ?? B:????
+777: ## ?? C:???
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead projects/uniorchestra/00-brief/source/Final_1.md [90m[offset=87, limit=420][0m
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead projects/uniorchestra/00-brief/source/Final_1.md [90m[limit=280, offset=507][0m
+[0mΓåÆ [0mRead projects/uniorchestra/00-brief/TC-004-team-patch.md 
+> build ┬╖ deepseek-flash
+Now let me check the project config and run the existing test suite baseline.
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem -Name; if (Test-Path pyproject.toml) { Get-Content pyproject.toml }; if (Test-Path pytest.ini) { Get-Content pytest.ini }; if (Test-Path setup.cfg) { Get-Content setup.cfg }
+.github
+.pytest_cache
+.venv
+data
+docs
+scripts
+tests
+uniorchestra
+.gitignore
+README.md
+requirements.txt
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; .\.venv\Scripts\python.exe -m pytest -q 2>&1 | Select-Object -Last 20
+..............................                                           [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning in 1.71s
+> build ┬╖ deepseek-flash
+Baseline is 30 passed. Let me inspect the package layout and docs conventions.
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/tests/conftest.py 
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem uniorchestra -Name; Get-ChildItem docs -Name | Select-Object -First 30; Get-Content README.md -TotalCount 40
+__pycache__
+team_patch
+templates
+__main__.py
+app.py
+config.py
+db.py
+decisions.py
+events.py
+gitlab.py
+projects.py
+settings_store.py
+why.py
+adr
+screenshots
+# UniOrchestra
+
+A GitLab-first agentic dev fleet: one coordinator (the **orca**, control plane only)
+routing GitLab work to self-contained dev teams that run the full pipeline and stop
+at a merge request. Humans merge.
+
+**Current state: Phase 1 only - read-only observation.** This build links a GitLab
+account, pulls its project list, lets you mark projects as *active* or *deactivated*
+development, ingests project webhooks, and answers *why* for any merge request from
+an append-only, hash-chained decision log. It never writes to GitLab.
+
+## What works today
+
+| Surface | Behaviour |
+|---|---|
+| `POST /settings/gitlab` | Saves host + token, validates it against `/api/v4/user`, links the account, pulls projects |
+| `GET /` | Dashboard: linked account, project registry with activate/deactivate, recent decisions, chain status |
+| `POST /projects/{id}/toggle` | Moves a project between active and deactivated development (decision recorded) |
+| `POST /webhooks/gitlab` | Ingest (secret-checked, deduped) for `merge_request`, `pipeline`, `note`, `issue`, `push` |
+| `GET /api/v1/why?project=&mr=` | Ordered observed states, actor, SHA, evidence hash, stuck reason |
+| `GET /api/v1/audit` | Verifies the decision hash chain |
+| `python -m uniorchestra why --project g/repo --mr 12` | Same answer on the CLI |
+
+## Quickstart
+
+```bash
+python -m venv .venv
+. .venv/Scripts/activate        # Windows bash;  source .venv/bin/activate elsewhere
+pip install -r requirements.txt
+python -m uniorchestra serve --host 127.0.0.1 --port 8000
+```
+
+Open <http://127.0.0.1:8000>:
+
+1. **Settings**  paste the GitLab host and a **read-only** token (`read_api`), choose a
+   webhook secret. Saving links the account and imports projects.
+2. Dashboard  deactivate the projects you do not want the fleet to look at.
+3. In GitLab, add a webhook to an active project pointing at
+   `http://<host>:8000/webhooks/gitlab` with the same secret, events: merge request
+   events, pipeline events, comments, issues, push.
+> build ┬╖ deepseek-flash
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem uniorchestra\templates -Name; if (Test-Path uniorchestra\templates\team_patch.yaml) { Get-Content uniorchestra\templates\team_patch.yaml -TotalCount 80 }
+base.html
+index.html
+settings.html
+why.html
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Select-String -Path tests\*.py -Pattern '^from tests|^import tests|from conftest' | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line)" }; Get-Content tests\test_audit.py -TotalCount 20
+test_team_patch_artifacts.py:29: from tests.team_patch_support import (
+test_team_patch_states.py:20: from tests.team_patch_support import (
+from __future__ import annotations
+
+from uniorchestra import decisions
+from uniorchestra.db import GENESIS
+
+
+def test_chain_links_and_increments(conn):
+    first = decisions.append(conn, correlation_id="c", stage="PLANNING", reason_code="a")
+    second = decisions.append(conn, correlation_id="c", stage="CODING.EDITING", reason_code="b")
+    assert first["seq"] == 1 and first["prev_hash"] == GENESIS
+    assert second["seq"] == 2 and second["prev_hash"] == first["hash"]
+    assert decisions.verify_chain(conn) == []
+
+
+def test_tampering_is_detected(conn):
+    decisions.append(conn, correlation_id="c", stage="PLANNING", reason_code="a")
+    with conn:
+        conn.execute("UPDATE decisions SET inputs = '{\"actor\":\"someone-else\"}' WHERE seq = 1")
+    assert decisions.verify_chain(conn) == [1]
+> build ┬╖ deepseek-flash
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem tests -Name; git status --short
+__pycache__
+__init__.py
+conftest.py
+team_patch_support.py
+test_audit.py
+test_projects.py
+test_settings.py
+test_team_patch_artifacts.py
+test_team_patch_states.py
+test_webhook.py
+test_why.py
+?? tests/team_patch_support.py
+?? tests/test_team_patch_artifacts.py
+?? tests/test_team_patch_states.py
+?? uniorchestra/team_patch/
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/tests/team_patch_support.py 
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem tests\team_patch_support.py,tests\test_team_patch_*.py,uniorchestra\team_patch\*.py | Select-Object LastWriteTime,Length,Name; Get-Date
+[32;1mLastWriteTime        [0m[32;1m Length[0m[32;1m Name[0m
+[32;1m-------------        [0m [32;1m------[0m [32;1m----[0m
+10/12/2026 2:12:50 PM   9804 team_patch_support.py
+10/12/2026 2:12:55 PM   3564 test_team_patch_artifacts.py
+10/12/2026 2:13:03 PM   5767 test_team_patch_states.py
+10/12/2026 2:11:41 PM   1168 __init__.py
+10/12/2026 2:12:00 PM   9635 artifacts.py
+10/12/2026 2:12:17 PM  32534 engine.py
+10/12/2026 2:12:08 PM  14767 states.py
+                           1
+> build ┬╖ deepseek-flash
+A concurrent run left more files than reported. Let me read the new tests before deciding what to keep.
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/tests/test_team_patch_artifacts.py 
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/tests/test_team_patch_states.py 
+> build ┬╖ deepseek-flash
+The concurrent run left tests referencing exports that may not exist yet. Let me run the suite to see the actual gaps.
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/__init__.py 
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; .\.venv\Scripts\python.exe -m pytest -q 2>&1 | Select-Object -Last 60
+..........................................E............................. [ 81%]
+................                                                         [100%]
+=================================== ERRORS ====================================
+________________________ ERROR at setup of test_report ________________________
+file C:\Users\Admin\work\uniorchestra\tests\team_patch_support.py, line 104
+  def test_report(
+E       fixture 'engine' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, conn, db_path, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, seeded, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\Admin\work\uniorchestra\tests\team_patch_support.py:104
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+uniorchestra\team_patch\artifacts.py:199
+  C:\Users\Admin\work\uniorchestra\uniorchestra\team_patch\artifacts.py:199: PytestCollectionWarning: cannot collect test class 'TestReport' because it has a __init__ constructor (from: tests/test_team_patch_artifacts.py)
+    @dataclass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_team_patch_states.py::test_report
+87 passed, 2 warnings, 1 error in 1.83s
+> build ┬╖ deepseek-flash
+There's a race: files changed after my first read. Let me confirm the tree is now stable before editing.
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-Date -Format o; Get-ChildItem uniorchestra\team_patch\*.py,tests\team_patch_support.py,tests\test_team_patch_*.py | Get-FileHash -Algorithm SHA256 | Select-Object Hash,Path; Start-Sleep -Seconds 4; "---after---"; Get-Date -Format o; Get-ChildItem uniorchestra\team_patch\*.py,tests\team_patch_support.py,tests\test_team_patch_*.py | Get-FileHash -Algorithm SHA256 | Select-Object Hash,Path
+2026-12-10T14:13:21.8496170+08:00
+
+[32;1mHash                                                            [0m[32;1m Path[0m
+[32;1m----                                                            [0m [32;1m----[0m
+7FEA1474B2052DC8E614027DAEFD9C4A7CFD0AB91D95B9C0BD7F1D3A910AB427 C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+464FA590AF8CC4633404E7BA48F07800CB156C7C9698C6631DBDEC9A54D8EFF8 C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+EFD957E4981BF1F090A8F7DBA666F9C361BE98EBC18E6E5BE624062A4C0951FF C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+0437A71D8D38E4E2F4AB72C412456775A4F385CDED8564B16F6E84890167E64A C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+C26276E0728C6D0CA23CE1531379E1C876EAE5F122B80F7B2A6FB31B584BC9C7 C:\Users\Admin\work\uniorchestra\tests\team_patch_sup.
+931FB3093A5A1485236BFBD342FF4509484BD93874165D331F7C57F23FE912E9 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+315E2D03EBA7E342A28267620A5511E1D80267A519362306085E739C9EFD2AA6 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+1C20FCB8819CB5DCCB3870A26171B077954C83DD2EE22231879C2D605AF53A71 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+---after---
+2026-12-10T14:13:25.9207414+08:00
+7FEA1474B2052DC8E614027DAEFD9C4A7CFD0AB91D95B9C0BD7F1D3A910AB427 C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+464FA590AF8CC4633404E7BA48F07800CB156C7C9698C6631DBDEC9A54D8EFF8 C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+EFD957E4981BF1F090A8F7DBA666F9C361BE98EBC18E6E5BE624062A4C0951FF C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+0437A71D8D38E4E2F4AB72C412456775A4F385CDED8564B16F6E84890167E64A C:\Users\Admin\work\uniorchestra\uniorchestra\team_pa.
+C26276E0728C6D0CA23CE1531379E1C876EAE5F122B80F7B2A6FB31B584BC9C7 C:\Users\Admin\work\uniorchestra\tests\team_patch_sup.
+931FB3093A5A1485236BFBD342FF4509484BD93874165D331F7C57F23FE912E9 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+315E2D03EBA7E342A28267620A5511E1D80267A519362306085E739C9EFD2AA6 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+1C20FCB8819CB5DCCB3870A26171B077954C83DD2EE22231879C2D605AF53A71 C:\Users\Admin\work\uniorchestra\tests\test_team_patc.
+> build ┬╖ deepseek-flash
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-ChildItem tests\test_team_patch_*.py | Select-Object Name,Length,LastWriteTime; git status --short
+?? tests/team_patch_support.py
+?? tests/test_team_patch_artifacts.py
+?? tests/test_team_patch_engine.py
+?? tests/test_team_patch_states.py
+?? uniorchestra/team_patch/
+[32;1mName                        [0m[32;1m Length[0m[32;1m LastWriteTime[0m
+[32;1m----                        [0m [32;1m------[0m [32;1m-------------[0m
+test_team_patch_artifacts.py   3564 10/12/2026 2:12:55 PM
+test_team_patch_engine.py     15863 10/12/2026 2:13:26 PM
+test_team_patch_states.py      5985 10/12/2026 2:13:26 PM
+> build ┬╖ deepseek-flash
+The tree is stable now. Let me re-read the changed package files and the new engine tests.
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/tests/test_team_patch_engine.py 
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py 
+> build ┬╖ deepseek-flash
+Let me re-read the current engine and states (they changed since my first pass).
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/states.py 
+> build ┬╖ deepseek-flash
+[0mΓåÆ [0mRead C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py 
+> build ┬╖ deepseek-flash
+The package is nearly complete; the only breakage is a helper named `test_report` that pytest collects. Let me fix that and the `TestReport` collection warning.
+[0mΓ£▒ [0mGrep "test_report" [90min C:/Users/Admin/work/uniorchestra/tests ┬╖ 11 matches[0m
+> build ┬╖ deepseek-flash
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; Get-Date -Format o; Get-ChildItem tests\*.py,uniorchestra\team_patch\*.py | Select-Object LastWriteTime,Length,Name | Sort-Object Name; Start-Sleep -Seconds 6; "---after 6s---"; Get-Date -Format o; Get-ChildItem tests\*.py,uniorchestra\team_patch\*.py | Get-FileHash -Algorithm SHA256 | ForEach-Object { $_.Hash.Substring(0,12) + " " + (Split-Path $_.Path -Leaf) }
+2026-12-10T14:13:57.3551660+08:00
+
+[32;1mLastWriteTime        [0m[32;1m Length[0m[32;1m Name[0m
+[32;1m-------------        [0m [32;1m------[0m [32;1m----[0m
+10/12/2026 1:05:22 PM      0 __init__.py
+10/12/2026 2:11:41 PM   1168 __init__.py
+10/12/2026 2:12:00 PM   9635 artifacts.py
+10/12/2026 1:05:08 PM   3390 conftest.py
+10/12/2026 2:12:17 PM  32534 engine.py
+10/12/2026 2:12:08 PM  14767 states.py
+10/12/2026 2:13:26 PM  10161 team_patch_support.py
+10/12/2026 1:05:31 PM   1431 test_audit.py
+10/12/2026 1:06:38 PM   2411 test_projects.py
+10/12/2026 1:05:08 PM   1545 test_settings.py
+10/12/2026 2:12:55 PM   3564 test_team_patch_artifacts.py
+10/12/2026 2:13:44 PM  15856 test_team_patch_engine.py
+10/12/2026 2:13:30 PM   5990 test_team_patch_states.py
+10/12/2026 1:06:38 PM   3295 test_webhook.py
+10/12/2026 1:05:31 PM   3369 test_why.py
+---after 6s---
+2026-12-10T14:14:03.4164996+08:00
+E3B0C44298FC __init__.py
+38CFE4502780 conftest.py
+B8424A8ADBA1 team_patch_support.py
+76CA8411468F test_audit.py
+FEFA4C92CA43 test_projects.py
+5974B8FC0260 test_settings.py
+931FB3093A5A test_team_patch_artifacts.py
+53EA3EB9E81B test_team_patch_engine.py
+C0DE80CB5F85 test_team_patch_states.py
+DABD068CF7E4 test_webhook.py
+CD1A52A4D5EF test_why.py
+7FEA1474B205 __init__.py
+464FA590AF8C artifacts.py
+EFD957E4981B engine.py
+0437A71D8D38 states.py
+> build ┬╖ deepseek-flash
+The concurrent run completed its rename. Let me run the full suite now.
+[0m$ [0mcd C:\Users\Admin\work\uniorchestra; .\.venv\Scripts\python.exe -m pytest -q 2>&1 | Select-Object -Last 50
+........................................................................ [ 57%]
+.....................................................                    [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Admin\work\uniorchestra\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+uniorchestra\team_patch\artifacts.py:199
+  C:\Users\Admin\work\uniorchestra\uniorchestra\team_patch\artifacts.py:199: PytestCollectionWarning: cannot collect test class 'TestReport' because it has a __init__ constructor (from: tests/test_team_patch_artifacts.py)
+    @dataclass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+125 passed, 2 warnings in 1.74s
+> build ┬╖ deepseek-flash
+All 125 tests pass (30 old + 95 new). Now I'll make a few conservative hardening fixes: suppress the `TestReport` collection warning, actually enforce the docsΓåÆlint ordering and full upstream binding at commit, and make bot-block take precedence over an all-green flag.
+[0mΓåÉ [0mEdit C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py
+Index: C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py
+===================================================================
+--- C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py
++++ C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/artifacts.py
+@@ -199,8 +199,11 @@
+ @dataclass
+ class TestReport(Artifact):
+     BINDING_FIELD: ClassVar[str | None] = "patch_hash"
+ 
++    # Keeps pytest from trying to collect the schema class as a test case.
++    __test__ = False
++
+     patch_id: str = ""
+     patch_hash: str = ""
+     tests_run: list[dict[str, Any]] = field(default_factory=list)
+     coverage_delta: float = 0.0
+
+> build ┬╖ deepseek-flash
+[0mΓåÉ [0mEdit C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+Index: C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+===================================================================
+--- C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
++++ C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+@@ -515,8 +515,22 @@
+                 },
+             )
+             raise StaleInput("LintReport", report.patch_hash, patch.identity())
+ 
++        # Section 4.6 / AC-10: lint must read the same final diff that Docs
++        # was written against; a stale DocsPatch invalidates the lint.
++        if not GUARDS["lint_after_docs"](self):
++            self._rollback_to_editing(
++                trigger="stale_input",
++                inputs={
++                    "stage": State.REVIEWING_FINAL_REVIEWING.value,
++                    "reason": "stale_input",
++                    "patch_hash": patch.identity(),
++                    "docs_patch_hash": getattr(self.artifact("docs_patch"), "main_patch_hash", None),
++                },
++            )
++            raise StaleInput("DocsPatch", "stale docs binding", patch.identity())
++
+         if GUARDS["lint_critical_sast"](self):
+             return self._fail(
+                 "lint_critical",
+                 inputs={"sast_findings": report.sast.get("findings", [])},
+
+> build ┬╖ deepseek-flash
+[0mΓåÉ [0mEdit C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+Index: C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+===================================================================
+--- C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
++++ C:/Users/Admin/work/uniorchestra/uniorchestra/team_patch/engine.py
+@@ -576,8 +576,25 @@
+                 },
+             )
+             raise StaleInput("CommitRef", commit.patch_hash, patch.identity())
+ 
++        # Section 4.7 gate 1: every upstream artifact must still bind the
++        # current Patch before a commit is allowed.
++        if not GUARDS["patch_hash_matches"](self):
++            self._transition(
++                State.REVIEWING_FINAL_REVIEWING,
++                trigger="stale_input",
++                guard_name="fatal_reason",
++                reason_code="stage_failed",
++                inputs={
++                    "stage": State.INTEGRATING_COMMITTING.value,
++                    "reason": "stale_input",
++                    "patch_hash": patch.identity(),
++                    "commit_patch_hash": commit.patch_hash,
++                },
++            )
++            raise StaleInput("CommitRef", "stale upstream binding", patch.identity())
++
+         if not GUARDS["commit_bound"](self):
+             raise GuardFailed("commit message must be conventional")
+         return self._transition(
+             State.INTEGRATING_PR_OPENING,
+
+> build ┬╖ deepseek-flash
+[91m[1mError: [0mSession interrupted: user
+[launch] backend exit=1
+[dual-write] cli=07-dev_2026-12-10.log hub=2026-12-10_group.log hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+[launch] dual-write posted (see projects/uniorchestra/log/hub/ for hub push status)
+[launch] done: "[Dev]" task done - [91m[1mError: [0mSession interrupted: user
+[33;1mWARNING: backend exited 1 - inspect .launch\07-dev-2026-12-10.out.txt[0m

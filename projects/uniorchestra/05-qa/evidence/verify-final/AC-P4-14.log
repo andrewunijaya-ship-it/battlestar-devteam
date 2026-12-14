@@ -1,0 +1,12 @@
+AC: AC-P4-14
+matrix status: IMPLEMENTED
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%218
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%218 -> 200 (7385 bytes)
+[body] '10m' -> found
+[body] '30m CI wait, excluded from team time' -> found
+
+--- verdict ---
+PASS

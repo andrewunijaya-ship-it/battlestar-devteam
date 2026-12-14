@@ -1,0 +1,20 @@
+Render the frozen English final report into English.
+
+SOURCE (read-only, do not edit): projects/uniorchestra/00-brief/final-report.en.md
+OUTPUT: projects/uniorchestra/09-trans-en/final-report.en.md
+Do not write anywhere else.
+
+RULES (binding)
+- Same structure, same headings, same tables, same rows. Every number, date, commit sha, path and
+  link identical to the source.
+- No added facts, no removed caveats, no softened risk language. If the source says a criterion is
+  NOT_IMPLEMENTED, the translation says it too.
+- Keep code identifiers, paths and status words (IMPLEMENTED / PARTIAL / NOT_IMPLEMENTED, APPROVED,
+  D13, D14, TC-019) as-is.
+- Do NOT translate the commit sha or the repository name.
+- Hand-off note to [Leader] stays in English and names: rows rendered, headings rendered, and any
+  term you chose not to translate.
+
+DONE WHEN
+- The output file exists, complete, and every table is intact.
+- End with: [Trans] rendered <path> - <status>.

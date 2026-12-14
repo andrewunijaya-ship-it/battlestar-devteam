@@ -1,0 +1,14 @@
+Render the owner-facing decisions note into English.
+
+SOURCE (read-only): projects/uniorchestra/00-brief/pending-decisions.en.md
+OUTPUT: projects/uniorchestra/09-trans-en/pending-decisions.en.md
+Do not write anywhere else.
+
+RULES
+- Same structure and headings; every number, id (P1..P6) and recommendation identical.
+- No added facts, no softened risk language.
+- Keep code identifiers, paths, option letters (a)/(b)/(c) and the answer-format line as-is.
+- Hand-off note stays in English.
+
+DONE WHEN
+- File exists and is complete. End with: [Trans] rendered <path> - <status>.

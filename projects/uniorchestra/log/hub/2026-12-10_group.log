@@ -133,3 +133,9 @@ QA: not ready; the symlink --out test skips on this host and must be recorded as
 2026-12-10T19:32:30.1145949+08:00 [09-qa] hub_push: failed (The remote server returned an error: (404) Not Found.)
 2026-12-10T19:32:51.1525078+08:00 [QA] committed locally 94e65c2 (05-qa reports + 369 evidence files); [Git] to push. Hub queue: 1 pending.
 2026-12-10T19:32:51.1525078+08:00 [09-qa] hub_push: failed (The remote server returned an error: (404) Not Found.)
+2026-12-10T19:33:15.2457274+08:00 "[QA]" task done - [QA] PASS - TC-024: 73/73 criteria (67 matrix + 6 Phase 2), 0 FAIL, 0 CONDITION, 47 OPEN on 8479f17.
+2026-12-10T19:33:15.2457274+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:35:02.3887525+08:00 [QA] TC-024 on 8479f17: PASS 73/73 (67 matrix + 6 Phase 2), 0 FAIL, 0 CONDITION, 47 OPEN. CR r8 approved code at 72d997a; head differs by docs only.
+2026-12-10T19:35:02.3887525+08:00 [09-qa] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-10T19:35:02.8096144+08:00 [Leader] Phase 2 signed: CR r8 APPROVED + QA PASS. 460 tests, live MRs !2/!3/!5. Phase 3/5 blocked on P1/P3; A/B on P6. Nit batch N8-1/2/3 recorded, not churned.
+2026-12-10T19:35:02.8096144+08:00 [01-leader] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)

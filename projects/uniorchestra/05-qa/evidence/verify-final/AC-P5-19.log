@@ -1,0 +1,13 @@
+AC: AC-P5-19
+matrix status: PARTIAL
+check kind: http
+command: GET /jobs/acme%2Fpayments%23mr%2120?level=3
+
+--- output ---
+$ GET /jobs/acme%2Fpayments%23mr%2120?level=3 -> 200 (11628 bytes)
+[body raw] '"amount":' -> found
+[body raw] '"coder_round":' -> found
+[gap] uniorchestra/templates/*.html :: /budget_realloc/ -> 0 hit(s) (expect 0)
+
+--- verdict ---
+PASS

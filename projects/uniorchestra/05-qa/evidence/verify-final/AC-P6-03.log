@@ -1,0 +1,14 @@
+AC: AC-P6-03
+matrix status: PARTIAL
+check kind: exec
+command: python harness/exec_checks.py p6_03_severity_vocabulary
+
+--- output ---
+SEVERITIES: ('info', 'warning', 'critical')
+SEVERITY_BY_CLASS: {'missing_reference': 'critical', 'hash_mismatch': 'critical', 'orphaned_record': 'warning', 'duplicate_effect': 'warning', 'stale_state': 'warning', 'clock_skew': 'info'}
+ROUTE_BY_CLASS: {'missing_reference': 'on-call', 'hash_mismatch': 'on-call', 'orphaned_record': 'ticket', 'duplicate_effect': 'ticket', 'stale_state': 'ticket', 'clock_skew': 'daily-report'}
+CONFIRMED: three-level severity, per-class routing
+[exit 0]
+
+--- verdict ---
+PASS

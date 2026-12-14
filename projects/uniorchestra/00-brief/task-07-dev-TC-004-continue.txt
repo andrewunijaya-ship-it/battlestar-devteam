@@ -1,0 +1,97 @@
+TC-004 (part A) — team_patch core: states, artifacts, gates
+
+WHERE TO WORK
+- Clone: C:\Users\Admin\work\uniorchestra (this is the product repo, private GitHub).
+- Branch: main ONLY. Commit directly to main, then `git push origin main`.
+- Do NOT create branches, do NOT open pull requests, do NOT run gh-ship.ps1 or gh pr create.
+  Owner decision D7 / ADR-003: one branch, CI-on-push is the gate.
+- Do NOT touch C:\Users\Admin\battlestar-devteam at all (another branch with unrelated
+  uncommitted work lives there). Put any notes in the product repo instead.
+- Python venv is ready: ./.venv/Scripts/python.exe  (fastapi, pytest installed).
+  Run: ./.venv/Scripts/python.exe -m pytest -q   before every push.
+
+READ FIRST (spec, Chinese, read-only)
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-004-team-patch.md
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\source\Final_1.md
+  sections 4 (step mapping), 5 (artifact contracts), 6 (transition table),
+  7 (reason codes), 8 (failure/rollback), 10 (acceptance criteria), appendix A (JSON schemas).
+Do not translate or copy the spec into the repo; implement against it.
+
+WHAT TO BUILD (pure library, no storage, no network, no model calls)
+New package `uniorchestra/team_patch/`:
+
+1. `artifacts.py`
+   - Dataclasses for the 11 artifacts: Intent, Plan, RebaseReport, Patch, PreReviewReport,
+     TestReport, DocsPatch, LintReport, CommitRef, PR, CIStatus (fields per Appendix A).
+   - Each has `to_canonical_json()` (sorted keys, no spaces) and `digest()` = sha256 hex.
+   - Binding helpers for I14: `bind(upstream_digest, artifact)` records the upstream hash;
+     `verify_binding(artifact, upstream)` returns bool. A Patch is identified by its diff hash.
+   - `StaleInput` exception when a consumer's binding does not match the current upstream.
+
+2. `states.py`
+   - Enum of the 10 working states plus SUCCEEDED / HANDOFF / FAILED.
+   - TRANSITIONS as data, exactly the table in §6: (from_state, to_state, trigger, guard_name).
+   - `GUARDS`: callables implementing the numbered gates of §4 (acceptance criteria non-empty,
+     target files exist, diff cap, plan strategy valid; conflicts subset of target files;
+     patch hash match; scope not touched; coverage delta >= -0.02; docs required on public
+     API; lint after docs; commit message conventional; PR template fields; never auto-merge).
+   - Illegal transitions must be rejected (skipping a state, going backwards past one hop).
+
+3. `engine.py`
+   - `TeamPatchEngine` holding: current state, artifacts by name, counters
+     (coder_round, rebase_retry, ci_retry, planner_retry), and a decision list.
+   - `record(event)` applies one of: plan_accepted, rebase_done, patch_ready, pre_review,
+     tests, docs, lint, commit, pr, ci, human_merge, human_reject.
+   - Emits one decision dict per transition: {correlation_id, stage, reason_code, inputs}
+     with reason codes from §7 (12 codes: planning_done ... budget_realloc).
+   - Retry caps from §9: max_coder_rounds=3, max_rebase_retries=1, max_ci_retries=1,
+     max_planner_retries=1, max_conflict_files=5, ci_timeout=15m, diff_size_cap=400,
+     coverage_drop_threshold=0.02. Exceeding a cap goes to HANDOFF (or FAILED where §8 says so).
+   - `AWAITING_CI` must never transition to SUCCEEDED without a human_merge event.
+   - AWAITING_CI must not consume a worker slot: expose `blocked_on_ci` separately from
+     `busy` in a small `snapshot()` for the router to consume later.
+
+4. `tests/test_team_patch_*.py` (pytest, no network)
+   - Table-driven test over EVERY row of the §6 transition table.
+   - Three illegal transitions rejected (e.g. PLANNING -> TESTING).
+   - Mutating Patch after TestReport yields StaleInput and rolls back to CODING.EDITING.
+   - Fourth coder round -> HANDOFF (never a fifth).
+   - Rebasing with 6 conflicting files -> HANDOFF (cap 5).
+   - Public-API patch without docs -> block back to CODING.EDITING.
+   - Lint transitions only from FINAL_REVIEWING and only with a stable patch digest.
+   - CommitRef with a patch digest different from Patch -> refused.
+   - PR opened -> state is AWAITING_CI, never SUCCEEDED; human_merge then SUCCEEDED.
+   - Two consecutive failures of the same job -> FAILED with `poison` marker in the decision.
+   - Coverage delta below -0.02 -> back to CODING.EDITING with a failure decision.
+
+RULES
+- English only in code, comments, commit messages, notes.
+- Do not modify existing modules' behaviour; the 30 existing tests must stay green.
+- No GitLab API calls, no model calls, no new dependencies, no database work this round.
+- Commit message: "TC-004: team_patch state machine, artifacts and gates".
+- Write `docs/dev-notes-TC-004.md` in the product repo: what you implemented, the AC mapping,
+  what you deliberately left out (persistence, leases, real CI), and the test count.
+- If something in the spec is ambiguous, implement the conservative reading and list the
+  ambiguity in the notes; do not invent a state that is not in §6.
+
+DONE WHEN
+- ./.venv/Scripts/python.exe -m pytest -q passes (old 30 + new tests).
+- main is pushed; report the commit sha in your hand-off line.
+---
+
+CONTINUATION — an earlier run was interrupted mid-work. Read this before acting.
+
+- The working tree already contains `uniorchestra/team_patch/__init__.py`, `artifacts.py`,
+  `states.py`, `engine.py` (untracked, unverified; two overlapping runs wrote them).
+- Do NOT start from zero and do NOT delete that work blindly: read each file, keep what is
+  correct, finish what is incomplete.
+- `engine.py` is a stub (782 bytes); no tests exist yet for the package.
+- Complete the TASK above: artifacts with hash binding (I14), the state machine from
+  Final_1.md section 6, retry caps from section 9, the tests listed in the task file, plus
+  `docs/dev-notes-TC-004.md`.
+- Verify: `./.venv/Scripts/python.exe -m pytest -q`  (the 30 existing tests must stay green).
+- Then: `git add -A` ; `git commit -m "TC-004: team_patch state machine, artifacts and gates"` ;
+  `git push origin main`.
+- Branch main only. No branches, no pull requests, no gh-ship. Do NOT touch
+  `C:\Users\Admin\battlestar-devteam`.
+- End with your hand-off line: `[Dev] <what you did> - <status>` including the commit sha.

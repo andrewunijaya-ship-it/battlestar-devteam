@@ -1,0 +1,18 @@
+row: TC023F-W1 (TC-023F) - CSV neutralises a formula-leading value
+criterion: No CSV cell begins with = + - @; formula-leading flat cells are single-quote prefixed; the inputs column stays a JSON object with the value intact; the JSONL path is untouched.
+
+--- output ---
+$ python harness/phase2_checks.py tc023f_csv_formula
+repo: C:\Users\Admin\work\uniorchestra
+helper probe: csv_cell('=HYPERLINK("https://example.invalid")') -> '\'=HYPERLINK("https://example.invalid")'
+csv export exit=0 stderr=''
+csv header=['seq', 'at', 'correlation_id', 'stage', 'reason_code', 'project_id', 'prev_hash', 'hash', 'inputs']
+neutralised flat cells ('= + @ ): 5; inputs column is JSON
+row1 correlation_id cell='\'=HYPERLINK("https://example.invalid")'
+row1 inputs cell='{"value":"=HYPERLINK(\\"https://example.invalid\\")"}'
+jsonl row1 correlation_id='=HYPERLINK("https://example.invalid")'
+CONFIRMED: no CSV cell begins with = + - @; formula-leading flat cells are '-prefixed; inputs stays a JSON object with the value intact; JSONL untouched
+[exit 0]
+
+--- verdict ---
+PASS

@@ -1,0 +1,70 @@
+TC-016 — calibration ledger + correlation queries (Part IV §36-§42, Part V §48-§58)
+
+WHERE TO WORK
+- Repo: C:\Users\Admin\work\uniorchestra, branch main ONLY. Commit, push. No branches, no PRs.
+- Do NOT touch C:\Users\Admin\battlestar-devteam.
+- Venv: ./.venv/Scripts/python.exe ; tests: ./.venv/Scripts/python.exe -m pytest -q
+- Existing: decision log (`decisions.py`), `team_review/` (verdicts, model pair), `views/`, 302 tests.
+
+READ FIRST
+- C:\Users\Admin\battlestar-devteam\projects\uniorchestra\00-brief\TC-008-calibration-reconciliation.md
+- ...\source\Final_4.md §36-§42 (ledger principles, schema, lifecycle, metrics, report, actions, retention)
+- ...\source\Final_5.md §48-§52 (correlation keys, query modes, indexes, use cases)
+Only the ledger and the queries are in scope. Reconciliation is a separate card.
+
+WHAT TO BUILD
+
+1. `uniorchestra/ledger/records.py` + `uniorchestra/ledger/store.py`
+   - Record types: `sample`, `blind_review`, `comparison` (fields per Final_4 §37 / appendix H).
+   - Store is append-only: no UPDATE/DELETE methods exist. Correcting a sample writes a new record
+     with `supersedes: <sample_id>`.
+   - SQLite tables in `db.SCHEMA` (CREATE TABLE IF NOT EXISTS): `ledger_sample`,
+     `ledger_blind_review`, `ledger_comparison`, each with `tenant_id` and indexes on
+     (reviewer_role, verdict, severity) and (verdict_id).
+
+2. `uniorchestra/ledger/sampling.py`
+   - `sample_verdict(verdict, rate=0.05, strata=...)`:
+     - incident-triggered verdicts are sampled 100% and DO NOT consume the random quota;
+     - stratified fill: every (reviewer_role, verdict, severity) stratum reaches `min_per_stratum`;
+     - deterministic given a seed, so tests are stable.
+   - Lifecycle: `issued -> reviewed -> expired`; expired samples are re-drawn and increment
+     `expired_count`.
+
+3. `uniorchestra/ledger/metrics.py`
+   - Agreement rate overall and per stratum; false-negative rate with weight 3x in the headline
+     metric; `formula_version` stored with every metric row so history can be recomputed.
+   - `monthly_report(window)` -> dict/JSON (no PDF): totals, strata table, false-negative section,
+     trend vs previous window.
+
+4. `uniorchestra/ledger/actions.py`
+   - `AdjustmentAction` records: threshold change, model pair rotation, prompt rollback. Every action
+     MUST carry `triggered_by.ledger_sample_ids` (non-empty) — refuse otherwise.
+   - Rules: 7 days unconfirmed -> execute automatically; 30 days without improvement -> rollback;
+     two rollbacks in a row -> `auto_adjust_paused = True`.
+   - Actions are decisions too: append `CALIBRATION/<action>` rows so the chain stays complete.
+
+5. `uniorchestra/ledger/queries.py`
+   - `decision_to_calibration(decision_id)`, `action_to_samples(action_id)`,
+     `correlation_chain(correlation_id)`.
+   - `tenant_id` is a required argument; a query without it raises `MissingTenant`.
+   - Index-backed: assert via `EXPLAIN QUERY PLAN` that no query does a full table scan
+     (`SCAN ledger_` without `USING INDEX` fails the test).
+
+6. Tests `tests/test_ledger_*.py`
+   - sampling: 100% incidents, stratum fill, deterministic seed, expired redraw.
+   - immutability: no update path; supersede writes a new row; store has no UPDATE/DELETE method
+     (introspect the class).
+   - metrics: hand-computed agreement and 3x false-negative example; recompute from formula_version.
+   - actions: missing evidence refused; 7-day auto-execute; 30-day rollback; two rollbacks pause.
+   - queries: each shape returns the expected set; missing tenant refused; query plans use indexes.
+   - append-only decisions: every action writes a CALIBRATION row.
+
+RULES
+- English only; type hints; no new dependencies; no network; no model calls.
+- 302 existing tests stay green.
+- Commit message: "TC-016: calibration ledger, sampling, metrics and correlation queries".
+- `docs/dev-notes-TC-016.md`: schema, sampling rules, metric formulas, which ACs
+  (AC-P4-01..10, AC-P5-01..07) are covered, what is missing (monthly PDF, UI badges).
+
+DONE WHEN
+- pytest passes; pushed to main; hand-off line includes the commit sha.
