@@ -1,0 +1,24 @@
+{
+  "_notes": [
+    "Template for the POST the DL-02 form makes (savedata(1) in the page stored in frontend_content).",
+    "The authoritative payload is the one captured from a real submit: browser DevTools -> Network -> the",
+    "save-form-data request -> copy the form body. Replace formJSON below with that (it is a JSON string when posted).",
+    "Names not present in reap_fieldmap are ignored by the controller, so a shorter payload is valid but may",
+    "fail model validation on NOT NULL columns — the response then carries the validation messages, which is",
+    "itself a reproducible result."
+  ],
+  "period": "202610",
+  "uuid": "repro-mydlv-0001-202610",
+  "formJSON": [
+    { "name": "no_pendaftaran", "value": "REPRO01" },
+    { "name": "nama_pemohon", "value": "Repro Registrant" },
+    { "name": "tarikh_mula", "value": "01/10/2026" },
+    { "name": "tarikh_tamat", "value": "31/10/2026" },
+    { "name": "bilangan_asean", "value": "0" },
+    { "name": "bilangan_selain_asean", "value": "0" },
+    { "name": "bilangan_asean_dikecualikan", "value": "0" },
+    { "name": "bilangan_selain_asean_dikecualikan", "value": "0" },
+    { "name": "jumlah_ekonomi_asean", "value": "0" },
+    { "name": "jumlah_ekonomi_selain_asean", "value": "0" }
+  ]
+}

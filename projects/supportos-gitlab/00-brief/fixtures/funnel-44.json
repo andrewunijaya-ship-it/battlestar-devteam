@@ -1,0 +1,829 @@
+{
+  "source": "Peta SupportOS, 7 Dec 2026 - 'Rosak di produksi 1-7, larian sebenar' (44 runs, production, 60 days to 4 Dec 2026)",
+  "note": "Demo fixture, not production data. Cause text is quoted from the map; failure_kind is the nearest AgentFailureReason case. The enum has no case for 'patch does not apply' or 'file has no header' - both land on 'other', which is the taxonomy gap S8 closes.",
+  "as_of": "2026-12-04",
+  "systems": {
+    "mydlv": {
+      "client_name": "MyDLV Sdn Bhd",
+      "client_slug": "mydlv-demo",
+      "contract": "CN-DLV-2026",
+      "system_name": "MyDLV Portals",
+      "system_slug": "mydlv-portals",
+      "framework": "Yii2",
+      "language": "PHP",
+      "database_engine": "MySQL 8",
+      "default_branch": "main_prod_ghost",
+      "repository_url": "https://github.com/unijaya-demo/mydlv-portals",
+      "staging_url": "https://dev.mydlv.test/staging",
+      "preview_url_template": "https://dev.mydlv.test/?branch={branch}"
+    },
+    "hies": {
+      "client_name": "HIES",
+      "client_slug": "hies-demo",
+      "contract": "CN-HIES-2026",
+      "system_name": "HIES Backend",
+      "system_slug": "hies-backend",
+      "framework": "Express",
+      "language": "Node",
+      "database_engine": "PostgreSQL 16",
+      "default_branch": "develop",
+      "repository_url": "https://github.com/unijaya-demo/hies-unijaya-backend",
+      "staging_url": "https://staging.hies.test",
+      "preview_url_template": "https://hies-dev.unijaya.com/?preview={branch}"
+    }
+  },
+  "runs": [
+    {
+      "reference": "TKT-IMP-0001",
+      "client": "mydlv",
+      "subject": "Permit renewal page returns 500 after login",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 50,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0002",
+      "client": "mydlv",
+      "subject": "Driver roster export misses the last row",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 45,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0003",
+      "client": "mydlv",
+      "subject": "Vehicle sticker QR not recognised at gate",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 40,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0004",
+      "client": "mydlv",
+      "subject": "Invoice PDF shows the old company address",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 35,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0005",
+      "client": "mydlv",
+      "subject": "Route sheet prints duplicated stops",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 30,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0006",
+      "client": "mydlv",
+      "subject": "Bulk upload rejects rows with a BOM",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 25,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0007",
+      "client": "mydlv",
+      "subject": "Password reset link expires in one hour",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 20,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0008",
+      "client": "mydlv",
+      "subject": "Permit status stuck on submitted",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 15,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0009",
+      "client": "hies",
+      "subject": "Student portal timetable shows last semester",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 48,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0010",
+      "client": "hies",
+      "subject": "API returns 429 for the mobile client",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 43,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0011",
+      "client": "hies",
+      "subject": "Vue build shows stale chunk after deploy",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 38,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0012",
+      "client": "hies",
+      "subject": "Login loop on Safari with third-party cookies",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 33,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0013",
+      "client": "hies",
+      "subject": "Assignment submission loses the attachment",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 28,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0014",
+      "client": "hies",
+      "subject": "Grade export has no UTF-8 header",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 23,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0015",
+      "client": "hies",
+      "subject": "Notification email lands in spam",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "awaiting_human",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 18,
+        "finished_days_ago": null
+      }
+    },
+    {
+      "reference": "TKT-IMP-0016",
+      "client": "mydlv",
+      "subject": "Report totals differ from the dashboard",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "prepare",
+        "failure_kind": "workspace_unavailable",
+        "failure_reason": "Target branch main_prod_ghost does not exist on the repository (checked at prepare).",
+        "opened_days_ago": 44,
+        "finished_days_ago": 43
+      }
+    },
+    {
+      "reference": "TKT-IMP-0017",
+      "client": "mydlv",
+      "subject": "Search returns archived records",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "prepare",
+        "failure_kind": "workspace_unavailable",
+        "failure_reason": "Target branch main_prod_ghost does not exist on the repository (checked at prepare).",
+        "opened_days_ago": 41,
+        "finished_days_ago": 40
+      }
+    },
+    {
+      "reference": "TKT-IMP-0018",
+      "client": "mydlv",
+      "subject": "Attachment upload fails over 2 MB",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "prepare",
+        "failure_kind": "workspace_unavailable",
+        "failure_reason": "Target branch main_prod_ghost does not exist on the repository (checked at prepare).",
+        "opened_days_ago": 38,
+        "finished_days_ago": 37
+      }
+    },
+    {
+      "reference": "TKT-IMP-0019",
+      "client": "mydlv",
+      "subject": "Session drops after 15 minutes idle",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "prepare",
+        "failure_kind": "workspace_unavailable",
+        "failure_reason": "Target branch main_prod_ghost does not exist on the repository (checked at prepare).",
+        "opened_days_ago": 35,
+        "finished_days_ago": 34
+      }
+    },
+    {
+      "reference": "TKT-IMP-0020",
+      "client": "mydlv",
+      "subject": "Duplicate permit number generated",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "propose",
+        "failure_kind": "other",
+        "failure_reason": "The proposed file has no header line, so the patch could not be applied to the target branch.",
+        "opened_days_ago": 34,
+        "finished_days_ago": 33
+      }
+    },
+    {
+      "reference": "TKT-IMP-0021",
+      "client": "mydlv",
+      "subject": "Date picker shows the wrong timezone",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 31,
+        "finished_days_ago": 30
+      }
+    },
+    {
+      "reference": "TKT-IMP-0022",
+      "client": "hies",
+      "subject": "Course page 404 after slug change",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "workspace",
+        "failure_kind": "workspace_not_writable",
+        "failure_reason": "The server folder for test copies is not writable by the worker, so the copy could not be made.",
+        "opened_days_ago": 40,
+        "finished_days_ago": 40
+      }
+    },
+    {
+      "reference": "TKT-IMP-0023",
+      "client": "hies",
+      "subject": "Search index misses new programmes",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "propose",
+        "failure_kind": "other",
+        "failure_reason": "The patch does not apply to develop: the target file has changed since the analysis.",
+        "opened_days_ago": 37,
+        "finished_days_ago": 37
+      }
+    },
+    {
+      "reference": "TKT-IMP-0024",
+      "client": "hies",
+      "subject": "Payment callback retried twice",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "propose",
+        "failure_kind": "other",
+        "failure_reason": "The proposed file has no header line; the repository requires one on every source file.",
+        "opened_days_ago": 35,
+        "finished_days_ago": 35
+      }
+    },
+    {
+      "reference": "TKT-IMP-0025",
+      "client": "hies",
+      "subject": "Profile photo crops off-centre on mobile",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "investigate",
+        "failure_kind": "stalled",
+        "failure_reason": "No progress for 15 minutes; the watchdog stopped the run as stalled.",
+        "opened_days_ago": 28,
+        "finished_days_ago": 27
+      }
+    },
+    {
+      "reference": "TKT-IMP-0026",
+      "client": "hies",
+      "subject": "Calendar sync drops recurring events",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "investigate",
+        "failure_kind": "stalled",
+        "failure_reason": "No progress for 15 minutes; the watchdog stopped the run as stalled.",
+        "opened_days_ago": 24,
+        "finished_days_ago": 23
+      }
+    },
+    {
+      "reference": "TKT-IMP-0027",
+      "client": "hies",
+      "subject": "Dashboard chart empty for new intake",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "failed",
+        "step": "investigate",
+        "failure_kind": "stalled",
+        "failure_reason": "No progress for 15 minutes; the watchdog stopped the run as stalled.",
+        "opened_days_ago": 20,
+        "finished_days_ago": 19
+      }
+    },
+    {
+      "reference": "TKT-IMP-0028",
+      "client": "mydlv",
+      "subject": "Driver licence expiry not highlighted",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": "stalled",
+        "failure_reason": "No progress for 15 minutes; re-run after the workspace was rebuilt.",
+        "opened_days_ago": 26,
+        "finished_days_ago": 24
+      }
+    },
+    {
+      "reference": "TKT-IMP-0029",
+      "client": "mydlv",
+      "subject": "Checkpoint list empty after the 2.4 release",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": "stalled",
+        "failure_reason": "No progress for 15 minutes; re-run after the workspace was rebuilt.",
+        "opened_days_ago": 23,
+        "finished_days_ago": 21
+      }
+    },
+    {
+      "reference": "TKT-IMP-0030",
+      "client": "mydlv",
+      "subject": "Printed receipt omits the terminal ID",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 20,
+        "finished_days_ago": 18
+      }
+    },
+    {
+      "reference": "TKT-IMP-0031",
+      "client": "mydlv",
+      "subject": "Expired permit still appears in the active list",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 17,
+        "finished_days_ago": 15
+      }
+    },
+    {
+      "reference": "TKT-IMP-0032",
+      "client": "mydlv",
+      "subject": "Two drivers share one device login",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 14,
+        "finished_days_ago": 12
+      }
+    },
+    {
+      "reference": "TKT-IMP-0033",
+      "client": "mydlv",
+      "subject": "Vehicle type dropdown missing trailers",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 11,
+        "finished_days_ago": 9
+      }
+    },
+    {
+      "reference": "TKT-IMP-0034",
+      "client": "hies",
+      "subject": "Attendance page times out at 2,000 rows",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": "workspace_not_writable",
+        "failure_reason": "Test copy could not be made; re-run after the folder permissions were fixed.",
+        "opened_days_ago": 22,
+        "finished_days_ago": 21
+      }
+    },
+    {
+      "reference": "TKT-IMP-0035",
+      "client": "hies",
+      "subject": "Mobile app shows a white screen after login",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": "workspace_not_writable",
+        "failure_reason": "Test copy could not be made; re-run after the folder permissions were fixed.",
+        "opened_days_ago": 19,
+        "finished_days_ago": 18
+      }
+    },
+    {
+      "reference": "TKT-IMP-0036",
+      "client": "hies",
+      "subject": "Certificate PDF has no signature block",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 16,
+        "finished_days_ago": 15
+      }
+    },
+    {
+      "reference": "TKT-IMP-0037",
+      "client": "hies",
+      "subject": "Bulk email sends twice",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 13,
+        "finished_days_ago": 12
+      }
+    },
+    {
+      "reference": "TKT-IMP-0038",
+      "client": "hies",
+      "subject": "Term switch keeps the previous filters",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "closed",
+      "run": {
+        "status": "completed",
+        "step": "publish",
+        "failure_kind": null,
+        "failure_reason": null,
+        "opened_days_ago": 10,
+        "finished_days_ago": 9
+      }
+    },
+    {
+      "reference": "TKT-IMP-0039",
+      "client": "hies",
+      "subject": "Payment receipt shows the wrong currency",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "cancelled",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Taken over by hand: a developer fixed this ticket without the run.",
+        "opened_days_ago": 20,
+        "finished_days_ago": 19
+      }
+    },
+    {
+      "reference": "TKT-IMP-0040",
+      "client": "hies",
+      "subject": "Enrolment count differs between pages",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "cancelled",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Taken over by hand: a developer fixed this ticket without the run.",
+        "opened_days_ago": 17,
+        "finished_days_ago": 16
+      }
+    },
+    {
+      "reference": "TKT-IMP-0041",
+      "client": "hies",
+      "subject": "Notification badge never clears",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "cancelled",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Taken over by hand: a developer fixed this ticket without the run.",
+        "opened_days_ago": 14,
+        "finished_days_ago": 13
+      }
+    },
+    {
+      "reference": "TKT-IMP-0042",
+      "client": "hies",
+      "subject": "Course clone copies the old announcements",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "cancelled",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Taken over by hand: a developer fixed this ticket without the run.",
+        "opened_days_ago": 11,
+        "finished_days_ago": 10
+      }
+    },
+    {
+      "reference": "TKT-IMP-0043",
+      "client": "hies",
+      "subject": "Timezone of the exam start is off",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "in_progress",
+      "run": {
+        "status": "cancelled",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Taken over by hand: a developer fixed this ticket without the run.",
+        "opened_days_ago": 8,
+        "finished_days_ago": 7
+      }
+    },
+    {
+      "reference": "TKT-IMP-0044",
+      "client": "mydlv",
+      "subject": "Report export ignores the date filter",
+      "category": "application_bug",
+      "severity": "medium",
+      "priority": "normal",
+      "risk": "medium",
+      "ticket_status": "assigned",
+      "run": {
+        "status": "rejected",
+        "step": "propose",
+        "failure_kind": null,
+        "failure_reason": "Rejected by the reviewer: the proposal changed behaviour outside the ticket.",
+        "opened_days_ago": 12,
+        "finished_days_ago": 11
+      }
+    }
+  ]
+}

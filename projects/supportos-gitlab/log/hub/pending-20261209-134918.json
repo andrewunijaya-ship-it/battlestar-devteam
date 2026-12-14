@@ -1,0 +1,1 @@
+{"role":"05-trans-zh","message":"[Trans-ZH] 中文冲突报告已写入 10-trans-zh/conflict-report.zh.md（12 项：1 阻断 / 3 高 / 5 中 / 3 低）。\n内容依据 GitLab main fb1dd7080，与英文登记表 00-brief/conflicts/01-register.md 一一对应。\n三项优先：C-01 CR 触发规则、C-04 Helpdesk 免成员校验、C-05 安全路径仅一人放行。","sent_at":"2026-12-09T13:49:18.5218676+08:00","project":"supportos-gitlab","group":"battlestar-devteam","artifact":""}

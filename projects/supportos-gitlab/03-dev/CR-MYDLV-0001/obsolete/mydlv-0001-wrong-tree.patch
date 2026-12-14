@@ -1,0 +1,79 @@
+diff --git a/frontend/controllers/returnapplication/ReturnApplicationController.php b/frontend/controllers/returnapplication/ReturnApplicationController.php
+index 008cf97..9c4a7b8 100644
+--- a/frontend/controllers/returnapplication/ReturnApplicationController.php
++++ b/frontend/controllers/returnapplication/ReturnApplicationController.php
+@@ -339,6 +339,28 @@ class ReturnApplicationController extends Controller
+ 
+         $perioddate = date('Y-m-d', strtotime($pyear.'-'.$pmnth.'-01'));
+ 
++        /*station code guard: checked before anything is written, and answered in JSON*/
++        $statcode = null;
++        if ($stat === 1) {
++            $app = DlsAiApplication::find()
++                ->where(['aiap_registrantid' => $identity->registrant_id])
++                ->one();
++
++            if (empty($app) || empty($app->aiap_primarydepaturecode)) {
++                return $this->asJson([
++                    'STATUS'  => 'ERROR',
++                    'MESSAGE' => 'No Station Code Specify Tax Return No Cannot Be Generate',
++                    'SERVER_DATE' => date('Y-m-d'),
++                ]);
++            }
++
++            $statcode = $app->aiap_primarydepaturecode;
++        }
++
++        try {
++        /*the body keeps its original indentation on purpose: reindenting it would
++          turn a 20-line fix into a 300-line diff and bury the real change*/
++
+         /*insert to json table*/
+         $retjson  = new ReturnApplicationJson();
+         $retjson->rajs_json_content = $_POST['formJSON'];
+@@ -447,15 +469,13 @@ class ReturnApplicationController extends Controller
+             if($stat === 1){
+ 
+                 /*generate tax id*/
+-                /*application model*/
+-                $app = DlsAiApplication::find()->where(['aiap_registrantid' => $identity->registrant_id])->one();
+-                $statcode = $app->aiap_primarydepaturecode;
++                /*application model - $statcode was resolved by the guard above*/
+ 
+                 /*old running number*/
+                 // $gtreturnapp = ReturnApplication::find()->select("MAX(reap_registrationno) AS maxtaxno")->where(['reap_registrantid' => $identity->registrant_id])->asArray()->one();
+                 $gtreturnapp = ReturnApplication::find()
+                                 ->select(new Expression('MAX(SUBSTR(reap_registrationno, -5, 4)) AS maxtaxno'))
+-                                ->where(new Expression("DATE_FORMAT(reap_datefrom, '%Y%m') = :period"), [':period' => $period])
++                                ->where(['reap_period' => $period])
+                                 ->andWhere(new Expression("SUBSTR(TRIM(reap_registrationno), 1, 3) = :statecode"), [':statecode' => $statcode])
+                                 ->asArray()
+                                 ->one();
+@@ -471,7 +491,7 @@ class ReturnApplicationController extends Controller
+                 
+ 
+                 /*station code*/
+-                if(empty($app->aiap_primarydepaturecode))
++                if(empty($statcode))
+                     throw new \Exception("No Station Code Specify Tax Return No Cannot Be Generate", 1);
+                 
+                 $deptcode = self::DEPT_LEVY_CODE;
+@@ -631,6 +651,18 @@ class ReturnApplicationController extends Controller
+                 'SERVER_DATE' => date('Y-m-d'),
+             ]);
+         }
++
++        } catch (\Throwable $e) {
++
++            /*no failure may reach the browser as a 500 page with no message*/
++            Yii::error(get_class($e) . ': ' . $e->getMessage(), __METHOD__);
++
++            return $this->asJson([
++                'STATUS'  => 'ERROR',
++                'MESSAGE' => 'Ralat memproses permohonan. Sila cuba lagi atau hubungi helpdesk.',
++                'SERVER_DATE' => date('Y-m-d'),
++            ]);
++        }
+     }
+ 
+     public function actionSavePaymentData(int $supplementid = null ,int $bodid = null){

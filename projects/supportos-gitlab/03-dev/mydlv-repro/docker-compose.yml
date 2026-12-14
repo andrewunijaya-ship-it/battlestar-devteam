@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:5.7
+    command: >-
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --sql-mode=NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jkdm
+    volumes:
+      # A scrubbed dump goes here as .sql or .sql.gz — it is loaded on first boot only.
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_DSN: mysql:host=db;port=3306;dbname=jkdm
+      DB_USER: root
+      DB_PASSWORD: root
+      YII_DEBUG: "1"
+      YII_ENV: dev
+    volumes:
+      # ./src is a COPY of the MyDLV tree (init writes into it; never point this at a working tree).
+      - ./src:/var/www/html
+      # Replace the repo's common/config/db.php (localhost/root there) with the sandbox DSN, read-only.
+      - ./config/db.php:/var/www/html/common/config/db.php:ro
+      - ./config/php.ini:/usr/local/etc/php/conf.d/zz-repro.ini:ro
+      # the harness itself, so seed.php / replay.php run inside the container
+      - ./:/repro:ro
+    ports:
+      - "8080:80"
+
+volumes:
+  dbdata:

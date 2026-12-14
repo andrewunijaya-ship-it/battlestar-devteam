@@ -1,0 +1,13 @@
+{
+  "_notes": [
+    "This registrant MUST already exist in the scrubbed dump — seed.php only updates it, it never creates a full user.",
+    "Pick a test account from the dump (never a real declarant), then set username / registrant_id to match.",
+    "seed.php rewrites password_hash to the password below, and sets status/active_fg so loginFrontend() accepts it.",
+    "station_code is written to dls_ai_application.aiap_primarydepaturecode by --station, or cleared by --no-station."
+  ],
+  "username": "repro.registrant",
+  "password": "Repro#2026",
+  "registrant_id": "REPRO01",
+  "fullname": "Repro Registrant",
+  "station_code": "WPM"
+}
