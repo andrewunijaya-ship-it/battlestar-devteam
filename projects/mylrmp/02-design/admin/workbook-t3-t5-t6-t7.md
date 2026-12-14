@@ -162,13 +162,30 @@ Kaedah: satu PR per kumpulan skrin; kelas baharu hanya di hujung `app.css` di ba
 - Nama medan pengesahan baharu → `resources/lang/en/validation.php`.
 - Jangan guna pemboleh ubah gelung bernama `t`.
 
-### 7.3 Susunan PR
+### 7.3 Status pelaksanaan (andrew_dev)
 
-1. `andrew/admin-t1-menu` — T1 + T2 (config + `Navigasi` + ujian).
-2. `andrew/admin-t3-firstview` — T3 + T5 (8 skrin).
-3. `andrew/admin-t4-nextstep` — T4 (SpecApplication + halaman permohonan).
-4. `andrew/admin-t7-clean` — gaya + `t()` + `__()`.
-5. `andrew/admin-t6-config` — 09-05/08/04 selepas model Syafiq.
+Semua kerja T7 masuk terus ke `andrew_dev` (tiada cabang tugas kekal).
 
-Setiap PR: `NavigasiTest` + ujian ADMIN hijau, `vue-tsc` tanpa ralat baharu, tangkap layar
-1440/960/390.
+| Komit | Skop |
+|---|---|
+| `9a28c82b` | Tetapan Sistem — 20 gaya sebaris → kelas |
+| `3c5a3b00` | Hak Akses — 20 gaya sebaris → kelas |
+| `0d584752` | Log Audit, Integrasi, Pengumuman, Pengguna, Sejarah — 45 gaya sebaris → kelas (98 → 0) |
+| `0cd18212` | `t()`: Tetapan Sistem, Hak Akses, Pengguna (+ dialog) — 70 kunci EN |
+| `60229ae1` | `t()`: Log Audit (termasuk kad perlindungan + semakan) — 35 kunci EN |
+| `11370526` | `t()`: Data Rujukan, Zon, Integrasi, Pengumuman, kad T4, Sejarah — 41 kunci EN |
+| `2f825d06` | `__()`: `UserController` (5), `SystemConfigController` (2), `AccessControlController` (3) — 14 kunci EN |
+
+Disahkan: setiap skrin disemak pada 1440 dengan `bahasa=en` (tajuk, subtajuk, baris keadaan,
+kepala jadual, keadaan kosong, dialog terjemah); `__()` disahkan melalui `tinker`
+(`2 settings saved…`, `Permissions for … updated.`, `Account Ali suspended…`); suite ADMIN
+hijau; `vue-tsc` tiada ralat baharu. Tangkapan: `02-design/admin/t7/*-en.png`.
+
+### 7.4 Baki T7
+
+1. Nama medan pengesahan dalam `resources/lang/en/validation.php` (baharu sahaja).
+2. Teks langkah T4 daripada `SpecApplicationController` masih BM (5 ayat `langkahAdmin`) —
+   perlu `__()` + slot sebelum dianggap selesai.
+3. Tajuk/subtajuk dinamik `Users/History.vue` (mengandungi nama pengguna) belum dipecah slot.
+4. Baki skrin ADMIN lain yang belum melalui `t()`: `Modules/Show.vue`, `SeniBina`, `Profil`.
+
