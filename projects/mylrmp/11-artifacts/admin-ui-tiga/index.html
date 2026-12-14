@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiga bentuk menu ADMIN — MyLRMP</title>
+<style>
+  :root { --ink:#12213a; --mut:#5b6b84; --line:#dde3ee; --bg:#f6f8fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#14205a; color:#fff; padding:22px 28px; }
+  header h1 { margin:0 0 4px; font-size:20px; }
+  header p { margin:0; opacity:.8; font-size:13.5px; }
+  main { padding:22px 28px 40px; max-width:1200px; margin:0 auto; }
+  .v { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:0 0 22px; }
+  .v h2 { margin:0 0 2px; font-size:18px; }
+  .v .meta { margin:0 0 8px; color:var(--mut); font-size:13px; }
+  .items { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:10px 0 14px; list-style:none; counter-reset:x; }
+  .items li { border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12.5px; background:#f8fafc; }
+  figure { margin:0 0 12px; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
+  figure.m { max-width:260px; }
+  .note { color:var(--mut); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tiga bentuk menu Pentadbiran Sistem (T1)</h1>
+  <p>MyLRMP · demo 14 Disember 2026 · setiap varian ada cabang GitHub sendiri dan boleh ditukar pada demo setempat dengan TUKAR-UI.cmd</p>
+</header>
+<main>
+  <p class="note">Ketiga-tiga varian berkongsi jalur panduan bernombor «Ikut urutan ini» di atas halaman modul: lima langkah kerja
+  (Pengguna → Hak Akses → Tetapan Sistem → Data Rujukan → Log Audit), setiap satu pautan ke skrinnya, supaya pegawai tahu
+  urutan kerja tanpa meneka. Alat projek (Pustaka Sistem, Kemajuan Projek, Soalan Bengkel, Studio Dokumen) dan pautan
+  Profil/Carta Organisasi tidak lagi memenuhi sisi — kedua-duanya sudah ada dalam menu akaun.</p>
+  
+  <section class="v" id="v-a">
+    <h2>Pilihan A — empat kumpulan tugas</h2>
+    <p class="meta">9 item ADMIN · 4 kumpulan</p>
+    <p>Rekod (Syarikat, Produk, Laporan) pindah ke modul Pendaftaran Racun, kumpulan Rekod. Alat projek keluar dari sisi.</p>
+    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Log Audit</li></ol>
+    <figure><img src="a-1440.webp" alt="Varian A 1440px"></figure>
+    <figure class="m"><img src="a-390.webp" alt="Varian A 390px"></figure>
+  </section>
+  <section class="v" id="v-b">
+    <h2>Pilihan B — empat kumpulan + Rekod (cadangan)</h2>
+    <p class="meta">12 item ADMIN · 5 kumpulan</p>
+    <p>Tiada pautan hilang; rekod dikumpul dalam satu kumpulan; alat projek keluar dari sisi.</p>
+    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Syarikat</li><li>Produk</li><li>Laporan</li><li>Log Audit</li></ol>
+    <figure><img src="b-1440.webp" alt="Varian B 1440px"></figure>
+    <figure class="m"><img src="b-390.webp" alt="Varian B 390px"></figure>
+  </section>
+  <section class="v" id="v-c">
+    <h2>Pilihan C — enam tugas harian + «Lagi (cari)»</h2>
+    <p class="meta">6 + 6 item · 5 kumpulan</p>
+    <p>Menu paling pendek; selebihnya di bawah satu kumpulan «Lagi (cari)».</p>
+    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Log Audit</li><li>Data Rujukan</li></ol>
+    <figure><img src="c-1440.webp" alt="Varian C 1440px"></figure>
+    <figure class="m"><img src="c-390.webp" alt="Varian C 390px"></figure>
+  </section>
+</main>
+</body>
+</html>

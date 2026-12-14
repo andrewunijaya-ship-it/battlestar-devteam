@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLRMP — demo aliran berperingkat</title>
+<style>
+  :root{--ink:#10192a;--ink2:#55617a;--line:#e3e7ef;--bg:#f6f7fb;--card:#fff;--navy:#12365c;--accent:#1d4e86}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px;position:sticky;top:0;z-index:5}
+  .row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  h1{font-size:20px;margin:0;letter-spacing:-.2px}
+  .lead{color:var(--ink2);font-size:13px;margin-top:5px;max-width:820px}
+  .tool{margin-left:auto;display:flex;gap:6px;align-items:center}
+  button{font:inherit;font-size:12.5px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 12px;cursor:pointer}
+  button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  main{max-width:1000px;margin:0 auto;padding:18px 20px 48px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2);margin:0 0 10px}
+  ul{margin:0;padding-left:18px}
+  li{margin:4px 0}
+  code{background:#f2f5fa;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:#0d2036;color:#e8eef7;border-radius:10px;padding:12px 14px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+  pre .c{color:#8fb4dc}
+  .cmds{display:flex;flex-direction:column;gap:6px}
+  .cmd{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+  .cmd .n{color:var(--ink2);font-size:12px}
+  .cmd code{justify-self:start;display:inline-block;white-space:pre}
+  ol.steps{margin:0;padding-left:22px;counter-reset:s}
+  ol.steps li{margin:7px 0;font-size:14px}
+  .en{color:var(--ink2);font-size:12.5px;display:block;margin-top:1px}
+  .note{font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1 id="title"></h1>
+      <div class="lead" id="lead"></div>
+    </div>
+    <div class="tool"><button id="l-ms" class="on">BM</button><button id="l-en">EN</button></div>
+  </div>
+</header>
+<main>
+  <section><h2 id="reqTitle"></h2><ul id="req"></ul></section>
+  <section><h2 id="cmdTitle"></h2><div class="cmds" id="cmds"></div></section>
+  <section><h2 id="tunjukTitle"></h2><p id="tunjuk"></p></section>
+  <section><h2 id="stepsTitle"></h2><div class="note" id="stepsLead"></div><ol class="steps" id="steps"></ol></section>
+  <section><h2 id="whatTitle"></h2><p id="what"></p></section>
+  <section><h2 id="failTitle"></h2><p id="fail"></p><p id="path" class="note"></p></section>
+</main>
+<script>
+const T = {"ms": {"title": "MyLRMP — demo aliran berperingkat", "lead": "Skrip yang menjalankan demo sebenar di tapak demo tempatan: ia menekan butang, mengisi borang, menghantar permohonan, menghantar kuiri dan menjawabnya — sambil memaparkan bar sari kata pada setiap skrin.", "reqTitle": "Sebelum mula", "req": ["Tapak demo hidup di <code>http://127.0.0.1:8000</code> (<code>php artisan serve</code> + <code>npm run dev</code>).", "Node.js 20 atau lebih baru, dan Chrome dipasang.", "Akaun demo: halaman log masuk menyenaraikannya («Lihat Akaun Demo»). Skrip tidak menaip kata laluan."], "cmdTitle": "Jalankan", "cmds": [["node demo-aliran.mjs", "BM + EN, 3.5 s setiap langkah"], ["node demo-aliran.mjs --lang=ms", "Bahasa Melayu sahaja"], ["node demo-aliran.mjs --lang=en", "English sahaja"], ["node demo-aliran.mjs --step", "berhenti pada setiap skrin, tunggu Enter (mod pembentang)"], ["node demo-aliran.mjs --dwell=6000", "lebih perlahan"], ["node demo-aliran.mjs --headless=true", "tanpa tetingkap, untuk semakan"], ["node demo-aliran.mjs --shots=shots", "simpan tangkapan skrin setiap langkah"]], "tunjukTitle": "Menukar tumpuan semasa membentang", "tunjuk": "Setiap skrin memaparkan bar sari kata di bawah. Tekan <code>E</code> untuk membuka panel penerangan (tajuk langkah + apa yang perlu dilihat, BM dan EN) di atas skrin; tekan <code>E</code> lagi untuk kembali ke skrin sebenar. Untuk berhenti pada setiap skrin, jalankan dengan <code>--step</code>.", "stepsTitle": "23 langkah", "stepsLead": "Satu cerita: syarikat → pegawai → kuiri → jawapan → keputusan → sijil → audit.", "whatTitle": "Apa yang berubah dalam data demo", "what": "Satu permohonan baharu dicipta setiap larian (berhenti pada semakan nama), satu rekod contoh menerima kuiri baharu (status «Menunggu jawapan syarikat»), dan setiap tindakan masuk Log Audit. Semua dalam pangkalan data demo tempatan; <code>php artisan migrate:fresh --seed</code> memulihkannya (memadam data demo semasa).", "failTitle": "Jika satu langkah gagal", "fail": "Ringkasan langkah dicetak di hujung dan demo diteruskan. Skrip mencari teks pada skrin (contoh «Hantar kuiri»); jika teks aplikasi berubah, kemas kini corak dalam <code>demo-aliran.mjs</code> (bahagian <code>step(...)</code>).", "path": "Fail: <code>C:\\Users\\Admin\\work\\lrmp-demo-runner</code> (skrip, README, package.json).", "lang2": "English"}, "en": {"title": "MyLRMP — scripted flow demo", "lead": "A script that drives the real local demo site: it clicks, fills forms, submits an application, sends a query and answers it — with a caption bar on every screen.", "reqTitle": "Before you start", "req": ["The demo site running at <code>http://127.0.0.1:8000</code> (<code>php artisan serve</code> + <code>npm run dev</code>).", "Node.js 20 or newer, and Chrome installed.", "Demo accounts: the sign-in pages list them («Lihat Akaun Demo»). The script never types a password."], "cmdTitle": "Run it", "cmds": [["node demo-aliran.mjs", "Malay + English, 3.5 s per step"], ["node demo-aliran.mjs --lang=ms", "Malay only"], ["node demo-aliran.mjs --lang=en", "English only"], ["node demo-aliran.mjs --step", "stop on each screen, wait for Enter (presenter mode)"], ["node demo-aliran.mjs --dwell=6000", "slower"], ["node demo-aliran.mjs --headless=true", "no window, for checking"], ["node demo-aliran.mjs --shots=shots", "save one screenshot per step"]], "tunjukTitle": "Switching attention while presenting", "tunjuk": "Every screen shows a caption bar. Press <code>E</code> to open the explanation panel (step title plus what to look for, in Malay and English) over the screen; press <code>E</code> again to go back to the real screen. To stop on each screen, run with <code>--step</code>.", "stepsTitle": "The 23 steps", "stepsLead": "One story: company → officer → query → answer → decision → certificate → audit.", "whatTitle": "What changes in the demo data", "what": "One new application is created per run (left at name review), one sample record receives a new query (status «Menunggu jawapan syarikat»), and every action lands in the Audit Log. All in the local demo database; <code>php artisan migrate:fresh --seed</code> restores it (deletes the current demo data).", "failTitle": "If a step fails", "fail": "A summary prints at the end and the demo continues. The script matches on-screen text (e.g. «Hantar kuiri»); when the app's wording changes, update the pattern in <code>demo-aliran.mjs</code> (the <code>step(...)</code> block).", "path": "Files: <code>C:\\Users\\Admin\\work\\lrmp-demo-runner</code> (script, README, package.json).", "lang2": "Bahasa Melayu"}};
+const STEPS = [{"ms": "Syarikat masuk melalui portal industri. Akaun demo dipilih terus — tiada kata laluan ditaip.", "en": "The company signs in at the industry portal. A demo account is picked directly — no password typed."}, {"ms": "Papan pemuka syarikat: apa yang perlu dibuat hari ini, dan permohonan mana yang menunggu.", "en": "The company dashboard: what is due today, and which application is waiting."}, {"ms": "Senarai permohonan: 21 rekod demo pada peringkat berbeza (draf, dihantar, kelulusan nama, selesai).", "en": "The application list: 21 demo records across stages (draft, submitted, name approval, done)."}, {"ms": "Permohonan baharu bermula dengan saringan. Butang «Isi data contoh» mengisi jawapan contoh.", "en": "A new application starts with screening. «Isi data contoh» fills a sample answer set."}, {"ms": "Perawis aktif disemak silang dengan MyPesticide, Jadual Pertama Akta 149 dan Perintah Akta.", "en": "The active ingredient is cross-checked against MyPesticide, the First Schedule of Act 149 and the Orders."}, {"ms": "Dihantar untuk semakan nama dagangan: rekod baharu dicipta dan pemohon boleh menjejaki statusnya.", "en": "Sent for trade-name review: a new record is created and the applicant can follow its status."}, {"ms": "Pegawai masuk. Tugasan Saya menyenaraikan kerja yang benar-benar menunggu tindakan.", "en": "The officer signs in. «Tugasan Saya» lists the work that is actually waiting for action."}, {"ms": "Peti masuk permohonan: setiap baris menyebut peringkatnya, jadi pegawai tahu apa yang perlu dibuat.", "en": "The application inbox: every row names its stage, so the officer knows what to do next."}, {"ms": "Permohonan yang baru dihantar: sistem menyatakan siapa yang ditunggu, dan sama ada ada tindakan untuk pegawai ini.", "en": "The newly submitted application: the system names who it waits on, and whether this officer has anything to do."}, {"ms": "Tindakan pengesahan nama: ulasan wajib, kemudian hantar kepada Ketua Unit Pelabelan.", "en": "The name-review action: a remark is required, then it goes to the Label Unit head."}, {"ms": "Ketua Unit meluluskan nama dagangan: permohonan kembali kepada syarikat untuk melengkapkan Borang A.", "en": "The unit head approves the trade name: the application returns to the company to complete Borang A."}, {"ms": "Rekod contoh pada peringkat Penilaian Teknikal: hari berlalu, siapa ditunggu, dan tindakan yang ada.", "en": "A sample record at Technical Review: days elapsed, who it waits on, and the actions available."}, {"ms": "Menghantar kuiri: ulasan wajib, dan kuiri itu terikat pada bab yang disemak.", "en": "Sending a query: the remark is mandatory, and the query is tied to the chapter under review."}, {"ms": "Status bertukar kepada «Menunggu jawapan syarikat» — pemohon kini yang ditunggu, bukan pegawai.", "en": "The status turns to «Menunggu jawapan syarikat» — the applicant is now the one being waited on."}, {"ms": "Syarikat melihat kuiri bersama tempoh menjawab: 5 hari bekerja, hingga 21 Disember 2026.", "en": "The company sees the query with its deadline: 5 working days, until 21 December 2026."}, {"ms": "Borang A menunjukkan kuiri itu pada bab berkenaan, dengan ruang jawapan pada skrin yang sama.", "en": "Borang A shows that query on the chapter concerned, with the answer field on the same screen."}, {"ms": "Penilaian Label: selepas empat unit teknikal lulus, label disemak sebelum keputusan.", "en": "Label Review: after the four technical units pass, the label is reviewed before the decision."}, {"ms": "Keputusan Lembaga: keputusan dibuat oleh manusia, sistem hanya merekod siapa, bila dan atas dasar apa.", "en": "Board decision: the decision is made by people; the system records who, when and on what basis."}, {"ms": "Bayar Fi Pendaftaran: selepas diluluskan, syarikat ada 48 jam untuk membayar fi kelas produk.", "en": "Registration fee: once approved, the company has 48 hours to pay the class fee."}, {"ms": "Rekod yang sudah diluluskan: No. LRMP, label akhir dan sijil perakuan pendaftaran.", "en": "An approved record: its LRMP number, the final label and the registration certificate."}, {"ms": "Bayaran di portal syarikat: invois dijana sistem, bukan ditaip oleh pegawai.", "en": "Payments in the company portal: invoices are generated by the system, not typed by an officer."}, {"ms": "Jejak audit: tindakan yang baru dilakukan muncul dengan pengguna, tindakan, objek dan masa.", "en": "The audit trail: the actions just performed appear with the user, the action, the object and the time."}, {"ms": "Tamat. Semua yang berubah dalam demo ini boleh dilihat semula di Log Audit, dan dieksport sebagai CSV.", "en": "End. Everything changed in this demo can be reviewed again in the Audit Log and exported as CSV."}];
+let lang = "ms";
+
+function draw(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("reqTitle").textContent = t.reqTitle;
+  document.getElementById("req").innerHTML = t.req.map(x => `<li>${x}</li>`).join("");
+  document.getElementById("cmdTitle").textContent = t.cmdTitle;
+  document.getElementById("cmds").innerHTML = t.cmds.map(([c, d]) =>
+    `<div class="cmd"><code>${c}</code><span class="n">${d}</span></div>`).join("");
+  document.getElementById("tunjukTitle").textContent = t.tunjukTitle;
+  document.getElementById("tunjuk").innerHTML = t.tunjuk;
+  document.getElementById("stepsTitle").textContent = t.stepsTitle;
+  document.getElementById("stepsLead").textContent = t.stepsLead;
+  document.getElementById("steps").innerHTML = STEPS.map((s, i) => {
+    const main = lang === "ms" ? s.ms : s.en;
+    const other = lang === "ms" ? s.en : s.ms;
+    return `<li>${main}<span class="en">${other}</span></li>`;
+  }).join("");
+  document.getElementById("whatTitle").textContent = t.whatTitle;
+  document.getElementById("what").innerHTML = t.what;
+  document.getElementById("failTitle").textContent = t.failTitle;
+  document.getElementById("fail").innerHTML = t.fail;
+  document.getElementById("path").innerHTML = t.path;
+  document.getElementById("l-ms").classList.toggle("on", lang === "ms");
+  document.getElementById("l-en").classList.toggle("on", lang === "en");
+}
+document.getElementById("l-ms").onclick = () => { lang = "ms"; draw(); };
+document.getElementById("l-en").onclick = () => { lang = "en"; draw(); };
+draw();
+</script>
+</body>
+</html>

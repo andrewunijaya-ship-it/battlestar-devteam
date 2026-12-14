@@ -1,0 +1,19 @@
+# mylrmp — 11-artifacts
+
+Self-contained HTML artifacts and change records for the MyLRMP project. Every folder opens with its own
+`index.html` (no server needed) and carries a `README.md` saying what it is and how it was verified.
+
+| Folder | What it is |
+|---|---|
+| `ui-ux-revamp/` | GUI revamp change record (company / agent picker / officer portals), before/after 1440 + 390 |
+| `admin-ui-tiga/` | ADMIN menu variants A / B / C (T1): three GitHub branches, numbered «Ikut urutan ini» hint strip, 1440 + 390 screenshots |
+| `admin-demo-runbook/` | BM/EN runbook for the scripted RACUN walkthrough (23 steps; press `E` for the explanation panel) |
+| `aliran-demo-zh/` | Chinese walkthrough screenshot record (23 webp) of the live flow |
+| `demo-runner/` | Playwright runner sources: `MULA-DEMO*.cmd`, `TUKAR-UI.cmd`, `demo-aliran.mjs`, `ui-tiga.mjs` |
+| `panduan-aliran/` | Flow handbook built from the SRS data (11 modules, 55 processes, 370 steps, 86 actors) |
+| `panduan-aliran-interaktif/` | Interactive single-file flow guide (module / process / actor walk, step links) |
+| `aliran-peranan-board/` | Board data: 14 role lanes, 98 boxes, 219 items |
+| `status-report-2026-12-14-v0.1.md` | Status report issued 2026-12-14 |
+
+Task branches on GitHub (`developer-unijaya/mylrmp2`): `andrew/admin-ui-a`, `andrew/admin-ui-b`,
+`andrew/admin-ui-c`, all from `andrew_dev` @ `b22324af` (T7 closed).

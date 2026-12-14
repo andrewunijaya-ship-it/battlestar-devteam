@@ -1,0 +1,25 @@
+# ADMIN menu variants A / B / C (T1) — change artifact
+
+Static comparison page for the three Pentadbiran Sistem menu layouts built on 2026-12-14.
+Open `index.html` in a browser (no server needed).
+
+| Variant | GitHub branch | ADMIN sidebar | Groups |
+|---|---|---|---|
+| A — four task groups | `andrew/admin-ui-a` | 9 items | 4 (Pengguna dan akses, Tetapan sistem, Log audit, Data rujukan) |
+| B — four groups + Rekod (proposed) | `andrew/admin-ui-b` | 12 items | 5 |
+| C — six daily tasks + «Lagi (cari)» | `andrew/admin-ui-c` | 6 + 6 folded | 5 |
+
+Shared changes on every branch:
+- a numbered guide strip «Ikut urutan ini» at the top of the module page (5 steps, each a link to its screen);
+  A adds a note that Records moved to Pendaftaran Racun, C adds a note that the rest is under «Lagi (cari)»;
+- the sidebar drops items already reachable elsewhere (`Profil Saya`, `Carta Organisasi` in the account menu) and the
+  four project tools, via `'sisi' => false` in `config/mylrmp-modules.php` (still in the registry);
+- English strings in `resources/lang/en.json`.
+
+Screenshots: `a|b|c-1440.png` and `a|b|c-390.png` (also `.webp` used by the page).
+
+Local demo: `C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c` switches the working copy to the branch and
+opens `http://127.0.0.1:8000/pegawai/modul/admin`.
+
+Verification on each branch: `NavigasiTest|AdminAliranTest` 15 passed / 1 skipped / 333 assertions; `vue-tsc` 37
+pre-existing errors, none new; `npm run build` ok on B (A and C reuse the same build).

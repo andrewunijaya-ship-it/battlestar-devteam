@@ -1,0 +1,15 @@
+{
+  "name": "mylrmp-demo-runner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scripted walkthrough of the MyLRMP demo site (BM / EN captions)",
+  "scripts": {
+    "demo": "node demo-aliran.mjs",
+    "demo:ms": "node demo-aliran.mjs --lang=ms",
+    "demo:en": "node demo-aliran.mjs --lang=en"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
