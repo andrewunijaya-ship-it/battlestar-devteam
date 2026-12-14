@@ -13,9 +13,25 @@ const VARIANTS = [['a', 'andrew/admin-ui-a'], ['b', 'andrew/admin-ui-b'], ['c', 
 
 fs.mkdirSync(OUT, { recursive: true });
 
+// git may not be on PATH outside the Hermes shell: fall back to the portable tools folder.
+const GIT = (() => {
+  const cands = [process.env.GIT, 'git'];
+  const tools = path.join(process.env.LOCALAPPDATA || '', 'hermes', 'tools');
+  try {
+    for (const d of fs.readdirSync(tools)) {
+      if (d.startsWith('git-')) cands.push(path.join(tools, d, 'ucrt64', 'bin', 'git.exe'), path.join(tools, d, 'cmd', 'git.exe'));
+    }
+  } catch {}
+  for (const c of cands) {
+    if (!c) continue;
+    try { execSync(`"${c}" --version`, { stdio: 'ignore' }); return c; } catch {}
+  }
+  return 'git';
+})();
+
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 for (const [key, branch] of VARIANTS) {
-  execSync(`git -C "${REPO}" checkout -q ${branch}`);
+  execSync(`"${GIT}" -C "${REPO}" checkout -q ${branch}`);
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await ctx.newPage();
   await page.goto(`${BASE}/pegawai/login`, { waitUntil: 'networkidle' });
