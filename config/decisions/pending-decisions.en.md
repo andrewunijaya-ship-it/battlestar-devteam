@@ -16,19 +16,21 @@ team skill text, and the autostart shortcuts that start the dashboard.
   and the team skill in 1 pass.
 - Recommendation: (b) when the dashboard is next touched; doing it alone gains nothing.
 
-## P2 - Old Hermes profile directory cannot be removed yet
+## P2 - Handled: 1 script removes the old profile, run it with Hermes closed
 
-`profiles/echo-prime` was created as a consistent copy (state.db snapshot, 14 sessions,
-`integrity_check ok`, config/.env/auth, memories, skills, cron, plugins, workspace, new SOUL).
-The old `profiles/battlestar-devteam` still exists: the running gateway process (1 process
-serving both `default` and this profile) holds an open handle on its `logs/` directory, so both
-`Rename-Item` and `mv` fail with *Access is denied* (ACLs are fine).
+`profiles/echo-prime` is the live profile (14 sessions, config/.env/auth, memories, skills, cron,
+plugins, workspace, new SOUL). `profiles/battlestar-devteam` is still on disk: 1 gateway process
+(the one also serving this chat, pid 19912) holds its `logs/` directory, so rename and delete fail
+with *Access is denied*, and `hermes gateway stop` refuses while a chat turn is live - which is why
+this cannot be finished from inside a session.
 
-- (a) **Leave it frozen** (default taken): a `RETIRED-ECHO-PRIME.md` sits in it with the exact
-  removal commands.
-- (b) `hermes gateway restart`, then delete the directory, then `hermes gateway list` to confirm
-  only `default` and `echo-prime` remain.
-- Recommendation: (b) at the next planned gateway restart, not mid-session.
+- After quitting the Hermes app, run
+  `scripts/finish-profile-retirement.ps1`: it stops the gateway (CLI, then kill by command line),
+  waits 60 s for the handle, renames + deletes with 10 retries, restarts the gateway, logs to
+  `..\_retirement.log`.
+- `-WhatIf` reports the blocker (`probe logs : LOCKED`, measured today with pid 19912);
+  `-NoRestart` leaves the gateway down; `-Force` skips the desktop-app guard.
+- Status: script written and probe-verified; the deletion is pending the owner's run.
 
 ## P3 - Hub group id changed to `echo-prime`
 
@@ -84,18 +86,18 @@ check added by the rename passes. Deleted; recreate it with
 `scripts/new-project.ps1 -Slug pcai -Title "..."` if it was meant to be a real engagement.
 `validate.ps1` now reports 440 of 440 checks.
 
-## P8 - Uncommitted work for 4 engagements sits on 1 branch
+## P8 - RESOLVED 2026-12-14: working tree split into 5 per-project commits
 
-History is clean - 0 commits touch both `projects/mylrmp/` and `projects/uniorchestra/`
-(42 mylrmp commits, 23 uniorchestra commits, checked pairwise). The **working tree** is not:
-branch `TC-006/final-report-translations` (a mylrmp card branch) is checked out and carries
-uncommitted work for 4 projects - mylrmp 17 modified + 46 untracked, uniorchestra 9 modified +
-125 untracked, supportos 10, supportos-gitlab 1.
+On branch `TC-006/final-report-translations`, 233 uncommitted entries (623 files once untracked
+directories are expanded) were committed as 5 buckets, each touching exactly 1 project:
+`naming/echo-prime` 37 files, `mylrmp` 85, `uniorchestra` 405, `supportos` 15,
+`supportos-gitlab` 81. Verified: 0 of the 5 commits touch more than 1 project, and `git status`
+is clean.
 
-- (a) **Leave it** (default taken): nothing is lost, but the next [Git] run on this branch would
-  sweep another engagement's artefacts into a mylrmp commit - the exact cross-project scope
-  creep the team rules forbid.
-- (b) Split before the next commit: mylrmp changes committed on this card branch, uniorchestra on
-  its own branch, supportos and supportos-gitlab on theirs, each with its own message.
-- Recommendation: (b). It is [Git] plus [Leader] work, not a builder edit, so it is written here
-  rather than done in this pass.
+History: `main..TC-006` is 51 commits - 27 mylrmp-only, 23 uniorchestra-only, 1 supportos-only,
+0 mixed - so the commits were already pure; only the branch name was a mylrmp card.
+
+- Optional next step, rewrites shas: replay each project's commits onto `artifacts/<project>`
+  branches off `main`. `scripts/separate-projects.ps1 -Report` prints the commands; the pre-split
+  tip is tagged `presplit/2026-12-14/TC-006-final-report-translations`.
+- Undo the 5 commits: `git reset --soft HEAD~5`.

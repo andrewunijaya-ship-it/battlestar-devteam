@@ -17,19 +17,21 @@ papan pemantauan.
   autostart serta kemahiran pasukan dalam 1 pusingan.
 - Syor: (b) apabila papan pemantauan disentuh semula; melakukannya bersendirian tidak memberi apa-apa.
 
-## P2 - Direktori profil Hermes lama belum boleh dibuang
+## P2 - Dikendalikan: 1 skrip membuang profil lama, jalankan dengan Hermes ditutup
 
-`profiles/echo-prime` dicipta sebagai salinan konsisten (snapshot state.db, 14 sesi,
-`integrity_check ok`, config/.env/auth, memori, kemahiran, cron, plugin, workspace, SOUL baharu).
-`profiles/battlestar-devteam` lama masih wujud: proses gateway yang sedang berjalan (1 proses
-melayani `default` dan profil ini) memegang handle terbuka pada direktori `logs/`-nya, jadi
-`Rename-Item` dan `mv` kedua-duanya gagal dengan *Access is denied* (ACL adalah betul).
+`profiles/echo-prime` ialah profil aktif (14 sesi, config/.env/auth, memori, kemahiran, cron,
+plugin, workspace, SOUL baharu). `profiles/battlestar-devteam` masih ada di cakera: 1 proses
+gateway (yang juga melayani sembang ini, pid 19912) memegang direktori `logs/`-nya, jadi namakan
+semula dan padam gagal dengan *Access is denied*, dan `hermes gateway stop` enggan semasa giliran
+sembang hidup - itulah sebabnya ia tidak boleh diselesaikan dari dalam sesi.
 
-- (a) **Biarkan beku** (lalai diambil): fail `RETIRED-ECHO-PRIME.md` di dalamnya mengandungi
-  arahan pembuangan yang tepat.
-- (b) `hermes gateway restart`, kemudian padam direktori itu, kemudian `hermes gateway list`
-  untuk mengesahkan hanya `default` dan `echo-prime` tinggal.
-- Syor: (b) pada mulakan semula gateway yang dirancang, bukan di tengah sesi.
+- Selepas menutup aplikasi Hermes, jalankan
+  `scripts/finish-profile-retirement.ps1`: ia menghentikan gateway (CLI, kemudian bunuh melalui
+  baris perintah), menunggu 60 s untuk handle, menamakan semula + memadam dengan 10 cubaan,
+  memulakan semula gateway, dan menulis log ke `..\_retirement.log`.
+- `-WhatIf` melaporkan penghalang (`probe logs : LOCKED`, diukur hari ini dengan pid 19912);
+  `-NoRestart` membiarkan gateway mati; `-Force` melangkau pengawal aplikasi desktop.
+- Status: skrip ditulis dan disahkan melalui probe; pemadaman menunggu larian pemilik.
 
 ## P3 - Id kumpulan hub ditukar kepada `echo-prime`
 
@@ -88,18 +90,18 @@ bergantung padanya, dan setiap pemeriksaan yang ditambah oleh penamaan semula lu
 dipadam; cipta semula dengan `scripts/new-project.ps1 -Slug pcai -Title "..."` jika ia memang
 penglibatan sebenar. `validate.ps1` kini melaporkan 440 daripada 440 pemeriksaan.
 
-## P8 - Kerja belum-commit bagi 4 penglibatan berada pada 1 cawangan
+## P8 - SELESAI 2026-12-14: pokok kerja dipecahkan kepada 5 commit setiap projek
 
-Sejarah bersih - 0 commit menyentuh kedua-dua `projects/mylrmp/` dan `projects/uniorchestra/`
-(42 commit mylrmp, 23 commit uniorchestra, disemak berpasangan). **Pokok kerja** tidak bersih:
-cawangan `TC-006/final-report-translations` (cawangan kad mylrmp) sedang di-checkout dan
-membawa kerja belum-commit bagi 4 projek - mylrmp 17 diubah + 46 tidak dijejaki, uniorchestra
-9 diubah + 125 tidak dijejaki, supportos 10, supportos-gitlab 1.
+Pada cawangan `TC-006/final-report-translations`, 233 entri belum-commit (623 fail apabila direktori
+tidak dijejaki dikembangkan) telah di-commit sebagai 5 baldi, setiap satu menyentuh tepat 1 projek:
+`naming/echo-prime` 37 fail, `mylrmp` 85, `uniorchestra` 405, `supportos` 15,
+`supportos-gitlab` 81. Disahkan: 0 daripada 5 commit menyentuh lebih daripada 1 projek, dan
+`git status` bersih.
 
-- (a) **Biarkan** (lalai diambil): tiada yang hilang, tetapi [Git] seterusnya pada cawangan ini
-  akan menyapu artifak penglibatan lain ke dalam commit mylrmp - iaitu penyimpangan skop
-  rentas-projek yang dilarang oleh peraturan pasukan.
-- (b) Pisahkan sebelum commit seterusnya: perubahan mylrmp di-commit pada cawangan kad ini,
-  uniorchestra pada cawangannya sendiri, supportos dan supportos-gitlab pada cawangan masing-masing.
-- Syor: (b). Ia kerja [Git] dan [Leader], bukan suntingan pembina, jadi ia ditulis di sini dan
-  bukan dilakukan dalam pusingan ini.
+Sejarah: `main..TC-006` ialah 51 commit - 27 mylrmp sahaja, 23 uniorchestra sahaja, 1 supportos
+sahaja, 0 bercampur - jadi commit memang sudah tulen; hanya nama cawangan itu kad mylrmp.
+
+- Langkah seterusnya (pilihan, menulis semula sha): main semula commit setiap projek ke cawangan
+  `artifacts/<project>` daripada `main`. `scripts/separate-projects.ps1 -Report` mencetak arahan;
+  hujung pra-pisah ditag `presplit/2026-12-14/TC-006-final-report-translations`.
+- Batalkan 5 commit itu: `git reset --soft HEAD~5`.

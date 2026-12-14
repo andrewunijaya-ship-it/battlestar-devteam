@@ -1,33 +1,43 @@
 #Requires -Version 5.1
 <#
-  Finish the ECHO PRIME profile retirement.
+  Retire the old Hermes profile directory `profiles\battlestar-devteam`.
 
-  The old profile directory `profiles\battlestar-devteam` cannot be renamed or deleted
-  while the Hermes gateway is running: the gateway (one process serving `default`,
-  `echo-prime` and the old name) holds the directory, so both `Rename-Item` and `mv`
-  fail with "Access is denied". This script does what has to happen outside the gateway:
+  Run this with Hermes CLOSED (desktop app quit). The directory cannot be renamed or
+  deleted while the gateway process is alive: that process also serves the desktop chat,
+  so `hermes gateway stop` refuses ("1 live session would be interrupted") and both
+  Rename-Item and `mv` fail with "Access is denied".
 
-    1. stop the gateway (interrupting its own sessions - which is why it must run as a
-       detached task, not from inside a chat turn),
-    2. wait for the handle to drop,
-    3. rename then delete the old profile directory,
-    4. bring the gateway back and verify the profile list.
+  Order of operations:
+    1. warn + stop if the Hermes desktop app is still running (override: -Force),
+    2. stop the gateway via the CLI; if it refuses, kill the gateway process by command
+       line (`hermes_cli.main ... gateway run`),
+    3. wait for the directory handle to drop (60 s, then report),
+    4. rename the directory, then delete it (10 retries),
+    5. restart the gateway (`gateway ensure`) unless -NoRestart,
+    6. print `gateway list` and append everything to
+       %LOCALAPPDATA%\hermes\profiles\_retirement.log
 
-  Scheduled by `scripts/schedule-profile-retirement.ps1`; results are appended to
-  %LOCALAPPDATA%\hermes\profiles\_retirement.log
+  Usage (PowerShell, after quitting Hermes):
+    powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Admin\battlestar-devteam\scripts\finish-profile-retirement.ps1
+    ... -NoRestart   # leave the gateway down, start Hermes yourself
+    ... -Force       # proceed even if the desktop app looks open
+    ... -WhatIf      # report what is blocking, change nothing
 #>
 [CmdletBinding()]
 param(
     [string]$OldName = "battlestar-devteam",
-    [int]$WaitSeconds = 8
+    [switch]$NoRestart,
+    [switch]$Force,
+    [switch]$WhatIf
 )
 
 $ErrorActionPreference = "Continue"
 $profiles = Join-Path $env:LOCALAPPDATA "hermes\profiles"
-$log = Join-Path $profiles "_retirement.log"
-$hermes = Join-Path $env:LOCALAPPDATA "hermes\bin\hermes.exe"
-$old = Join-Path $profiles $OldName
-$trash = Join-Path $profiles ("_deleted-" + $OldName + "-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$log      = Join-Path $profiles "_retirement.log"
+$hermes   = Join-Path $env:LOCALAPPDATA "hermes\bin\hermes.exe"
+$old      = Join-Path $profiles $OldName
+$trashName = "_deleted-" + $OldName + "-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$trash    = Join-Path $profiles $trashName
 
 function Log($msg) {
     $line = "{0} {1}" -f (Get-Date -Format 'yyyy-MM-ddTHH:mm:ss'), $msg
@@ -35,58 +45,96 @@ function Log($msg) {
     Write-Host $line
 }
 
-Log "=== retirement start (old=$old) ==="
+function Get-GatewayProcs {
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -and $_.CommandLine -match 'gateway\s+run' -and $_.Name -match '^(python|pythonw|hermes)' }
+}
+
+Log "=== retirement start (old=$old) whatif=$WhatIf ==="
+
 if (-not (Test-Path -LiteralPath $old)) { Log "old profile already gone - nothing to do"; exit 0 }
-if (-not (Test-Path -LiteralPath $hermes)) { Log "hermes.exe not found at $hermes - abort"; exit 1 }
+if (-not (Test-Path -LiteralPath $hermes)) { Log "ABORT: hermes.exe not found at $hermes"; exit 1 }
 
-# 1. stop the gateway, explicitly accepting the interruption of its own sessions
-Log "stopping gateway (--yes)"
+$desktop = @(Get-Process -Name Hermes -ErrorAction SilentlyContinue)
+if ($desktop.Count -gt 0 -and -not $Force) {
+    Log ("ABORT: the Hermes desktop app is running (" + $desktop.Count + " process(es)). Quit it first,")
+    Log "       or re-run with -Force."
+    exit 2
+}
+
+$procs = @(Get-GatewayProcs)
+Log ("gateway processes by cmdline: " + $(if ($procs) { ($procs | ForEach-Object { $_.ProcessId }) -join ',' } else { 'none' }))
+
+if ($WhatIf) {
+    foreach ($child in @("logs", "sessions", ".locks", "runtime")) {
+        $c = Join-Path $old $child
+        if (-not (Test-Path -LiteralPath $c)) { continue }
+        try {
+            Rename-Item -LiteralPath $c -NewName ($child + "_probe") -ErrorAction Stop
+            Rename-Item -LiteralPath (Join-Path $old ($child + "_probe")) -NewName $child -ErrorAction Stop
+            Log "  probe $child : free"
+        } catch {
+            Log ("  probe $child : LOCKED (" + $_.Exception.Message + ")")
+        }
+    }
+    Log "whatif only - nothing changed"
+    exit 0
+}
+
+Log "gateway stop --yes"
 & $hermes gateway stop --yes 2>&1 | ForEach-Object { Log ("  " + $_) }
-Start-Sleep -Seconds $WaitSeconds
+Start-Sleep -Seconds 6
 
-# 2. wait for the directory handle to drop (up to 60 s)
+$procs = @(Get-GatewayProcs)
+foreach ($proc in $procs) {
+    Log ("killing gateway pid " + $proc.ProcessId + " (fallback)")
+    try { Stop-Process -Id $proc.ProcessId -Force -ErrorAction Stop } catch { Log ("  kill failed: " + $_.Exception.Message) }
+}
+if ($procs.Count -gt 0) { Start-Sleep -Seconds 6 }
+
 $renamed = $false
 for ($i = 1; $i -le 30; $i++) {
     try {
-        Rename-Item -LiteralPath $old -NewName (Split-Path -Leaf $trash) -ErrorAction Stop
+        Rename-Item -LiteralPath $old -NewName $trashName -ErrorAction Stop
         $renamed = $true
-        Log "renamed old profile -> $(Split-Path -Leaf $trash)"
+        Log "renamed -> $trashName"
         break
     } catch {
-        Log ("  rename attempt $i failed: " + $_.Exception.Message)
+        if ($i -eq 1 -or $i % 5 -eq 0) { Log ("  rename attempt $i : " + $_.Exception.Message) }
         Start-Sleep -Seconds 2
     }
 }
 
-# 3. delete (a renamed-but-still-locked dir is retried, then reported)
 $deleted = $false
 if ($renamed) {
     for ($i = 1; $i -le 10; $i++) {
         try {
             Remove-Item -LiteralPath $trash -Recurse -Force -ErrorAction Stop
             $deleted = $true
-            Log "deleted old profile directory"
+            Log "deleted $trashName"
             break
         } catch {
-            Log ("  delete attempt $i failed: " + $_.Exception.Message)
+            Log ("  delete attempt $i : " + $_.Exception.Message)
             Start-Sleep -Seconds 2
         }
     }
 }
 
-# 4. bring the gateway back
-foreach ($verb in @("ensure", "start")) {
-    Log "gateway $verb"
-    & $hermes gateway $verb 2>&1 | ForEach-Object { Log ("  " + $_) }
-    Start-Sleep -Seconds 4
+if (-not $NoRestart) {
+    Log "gateway ensure"
+    & $hermes gateway ensure 2>&1 | ForEach-Object { Log ("  " + $_) }
+    Start-Sleep -Seconds 5
 }
 Log "gateway list:"
 & $hermes gateway list 2>&1 | ForEach-Object { Log ("  " + $_) }
 
 Log ("=== retirement done: renamed=$renamed deleted=$deleted ===")
 if (-not $deleted) {
-    Log "NOT DELETED. Run again later, or delete manually: Remove-Item -LiteralPath '$trash' -Recurse -Force"
+    Log ("NOT FULLY DELETED. Residual path: " + $trash)
+    Log ("Delete it later with: Remove-Item -LiteralPath '" + $trash + "' -Recurse -Force")
+    exit 3
 }
+if (-not $renamed) { exit 4 }
 
-# self-clean the scheduled task so it does not reappear at the next logon
 try { schtasks /delete /tn "ECHO-PRIME-retire-old-profile" /f 2>&1 | ForEach-Object { Log ("  task cleanup: " + $_) } } catch { }
+exit 0

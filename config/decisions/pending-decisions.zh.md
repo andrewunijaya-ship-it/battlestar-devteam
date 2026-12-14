@@ -14,18 +14,19 @@
 - (b) 将文件夹改名为 `echo-prime`，并在 1 轮中更新看板 `ROOT`、自动启动脚本与团队技能。
 - 建议: (b) 在下次改动看板时执行；单独执行没有任何收益。
 
-## P2 - 旧 Hermes 配置目录目前无法删除
+## P2 - 已处理: 用 1 个脚本删除旧配置，关闭 Hermes 后运行
 
-`profiles/echo-prime` 以一致的副本方式创建（state.db 快照、14 个会话、`integrity_check ok`、
-config/.env/auth、记忆、技能、cron、插件、workspace、新的 SOUL）。
-旧的 `profiles/battlestar-devteam` 仍然存在: 正在运行的 gateway 进程（1 个进程同时服务
-`default` 与该配置）持有其 `logs/` 目录的打开句柄，因此 `Rename-Item` 与 `mv` 都以
-*Access is denied* 失败（ACL 本身正常）。
+`profiles/echo-prime` 是现行配置（14 个会话、config/.env/auth、记忆、技能、cron、插件、
+workspace、新的 SOUL）。`profiles/battlestar-devteam` 仍在磁盘上: 1 个 gateway 进程
+（同时也是服务当前对话的进程，pid 19912）持有它的 `logs/` 目录，因此改名与删除都以
+*Access is denied* 失败；而有聊天回合在跑时 `hermes gateway stop` 会拒绝执行 - 所以无法在会话内部完成。
 
-- (a) **保持冻结**（已采用的默认做法）: 目录中已有 `RETIRED-ECHO-PRIME.md`，写明确切的删除命令。
-- (b) 执行 `hermes gateway restart`，删除该目录，再用 `hermes gateway list` 确认只剩
-  `default` 与 `echo-prime`。
-- 建议: (b) 在计划内的 gateway 重启时执行，不要在会话中途执行。
+- 退出 Hermes 应用后运行 `scripts/finish-profile-retirement.ps1`: 它会停止 gateway（先 CLI，
+  再按命令行强杀）、等待 60 秒让句柄释放、带 10 次重试改名并删除、重启 gateway，
+  并把日志写到 `..\_retirement.log`。
+- `-WhatIf` 只报告阻塞点（`probe logs : LOCKED`，今天以 pid 19912 实测）；`-NoRestart`
+  让 gateway 保持停止；`-Force` 跳过桌面应用守卫。
+- 状态: 脚本已写好并经探测验证；删除动作等待所有者执行。
 
 ## P3 - Hub 群组 id 已改为 `echo-prime`
 
@@ -74,16 +75,17 @@ hook）、`ui-ux-pro-max-cli` / 其 `search.py`（设计系统检索）、`npx s
 已删除；若它本应是一个真实项目，用 `scripts/new-project.ps1 -Slug pcai -Title "..."` 重建。
 `validate.ps1` 现在报告 440 项中 440 项通过。
 
-## P8 - 4 个项目未提交的改动压在 1 个分支上
+## P8 - 已解决 2026-12-14: 工作树拆成 5 个按项目划分的提交
 
-历史是干净的 - 0 个提交同时触及 `projects/mylrmp/` 与 `projects/uniorchestra/`
-(42 个 mylrmp 提交、23 个 uniorchestra 提交，已逐一配对核对)。**工作树**并不干净:
-当前检出的分支 `TC-006/final-report-translations`（一个 mylrmp 任务卡分支）承载着 4 个项目的
-未提交改动 - mylrmp 17 个已改 + 46 个未跟踪，uniorchestra 9 个已改 + 125 个未跟踪，
-supportos 10 个，supportos-gitlab 1 个。
+在分支 `TC-006/final-report-translations` 上，233 条未提交记录（展开未跟踪目录后为 623 个文件）
+被提交为 5 个桶，每个桶只触及 1 个项目: `naming/echo-prime` 37 个文件、`mylrmp` 85、
+`uniorchestra` 405、`supportos` 15、`supportos-gitlab` 81。已验证: 5 个提交中 0 个触及超过
+1 个项目，并且 `git status` 干净。
 
-- (a) **保持现状**（已采用的默认做法）: 不会丢东西，但下一次 [Git] 在该分支运行会把另一个项目
-  的产物扫进 mylrmp 的提交 - 正是团队规则禁止的跨项目范围蔓延。
-- (b) 下次提交前拆分: mylrmp 改动提交到本任务卡分支，uniorchestra 提交到它自己的分支，
-  supportos 与 supportos-gitlab 各自单独提交。
-- 建议: (b)。这属于 [Git] 与 [Leader] 的工作，不是构建者的直接编辑，因此记录在此而非本轮执行。
+历史: `main..TC-006` 共 51 个提交 - 27 个仅 mylrmp、23 个仅 uniorchestra、1 个仅 supportos、
+0 个混合 - 所以提交本身一直是纯的；只是分支名属于 mylrmp 的任务卡。
+
+- 可选的下一步（会重写 sha）: 把各项目的提交重放到从 `main` 拉出的 `artifacts/<project>` 分支。
+  `scripts/separate-projects.ps1 -Report` 会打印命令；拆分前的顶点点被打了标签
+  `presplit/2026-12-14/TC-006-final-report-translations`。
+- 撤销这 5 个提交: `git reset --soft HEAD~5`。
