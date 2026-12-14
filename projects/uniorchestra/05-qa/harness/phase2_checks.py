@@ -469,7 +469,7 @@ def tc022_export_faithful() -> int:
                 correlation_id=f"acme/payments#mr!{index}",
                 stage=["GIT", "REVIEW", "ORCA/CONTROL"][index % 3],
                 reason_code=f"reason_{index}",
-                inputs={"index": index, "note": "日本語 ✓" if index == 3 else f"row-{index}"},
+                inputs={"index": index, "note": "日本語 ✓" if index == 3 else f"row-{index}"},  # i18n-allow: multibyte roundtrip fixture - kanji must survive the export
                 at=f"2026-12-10T0{index}:00:00+00:00",
             )
         expected = [dict(row) for row in conn.execute(
