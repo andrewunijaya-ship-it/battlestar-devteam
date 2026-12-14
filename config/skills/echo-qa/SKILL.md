@@ -34,6 +34,7 @@ and say which one you verified.
 | Build | `npm run build` / `vite build`, artefact hash or manifest entry | trusting a tracked bundle that was not rebuilt |
 | Geometry | rendered measurement at 390px and the desktop width, `scrollWidth === clientWidth` | eyeballing a screenshot |
 | Accessibility | contrast ratios computed, focus order walked, labels present | assuming a component library got it right |
+| Code language | `check-code-language.ps1 -FailOnFind` on the delivered tree, count quoted | accepting "it is only one comment", or a Chinese string left in a component |
 | Behaviour | the user path driven, not just the endpoint called | a green suite for a flow nothing imports |
 
 ## Three-clean-run rule

@@ -94,6 +94,19 @@ if ($rules) {
     }
     Check ($rules -notmatch '[\u4e00-\u9fff]') "team-rules is English-only"
     Check ($rules.Contains("## Git and GitHub")) "team-rules: ## Git and GitHub"
+    Check ($rules.Contains("### Code language (binding - frontend and backend)")) "team-rules: ### Code language"
+}
+
+Write-Host "code language"
+$gate = Join-Path $RepoRoot "scripts\check-code-language.ps1"
+Check (Test-Path -LiteralPath $gate) "scripts/check-code-language.ps1 exists"
+if (Test-Path -LiteralPath $gate) {
+    $gateOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $gate -Path $RepoRoot 2>&1) -join "`n"
+    $m = [regex]::Match($gateOut, 'findings=(\d+)')
+    Check ($m.Success) "code-language gate ran"
+    if ($m.Success) {
+        Check ([int]$m.Groups[1].Value -eq 0) "code-language: 0 Han characters in code" ("findings=" + $m.Groups[1].Value)
+    }
 }
 
 Write-Host "soul and skills"

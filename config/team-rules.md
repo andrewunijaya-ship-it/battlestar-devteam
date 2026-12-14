@@ -14,6 +14,37 @@ detail but may not weaken anything below. The identity and its laws live in
 - Localised deliverables live under the project directory and are prefixed with
   the language, e.g. `08-trans-ms/onboarding.ms.md`.
 
+### Code language (binding - frontend and backend)
+
+Code and code comments are **English only**, on both sides of the stack: PHP/Laravel,
+Python, shell, SQL on the backend; Vue/React/TS/JS/CSS/SCSS on the frontend. This covers:
+
+- comments, docblocks, TODOs and FIXMEs;
+- identifiers, file/folder names, test names, fixture names, CSS class and token names;
+- commit messages, branch names, log lines, error strings and PR text;
+- placeholder and demo strings that ship inside the code.
+
+Chinese is allowed **only where the development requirement needs it**, and then only inside
+the files that carry it:
+
+- i18n/locale resources and their values (`resources/lang/`, `lang/`, `locales/`, `i18n/`);
+- Chinese-only product copy or business data the feature must display (a `zh-CN` surface, a
+  Chinese regulation or agency name in a seeded record);
+- translator deliverables (`08-trans-ms`, `09-trans-en`, `10-trans-zh`, `*.zh.md`, `*.ms.md`).
+
+Rules of engagement:
+
+- Never mix. No Chinese comment or identifier inside an otherwise-English file: put the text in
+  the locale file and reference the key. A mixed file is a review finding, not a style nit.
+- A line that genuinely must carry Chinese outside those paths gets an `i18n-allow` comment on
+  the same line (`# i18n-allow: multibyte roundtrip fixture`) and the hand-off says why. That is
+  a recorded exception, never a habit.
+- Gate: `pwsh ./scripts/check-code-language.ps1 -Path <tree> -FailOnFind` must report
+  `findings=0`. [Dev] runs it on the project clone before opening the PR, [CR] re-runs it on the
+  reviewed sha, [QA] records the finding count in the report.
+- The rule outranks convenience: a Chinese comment explaining a Chinese business term is not an
+  exception - write the comment in English and name the term in the locale file.
+
 ## Skill Loading (binding - all roles)
 
 A role's competence comes from two places: its own soul block, and the skill packs it
@@ -211,7 +242,8 @@ Directory ownership:
 
 A task is done only when: acceptance criteria met, tests green, review approved,
 **QA passed three consecutive clean runs** (each run re-executes every gate; zero OPEN,
-zero CONDITION; any fail or flake resets the count), artefacts committed to the project
+zero CONDITION; any fail or flake resets the count), the **code-language gate reports 0
+findings** on the delivered tree, artefacts committed to the project
 directory, and the final status posted to the group with the three language versions of the
 final report (MS, EN, ZH) on disk, together with the owner's monitoring decision (a
 commissioned [Monitor] watch spec or a recorded waiver).

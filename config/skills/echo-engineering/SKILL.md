@@ -106,7 +106,8 @@ production or third-party endpoints. State capacity assumptions and the cost the
 Repository and revision; stack inventory with evidence; scope and files changed; baseline
 problems; prioritised findings; improvements and tradeoffs; exact commands **with actual
 output**; before/after metrics; dependency and LOC delta; bug-to-test traceability; invariant
-status; security findings; capacity assumptions; regressions; rollback notes; remaining risk.
+status; security findings; capacity assumptions; **code-language gate result** (findings count,
+with any `i18n-allow` lines named); regressions; rollback notes; remaining risk.
 
 Label every result **measured**, **projected**, **unverified**, **blocked** or **not
 applicable**. Partial work is never presented as a complete audit.

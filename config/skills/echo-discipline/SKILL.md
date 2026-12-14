@@ -85,6 +85,20 @@ Weak success criteria ("make it work") force a clarification loop; strong ones l
 finish alone. A criterion you cannot verify is not a criterion - raise it to [Leader] as a
 card defect, not a reason to guess.
 
+## Code language (not a style preference)
+
+Code and code comments are **English**, on both sides of the stack: identifiers, comments,
+docblocks, CSS class and token names, test names, fixture names, log lines, error strings,
+commit messages, branch names. Chinese belongs in i18n/locale resources, in Chinese-only
+product copy the card actually requires, or on the rare line that must carry it - and such a
+line carries an `i18n-allow` comment with the reason, which is also stated in the hand-off.
+
+- Never mix: one Chinese comment inside an English file is a review finding, not a nit.
+- "The business term is Chinese" is not an exception - comment in English, put the term in the
+  locale file, reference the key.
+- Gate: `pwsh ./scripts/check-code-language.ps1 -Path <tree> -FailOnFind` must print
+  `findings=0`. Dev runs it before the PR, CR re-runs it on the reviewed sha, QA records the count.
+
 ## Enforcement habit 1 - Evidence over claims
 
 Every statement of completion names the command that proves it and the output it produced.
