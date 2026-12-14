@@ -16,6 +16,7 @@ Status:              Draft — Pending Approval
 | File | What it is | Read it when |
 |---|---|---|
 | `uniorchestra-technical-spec-v1.md` | the technical specification: components, data model, state machines, contracts, review panel, reliability, security, operations, and the list of what is not built | you have to run, extend, or audit the code |
+| `uniorchestra-development-spec-v1.md` | the development specification: ground rules, environment, import direction, core interfaces with signatures, schema/state/decision procedures, review-pipeline internals, testing and CI standards, delivery workflow, extension recipes, debt list | you are about to write or change code |
 | `source/` | the four supplementary design documents that existed only in `C:\Users\Admin\Documents\orca\` (ranked-task appendix, corporate-grade draft, appendix note, event-driven reference architecture), with `SHA256SUMS` | you need the pre-finalisation reasoning behind the corpus |
 | `source/SHA256SUMS` | byte-level provenance for those four | you must prove a copy is unmodified |
 
