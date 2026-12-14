@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kad modul mengikut kumpulan — sebelum / selepas</title>
+<style>
+  :root{--indigo:#4f46e5;--bg:#F8FAFC;--line:#E3E8F0;--ink:#061B31;--mut:#5b6b84;--r:12px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .doc{max-width:1180px;margin:0 auto;padding:32px 22px 64px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 24px;max-width:880px}
+  h2{font-size:18px;margin:30px 0 8px}
+  .pair{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden;margin:14px 0 26px}
+  .head{display:flex;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+  .head b{color:var(--ink)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .duo>div{border-right:1px solid var(--line)}
+  .duo>div:last-child{border-right:0}
+  .cap{display:flex;justify-content:space-between;padding:7px 13px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#fff}
+  .cap .b{color:#b42318;font-weight:700}
+  .cap .a{color:#16794b;font-weight:700}
+  .duo img{display:block;width:100%;height:auto}
+  .mob{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;background:#fbfbfd}
+  .mob figure{margin:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;max-width:390px}
+  .mob figcaption{font-size:11.5px;padding:6px 10px;border-bottom:1px solid var(--line)}
+  .mob img{display:block;width:100%;height:auto}
+  ul{margin:8px 0 0;padding-left:19px;font-size:13.5px}
+  li{margin:4px 0}
+  .note{background:#eefaf3;border:1px solid #bfe8d2;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#0f5132;margin:16px 0}
+  .warn{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#5c4a12;margin:16px 0}
+  code{font:12.5px ui-monospace,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 6px}
+  @media(max-width:860px){.duo{grid-template-columns:1fr}.duo>div{border-right:0;border-bottom:1px solid var(--line)}.mob{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>Kad modul mengikut kumpulan — sebelum / selepas</h1>
+<p class="sub">Skrin yang sama, data yang sama; bezanya hanya sama ada kad dikumpulkan di bawah kapsyen kumpulannya. «Sebelum» diambil daripada cawangan B1 (sidebar sudah berkumpulan, halaman masih rata); «selepas» ialah perubahan ini: <code>kumpulan_jubin</code> + gelung kelompok dalam Show.vue + satu kelas jarak.</p>
+
+<div class="pair">
+  <div class="head"><b>Desktop 1440 px</b><span>Sebelum: satu kapsyen «SUB-MODUL», lima kad rata (4+1, baris kedua tinggal satu)</span></div>
+  <div class="duo">
+    <div><div class="cap"><span class="b">Sebelum</span><span>4 sedia · 1 sebahagian</span></div><img src="before-1440.png" alt="sebelum 1440"></div>
+    <div><div class="cap"><span class="a">Selepas</span><span>kiraan setiap kumpulan</span></div><img src="after-1440.png" alt="selepas 1440"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><b>Telefon 390 px</b><span>Kad menegak; kapsyen dan kiraan ikut kumpulan</span></div>
+  <div class="mob">
+    <figure><figcaption><span class="b" style="color:#b42318">Sebelum</span> · satu kumpulan</figcaption><img src="before-mobile-390.png" alt="sebelum 390"></figure>
+    <figure><figcaption><span class="a" style="color:#16794b">Selepas</span> · tiga kumpulan</figcaption><img src="after-mobile-390.png" alt="selepas 390"></figure>
+  </div>
+</div>
+
+<h2>Perbezaan</h2>
+<ul>
+  <li>Sebelum: semua kad berkongsi satu kapsyen «SUB-MODUL» dan satu kiraan (4 sedia · 1 sebahagian); susunan 4+1 meninggalkan satu kad bersendirian pada baris kedua.</li>
+  <li>Selepas: <b>PENGGUNA DAN AKSES</b> (3 sedia) → Pengguna, Hak Akses, Permohonan Pentadbiran; <b>TETAPAN SISTEM</b> (1 sebahagian) → Tetapan Sistem; <b>LOG AUDIT</b> (1 sedia) → Log Audit.</li>
+  <li>Susunan kumpulan sama dengan sidebar (susunan kemunculan pertama); satu medan <code>kumpulan</code> yang sama memacu sidebar dan halaman.</li>
+  <li>Kiraan dikira setiap kumpulan; petunjuk status (legend) masih muncul sekali sahaja.</li>
+</ul>
+
+<div class="note"><b>Pelaksanaan (3 tempat):</b> <code>config/mylrmp-modules.php</code> untuk admin dapat <code>'kumpulan_jubin' =&gt; true</code>; <code>Modules/Show.vue</code> mengelompokkan kad ikut kumpulan (modul tanpa flag kekal seperti dahulu); <code>app.css</code> satu kelas <code>.mod-kumpulan-ulang{margin-top:26px}</code>. Tiada gaya sebaris.</div>
+
+<div class="warn"><b>Sudah disahkan:</b> NavigasiTest + suite ADMIN 66 lulus / 1 dilangkau / 0 gagal (1001 assertion); <code>vue-tsc</code> 37 ralat sedia ada, tiada yang baharu. Komit <code>d67a0dd1</code> sudah ditolak ke <code>andrew/admin-t1-menu</code>.</div>
+
+<p style="color:var(--mut);font-size:12.5px">Modul lain (RACUN, e-ICERT dan seterusnya) tidak terjejas: hanya admin membuka <code>kumpulan_jubin</code>, yang lain kekal satu grid «Sub-Modul».</p>
+</div>
+</body>
+</html>

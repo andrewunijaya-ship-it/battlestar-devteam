@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMIN — empat demo menu · MyLRMP</title>
+<style>
+  :root{--navy:#061B31;--indigo:#4f46e5;--bg:#F8FAFC;--card:#fff;--line:#E3E8F0;--ink:#061B31;--mut:#5b6b84;--r:12px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .doc{max-width:1240px;margin:0 auto;padding:30px 22px 70px}
+  h1{font-size:25px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 26px;max-width:880px}
+  h2{font-size:19px;margin:34px 0 10px}
+  .demo{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden;margin:20px 0;box-shadow:0 1px 2px rgba(6,27,49,.05)}
+  .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .dh .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--indigo);border-radius:6px;padding:2px 9px}
+  .dh h3{margin:0;font-size:16px}
+  .dh .meta{color:var(--mut);font-size:12.5px}
+  .dh .rec{font-size:11.5px;font-weight:600;color:#16794b;background:#e8f6ee;border-radius:999px;padding:2px 9px}
+  .shots{display:grid;grid-template-columns:1fr 340px;gap:0;border-bottom:1px solid var(--line)}
+  .shots .big{border-right:1px solid var(--line)}
+  .shots img{display:block;width:100%;height:auto}
+  .shots .mob{padding:10px;background:#fbfbfd}
+  .shots .mob img{border:1px solid var(--line);border-radius:8px}
+  .box{padding:12px 16px;font-size:13.5px;color:#2b3350}
+  .box b{color:var(--ink)}
+  .box ul{margin:6px 0 0;padding-left:18px}
+  .box li{margin:3px 0}
+  .cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px;margin-top:12px}
+  .cmp th,.cmp td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp th{background:#f6f8fb;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+  .cmp tr:last-child td{border-bottom:0}
+  .ok{background:#eefaf3;border:1px solid #bfe8d2;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#0f5132;margin:16px 0}
+  code{font:12.5px ui-monospace,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 6px}
+  .cmd{background:#12172b;color:#d7d9e6;border-radius:10px;padding:12px 14px;font:12.5px/1.7 ui-monospace,Consolas,monospace;margin:10px 0;overflow:auto}
+  @media(max-width:860px){.shots{grid-template-columns:1fr}.shots .big{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>Menu Pentadbiran Sistem — empat demo boleh dijalankan</h1>
+<p class="sub">Semua demo guna aplikasi sebenar, bukan rangka: satu perubahan pada <code>config/mylrmp-modules.php</code> dan satu baris dalam <code>HandleInertiaRequests</code> supaya kapsyen sidebar ikut <code>kumpulan</code>. Nama T2 sudah dipakai dalam keempat-empat demo: Pengguna, Hak Akses, Tetapan Sistem, Log Audit, Integrasi Sistem, Pustaka Sistem.</p>
+
+<div class="ok"><b>Cadangan: B1</b> — empat kumpulan tugas + kumpulan Rekod; tiada pautan hilang; Permohonan Pentadbiran kekal di bawah «Pengguna dan akses».</div>
+
+<div class="demo">
+  <div class="dh"><span class="tag">A</span><h3>Empat kumpulan tugas, rekod keluar daripada ADMIN</h3><span class="meta">15 item · 6 kumpulan</span></div>
+  <div class="shots">
+    <div class="big"><img src="A/admin-1440.png" alt="A desktop"></div>
+    <div class="mob"><img src="A/admin-390.png" alt="A telefon, laci terbuka"></div>
+  </div>
+  <div class="box"><b>Kesan:</b> Syarikat, Produk dan Laporan tidak lagi dalam ADMIN; alat projek diasingkan.
+  <ul><li>Baik: paling bersih, satu tugas satu tempat.</li><li>Kos: pautan rekod mesti dipasang di modul sasaran dahulu, jika tidak penanda buku lama mati.</li></ul></div>
+</div>
+
+<div class="demo">
+  <div class="dh"><span class="tag">B1</span><h3>Empat kumpulan tugas + Rekod</h3><span class="meta">18 item · 7 kumpulan</span><span class="rec">Cadangan</span></div>
+  <div class="shots">
+    <div class="big"><img src="B1/admin-1440.png" alt="B1 desktop"></div>
+    <div class="mob"><img src="B1/admin-390.png" alt="B1 telefon, laci terbuka"></div>
+  </div>
+  <div class="box"><b>Kesan:</b> rekod berkumpul di «REKOD», tiada pautan hilang; «ALAT PROJEK» berasingan daripada kerja pentadbiran harian.
+  <ul><li>Baik: tiada pautan hilang, perubahan hanya pada konfigurasi dan satu baris logik kelompok.</li><li>Kos: lima item lebih daripada A, semuanya dalam kumpulan yang jelas.</li></ul></div>
+</div>
+
+<div class="demo">
+  <div class="dh"><span class="tag">B2</span><h3>Sama seperti B1, tetapi Permohonan berkumpulan sendiri</h3><span class="meta">18 item · 7 kumpulan</span></div>
+  <div class="shots">
+    <div class="big"><img src="B2/admin-1440.png" alt="B2 desktop"></div>
+    <div class="mob"><img src="B2/admin-390.png" alt="B2 telefon, laci terbuka"></div>
+  </div>
+  <div class="box"><b>Kesan:</b> «PERMOHONAN» menjadi kumpulan sendiri, menonjolkan kerja yang menunggu kelulusan; tetapi Ketua Bahagian hanya ada satu pintu masuk, jadi kumpulan itu kelihatan nipis.
+  <ul><li>Sesuai jika DOA mahu kelulusan sebagai aliran kerja berasingan.</li></ul></div>
+</div>
+
+<div class="demo">
+  <div class="dh"><span class="tag">C</span><h3>Enam tugas + «Lagi»</h3><span class="meta">6 item kelihatan + 12 dalam Lagi · 2 kumpulan</span></div>
+  <div class="shots">
+    <div class="big"><img src="C/admin-1440.png" alt="C desktop"></div>
+    <div class="mob"><img src="C/admin-390.png" alt="C telefon, laci terbuka"></div>
+  </div>
+  <div class="box"><b>Kesan:</b> sidebar hanya «PENTADBIRAN» (6 item) dan «LAGI» (12 item).
+  <ul><li>Baik: paling pendek.</li><li>Kos: Zon, Syarikat, Produk, Laporan dan alat projek disembunyikan — tugas jarang menjadi sukar ditemui.</li></ul></div>
+</div>
+
+<h2>Perbandingan</h2>
+<table class="cmp">
+  <tr><th>Perkara</th><th>A</th><th>B1 (cadangan)</th><th>B2</th><th>C</th></tr>
+  <tr><td>Item kelihatan</td><td>15</td><td>18</td><td>18</td><td>6 + 12</td></tr>
+  <tr><td>Kumpulan</td><td>6</td><td>7</td><td>7</td><td>2</td></tr>
+  <tr><td>Rekod</td><td>Keluar dari ADMIN</td><td>Kumpulan REKOD</td><td>Kumpulan REKOD</td><td>LAGI</td></tr>
+  <tr><td>Permohonan</td><td>Pengguna dan akses</td><td>Pengguna dan akses</td><td>Kumpulan sendiri</td><td>PENTADBIRAN</td></tr>
+  <tr><td>Risiko pautan hilang</td><td>Tinggi</td><td>Tiada</td><td>Tiada</td><td>Rendah</td></tr>
+</table>
+
+<h2>Cara menukar demo pada mesin ini</h2>
+<div class="cmd">cd C:\Users\Admin\work\mylrmp2
+git checkout demo/admin-t1-a     # atau b1 / b2 / c
+# muat semula http://127.0.0.1:8000/pegawai/modul/admin
+git checkout andrew/admin-t1-menu</div>
+<p style="color:var(--mut);font-size:12.5px;margin-top:8px">Setiap cawangan demo mengubah dua fail sahaja: <code>config/mylrmp-modules.php</code> dan <code>app/Http/Middleware/HandleInertiaRequests.php</code>.</p>
+
+</div>
+</body>
+</html>

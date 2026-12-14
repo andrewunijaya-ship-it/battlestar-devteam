@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMIN — tiga pilihan menu (T1) · MyLRMP</title>
+<style>
+  :root{
+    --navy:#061B31; --navy-2:#0B2545; --indigo:#4f46e5; --indigo-2:#6366f1;
+    --bg:#F8FAFC; --card:#fff; --line:#E3E8F0; --text:#061B31; --text-2:#2d3e55;
+    --text-3:#4f5f77; --text-4:#5b6b84; --green:#16794b; --amber:#a35c00;
+    --r:12px; --font:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--font)}
+  .doc{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--text-4);margin:0 0 26px;max-width:840px}
+  h2{font-size:19px;margin:34px 0 4px}
+  h2 .n{color:var(--indigo);margin-right:7px}
+  p.note{color:var(--text-4);font-size:13.5px;margin:4px 0 14px;max-width:900px}
+  .shot{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(6,27,49,.05)}
+  .shot img{display:block;width:100%;height:auto}
+  .cap{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--text-4);background:#fff}
+  .cap b{color:var(--text)}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:14px;max-width:1020px}
+  .v{max-width:1020px;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(6,27,49,.05)}
+  .v .vh{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+  .v .vh .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);background:#eef0ff;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+  .v .vh h3{margin:0 0 3px;font-size:16px}
+  .v .vh p{margin:0;color:var(--text-4);font-size:13px}
+  .mock{display:grid;grid-template-columns:214px 1fr;min-height:430px}
+  .sb{background:var(--navy);color:#E3E9F0;padding:12px 0;font-size:12.5px}
+  .sb .brand{display:flex;gap:8px;align-items:center;padding:0 14px 12px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}
+  .sb .brand i{width:22px;height:22px;border-radius:6px;background:#fff;display:grid;place-items:center;color:var(--navy);font-style:normal;font-weight:800;font-size:12px}
+  .sb .brand b{color:#fff;font-size:13px;line-height:1.1;display:block}
+  .sb .brand span{font-size:10px;color:#A3B3C6}
+  .sb .grp{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#7f93ab;padding:9px 14px 3px}
+  .sb a{display:block;color:#D6E0EB;text-decoration:none;padding:5px 14px 5px 20px;border-left:3px solid transparent;font-size:12.5px}
+  .sb a.on{background:rgba(255,255,255,.10);border-left-color:#8b8ff5;color:#fff;font-weight:600}
+  .sb .quiet{padding:10px 14px 4px;color:#8fa2b8;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.09);margin-top:8px}
+  .body{padding:16px 16px 12px;background:#F8FAFC}
+  .bc{font-size:11.5px;color:var(--text-4);margin-bottom:8px}
+  .body h4{margin:0 0 2px;font-size:17px}
+  .body .p{color:var(--text-4);font-size:12.5px;margin:0 0 12px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .tabs span{font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;color:var(--text-2)}
+  .tabs span.on{border-color:#c7c9ff;background:#eef0ff;color:#3730a3;font-weight:600}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .c{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 10px}
+  .c b{display:block;font-size:12.5px;margin-bottom:2px}
+  .c small{color:var(--text-4);font-size:11px}
+  .c .st{display:inline-block;margin-top:6px;font-size:10.5px;padding:1px 7px;border-radius:999px}
+  .st.ok{background:#e8f6ee;color:var(--green)}
+  .st.part{background:#fff4e0;color:var(--amber)}
+  .v .why{border-top:1px solid var(--line);padding:11px 16px 13px;font-size:12.5px;color:var(--text-2);background:#fff}
+  .v .why b{color:var(--text)}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px;margin-top:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f8fb;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-4)}
+  tr:last-child td{border-bottom:0}
+  td b{font-weight:600}
+  .ok{background:#eefaf3;border:1px solid #bfe8d2;border-radius:10px;padding:12px 14px;font-size:13px;color:#0f5132;margin:14px 0}
+  .warn{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:12px 14px;font-size:13px;color:#5c4a12;margin:14px 0}
+  ul.tight{margin:8px 0 0;padding-left:19px;font-size:13.5px}
+  ul.tight li{margin:4px 0}
+  code{font:12px ui-monospace,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 5px}
+  @media(max-width:760px){.mock{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.doc{padding:22px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<h1>Pentadbiran Sistem — tiga pilihan susunan menu (T1)</h1>
+<p class="sub">Semakan arah sebelum membina. Setiap pilihan mengikut kaedah <code>mylrmp-ba</code>: satu tugas satu tempat, satu nama satu perkara, tiada menu atas baharu, item hanya dilihat oleh akaun yang boleh membukanya. Pilih satu; saya bina pilihan itu sahaja.</p>
+
+<h2><span class="n">0</span>Keadaan sekarang</h2>
+<p class="note">Lima kumpulan bercampur: sub-modul pentadbiran sebenar, rekod perniagaan (Syarikat, Produk, Laporan), dan alat projek prototaip — semuanya dalam satu lajur.</p>
+<div class="shot">
+  <div class="cap"><b>Pentadbiran Sistem · /pegawai/modul/admin</b><span>1440 px · Super Admin · 2026-12-14</span></div>
+  <img src="images/current-admin-1440.png" alt="Keadaan sekarang">
+</div>
+<ul class="tight">
+  <li>Tab «Jejak Audit», tajuk «Log Audit», SRS «Log Aktiviti dan Jejak Audit» — tiga nama, satu skrin.</li>
+  <li>«Pengurusan Pengguna» / tab «Pengguna» / tajuk «Pengguna Sistem»; «Kawalan Akses (RBAC)» istilah teknikal.</li>
+  <li>Rekod (Syarikat, Produk, Laporan) duduk dalam modul pentadbiran walaupun kerjanya di modul masing-masing.</li>
+  <li>Empat alat projek (Kemajuan, Soalan, Studio, Pustaka) bercampur dengan tetapan sebenar.</li>
+</ul>
+
+<h2><span class="n">1</span>Tiga pilihan</h2>
+<div class="grid">
+
+  <div class="v">
+    <div class="vh"><span class="tag">Pilihan A</span><h3>Empat kumpulan tugas</h3><p>Rekod keluar dari ADMIN; alat projek di laci Super Admin. Paling ringkas, paling banyak perubahan halaman.</p></div>
+    <div class="mock">
+      <div class="sb">
+        <div class="brand"><i>m</i><div><b>myLRMP</b><span>Jabatan Pertanian</span></div></div>
+        <div class="grp">Pengguna dan akses</div>
+        <a class="on">Pengguna</a>
+        <a>Hak Akses</a>
+        <a>Permohonan Pentadbiran</a>
+        <div class="grp">Tetapan sistem</div>
+        <a>Tetapan Sistem</a>
+        <a>Integrasi Sistem</a>
+        <a>Pengumuman</a>
+        <div class="grp">Data rujukan</div>
+        <a>Data Rujukan</a>
+        <a>Zon Penguatkuasaan</a>
+        <div class="grp">Log dan audit</div>
+        <a>Log Audit</a>
+        <div class="quiet"><span>Alat projek (Super Admin)</span><span>▸</span></div>
+      </div>
+      <div class="body">
+        <div class="bc">Papan Pemuka › Pentadbiran Sistem</div>
+        <h4>Pentadbiran Sistem</h4>
+        <p class="p">Urus pengguna, akses, data rujukan, tetapan dan log. Rekod syarikat dan produk dibuka di modul masing-masing.</p>
+        <div class="tabs"><span class="on">Pengguna</span><span>Hak Akses</span><span>Tetapan</span><span>Data Rujukan</span><span>Log Audit</span><span>Permohonan</span></div>
+        <div class="cards">
+          <div class="c"><b>Pengguna</b><small>52 akaun · 3 menunggu tindakan</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Hak Akses</b><small>44 peranan · 1 perubahan menunggu</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Tetapan Sistem</b><small>Tempoh proses · kadar fi</small><span class="st part">Sebahagian</span></div>
+          <div class="c"><b>Log Audit</b><small>Eksport tersedia</small><span class="st ok">Sedia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why"><b>Kesan:</b> ADMIN tinggal 10 item, 4 kumpulan. Syarikat/Produk/Laporan perlu dipautkan di modul Pendaftaran dan Papan Pemuka sebelum ini dibina — satu keputusan produk.</div>
+  </div>
+
+  <div class="v">
+    <div class="vh"><span class="tag">Pilihan B · cadangan</span><h3>Empat kumpulan + Rekod</h3><p>Semua yang pentadbir guna hari ini kekal; rekod dikumpul dalam satu kumpulan; alat projek diasingkan.</p></div>
+    <div class="mock">
+      <div class="sb">
+        <div class="brand"><i>m</i><div><b>myLRMP</b><span>Jabatan Pertanian</span></div></div>
+        <div class="grp">Pengguna dan akses</div>
+        <a class="on">Pengguna</a>
+        <a>Hak Akses</a>
+        <a>Permohonan Pentadbiran</a>
+        <div class="grp">Tetapan sistem</div>
+        <a>Tetapan Sistem</a>
+        <a>Integrasi Sistem</a>
+        <a>Pengumuman</a>
+        <div class="grp">Data rujukan</div>
+        <a>Data Rujukan</a>
+        <a>Zon Penguatkuasaan</a>
+        <div class="grp">Rekod</div>
+        <a>Syarikat</a>
+        <a>Produk</a>
+        <a>Laporan</a>
+        <div class="grp">Log dan audit</div>
+        <a>Log Audit</a>
+        <div class="quiet"><span>Alat projek (Super Admin)</span><span>▸</span></div>
+      </div>
+      <div class="body">
+        <div class="bc">Papan Pemuka › Pentadbiran Sistem</div>
+        <h4>Pentadbiran Sistem</h4>
+        <p class="p">Urus pengguna, akses, data rujukan, rekod, tetapan dan log.</p>
+        <div class="tabs"><span class="on">Pengguna</span><span>Hak Akses</span><span>Tetapan</span><span>Data Rujukan</span><span>Rekod</span><span>Log Audit</span><span>Permohonan</span></div>
+        <div class="cards">
+          <div class="c"><b>Pengguna</b><small>52 akaun · 3 menunggu tindakan</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Hak Akses</b><small>44 peranan · 1 perubahan menunggu</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Tetapan Sistem</b><small>Tempoh proses · kadar fi</small><span class="st part">Sebahagian</span></div>
+          <div class="c"><b>Log Audit</b><small>Eksport tersedia</small><span class="st ok">Sedia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why"><b>Kesan:</b> Tiada pautan hilang; Syarikat/Produk/Laporan kekal dalam ADMIN tetapi berkumpul. 13 item, 5 kumpulan. Risiko paling rendah.</div>
+  </div>
+
+  <div class="v">
+    <div class="vh"><span class="tag">Pilihan C</span><h3>Enam tugas, «Lagi» untuk selebihnya</h3><p>Menu paling pendek; tugas harian di depan, selebihnya di bawah satu kumpulan boleh cari.</p></div>
+    <div class="mock">
+      <div class="sb">
+        <div class="brand"><i>m</i><div><b>myLRMP</b><span>Jabatan Pertanian</span></div></div>
+        <div class="grp">Pentadbiran</div>
+        <a class="on">Pengguna</a>
+        <a>Hak Akses</a>
+        <a>Tetapan Sistem</a>
+        <a>Data Rujukan</a>
+        <a>Log Audit</a>
+        <a>Permohonan</a>
+        <div class="quiet"><span>Lagi (cari)</span><span>▸</span></div>
+      </div>
+      <div class="body">
+        <div class="bc">Papan Pemuka › Pentadbiran Sistem</div>
+        <h4>Pentadbiran Sistem</h4>
+        <p class="p">Enam kerja pentadbir. Rekod, zon dan alat projek di bawah «Lagi».</p>
+        <div class="tabs"><span class="on">Pengguna</span><span>Hak Akses</span><span>Tetapan</span><span>Data Rujukan</span><span>Log Audit</span><span>Permohonan</span></div>
+        <div class="cards">
+          <div class="c"><b>Pengguna</b><small>52 akaun · 3 menunggu tindakan</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Hak Akses</b><small>44 peranan · 1 perubahan menunggu</small><span class="st ok">Sedia</span></div>
+          <div class="c"><b>Tetapan Sistem</b><small>Tempoh proses · kadar fi</small><span class="st part">Sebahagian</span></div>
+          <div class="c"><b>Log Audit</b><small>Eksport tersedia</small><span class="st ok">Sedia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why"><b>Kesan:</b> 6 item kelihatan. Tetapi «Lagi» menyembunyikan Zon, Syarikat, Produk, Laporan dan alat projek — tugas yang jarang tetapi penting jadi sukar ditemui (risiko discoverability).</div>
+  </div>
+
+</div>
+
+<h2><span class="n">2</span>Perbandingan</h2>
+<table>
+  <tr><th>Kriteria</th><th>A · Empat kumpulan</th><th>B · Empat + Rekod</th><th>C · Enam tugas</th></tr>
+  <tr><td>Item kelihatan</td><td>10</td><td>13</td><td>6</td></tr>
+  <tr><td>Kumpulan</td><td>4</td><td>5</td><td>1 + «Lagi»</td></tr>
+  <tr><td>Kerja pemindahan pautan</td><td>Besar (rekod keluar)</td><td>Kecil</td><td>Sederhana</td></tr>
+  <tr><td>Risiko pautan hilang</td><td>Tinggi jika modul sasaran belum sedia</td><td>Rendah</td><td>Sederhana</td></tr>
+  <tr><td>Kesesuaian tugas harian</td><td>Tinggi</td><td>Tinggi</td><td>Sederhana</td></tr>
+</table>
+<div class="ok"><b>Cadangan:</b> Pilihan <b>B</b>. Ia memenuhi matlamat «pentadbir jumpa tetapan dengan pantas» tanpa memindahkan rekod keluar sebelum modul sasaran bersedia. Pilihan A boleh diambil kemudian sebagai langkah kedua selepas Pendaftaran memautkan Syarikat/Produk.</div>
+
+<h2><span class="n">3</span>Nama seragam (T2) — dipakai dalam semua pilihan</h2>
+<table>
+  <tr><th>Sekarang (tiga nama / istilah teknikal)</th><th>Cadangan satu nama</th><th>Di mana</th></tr>
+  <tr><td>Jejak Audit · Log Audit · Log Aktiviti dan Jejak Audit</td><td><b>Log Audit</b></td><td>menu, tajuk, breadcrumb, tab; SRS kekal nama rasmi</td></tr>
+  <tr><td>Pengurusan Pengguna · Pengguna · Pengguna Sistem</td><td><b>Pengguna</b></td><td>semua tempat</td></tr>
+  <tr><td>Kawalan Akses (RBAC)</td><td><b>Hak Akses</b></td><td>menu dan tajuk; «RBAC» hanya dalam nota pembangun</td></tr>
+  <tr><td>Konfigurasi Sistem</td><td><b>Tetapan Sistem</b></td><td>menu dan tajuk</td></tr>
+  <tr><td>tempoh SLA</td><td><b>Tempoh Proses</b></td><td>label medan dan nota kad</td></tr>
+  <tr><td>Integrasi</td><td><b>Integrasi Sistem</b></td><td>menu dan tajuk</td></tr>
+  <tr><td>Pustaka Seni Bina</td><td><b>Pustaka Sistem</b> (Super Admin)</td><td>menu alat projek</td></tr>
+  <tr><td>catatan «Eksport laporan audit belum ada»</td><td>dibuang (eksport sudah ada)</td><td><code>config/mylrmp-modules.php</code></td></tr>
+</table>
+<div class="warn"><b>Perlu keputusan:</b> sama ada «Permohonan Pentadbiran» kekal di bawah «Pengguna dan akses» (cadangan) atau berdiri sebagai kumpulan sendiri. Ia satu-satunya skrin yang dibuka Ketua Bahagian tanpa kebenaran modul.</div>
+
+<h2><span class="n">4</span>Apa yang tidak berubah</h2>
+<ul class="tight">
+  <li>Tiada menu atas baharu; kumpulan hanya di dalam Pentadbiran Sistem.</li>
+  <li>Setiap item kekal dengan <code>can</code> yang sama; <code>NavigasiTest</code> mesti lulus.</li>
+  <li>Profil Saya dan Carta Organisasi berpindah ke menu akaun — bukan dipadam.</li>
+  <li>Skrin, laluan dan kebenaran tidak disentuh oleh T1/T2; hanya label, susunan dan pengelompokan.</li>
+</ul>
+
+</div>
+</body>
+</html>
