@@ -176,6 +176,7 @@ Semua kerja T7 masuk terus ke `andrew_dev` (tiada cabang tugas kekal).
 | `11370526` | `t()`: Data Rujukan, Zon, Integrasi, Pengumuman, kad T4, Sejarah — 41 kunci EN |
 | `2f825d06` | `__()`: `UserController` (5), `SystemConfigController` (2), `AccessControlController` (3) — 14 kunci EN |
 | `f864fa0e` | Slot `t()` selamat-jenis + label medan Data Rujukan (kepala jadual, `data-label`, dialog) |
+| `b22324af` | `__()`: 5 teks «Langkah seterusnya» T4 untuk rekod ADMIN; `t()`: halaman Sejarah Log Masuk (tajuk+sub dinamik, kad, keadaan kosong) — 16 kunci EN |
 
 Disahkan: setiap skrin disemak pada 1440 dengan `bahasa=en` (tajuk, subtajuk, baris keadaan,
 kepala jadual, keadaan kosong, dialog terjemah); `__()` disahkan melalui `tinker`
@@ -184,10 +185,14 @@ hijau; `vue-tsc` tiada ralat baharu. Tangkapan: `02-design/admin/t7/*-en.png`.
 
 ### 7.4 Baki T7
 
-1. Nama medan pengesahan dalam `resources/lang/en/validation.php` (baharu sahaja); pilihan
-   dropdown Data Rujukan (`Premis`/`Syarikat`/`Kedua-duanya`) masih BM kerana nilainya disimpan.
-2. Teks langkah T4 daripada `SpecApplicationController` masih BM (5 ayat `langkahAdmin`) —
-   perlu `__()` + slot sebelum dianggap selesai.
-3. Tajuk/subtajuk dinamik `Users/History.vue` (mengandungi nama pengguna) belum dipecah slot.
-4. Baki skrin ADMIN lain yang belum melalui `t()`: `Modules/Show.vue`, `SeniBina`, `Profil`.
+**T7 ditutup pada 14 Disember 2026** (`b22324af`): gaya sebaris 98 → 0, semua skrin ADMIN dwibahasa
+(termasuk dialog, keadaan kosong dan baris status), teks langkah T4 dan halaman Sejarah Log Masuk
+melalui `__()`/`t()` dengan slot; suite ADMIN hijau (36 lulus / 1 langkau), `vue-tsc` kekal 37 ralat lama.
+
+Di luar skop T7 (masih BM, sedar dan diterima):
+
+1. Pilihan dropdown Data Rujukan (`Premis`/`Syarikat`/`Kedua-duanya`) — nilainya ialah kunci tersimpan,
+   jadi label paparan tidak diterjemah.
+2. `Modules/Show.vue` (halaman ringkasan modul, bukan skrin ADMIN) dan `SeniBina` (pustaka rujukan).
+3. Nama medan pengesahan ditambah bila medan baharu diperkenalkan (`resources/lang/en/validation.php`).
 
