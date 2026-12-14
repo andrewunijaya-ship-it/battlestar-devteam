@@ -56,3 +56,15 @@
 2026-12-08T17:08:40.1277435+08:00 [11-git] [Git] shipped fix/tc001-kpi-960 - fix/tc001-kpi-960 pushed to developer-unijaya/mylrmp2; no PR
 2026-12-08T17:09:03+08:00 [Git] TASK out-of-scope defect fix (TC-001 spec forms) - preflight gh-doctor PASSED 13; commit 763795fa on fix/tc001-kpi-960 (4 PHP files, qa-evidence excluded)
 2026-12-08T17:09:03+08:00 [Git] ff push origin/irfan_dev 5fb318e5..763795fa, no force; gh api: irfan_dev = fix/tc001-kpi-960 = 763795fa; compare ahead=1 behind=0
+2026-12-08T17:09:37.8152046+08:00 ["[Git]"] launched backend=opencode exit=0
+2026-12-08T17:09:37.8152046+08:00 ["[Git]"] "[Git]" task done - "[Git]" shipped out-of-scope spec-forms fix 763795fa (4 PHP files, qa-evidence excluded) and fast-forwarded irfan_dev 5fb318e5..763795fa with refs verified via ...
+2026-12-08T17:09:37.8721791+08:00 [11-git] "[Git]" task done - "[Git]" shipped out-of-scope spec-forms fix 763795fa (4 PHP files, qa-evidence excluded) and fast-forwarded irfan_dev 5fb318e5..763795fa with refs verified via ...
+2026-12-08T17:22:59.3526009+08:00 [11-git] [Git] shipped fix/tc001-kpi-960 - fix/tc001-kpi-960 pushed to developer-unijaya/mylrmp2; no PR
+2026-12-08T17:23:39.0582156+08:00 [11-git] [Git] fix/tc001-kpi-960: reverted 763795fa as 163e8b84, tree back to pure revamp - 7 sources + public/build, no app/routes/database.
+[Git] fix/spec-missing-roles = 763795fa preserved (no PR); irfan_dev fast-forwarded 763795fa..163e8b84, both refs verified via gh api, no force.
+[Git] Revert rationale + verification in projects/mylrmp/07-git/2026-12-08-branch-merge-tag.log.
+2026-12-08T17:23:39.0582156+08:00 [11-git] artifact: projects/mylrmp/07-git/2026-12-08-branch-merge-tag.log
+2026-12-08T17:23:41+08:00 [11-git] artifact: projects/mylrmp/07-git/2026-12-08-branch-merge-tag.log
+2026-12-08T17:23:47.4865029+08:00 ["[Git]"] launched backend=opencode exit=0
+2026-12-08T17:23:47.4865029+08:00 ["[Git]"] "[Git]" task done - [Git] Reverted 763795fa as 163e8b84 on fix/tc001-kpi-960, preserved the fix on fix/spec-missing-roles (763795fa, no PR), and fast-forwarded irfan_dev with both ...
+2026-12-08T17:23:47.5080505+08:00 [11-git] "[Git]" task done - [Git] Reverted 763795fa as 163e8b84 on fix/tc001-kpi-960, preserved the fix on fix/spec-missing-roles (763795fa, no PR), and fast-forwarded irfan_dev with both ...

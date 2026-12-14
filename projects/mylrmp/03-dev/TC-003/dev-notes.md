@@ -63,3 +63,32 @@
 - Directive/tag balance, Vue SFC structure, CSS braces, config brackets, route
   names, no backend-file change.
 - No server started.
+
+## Session 2026-12-09 (finalize — non-git Downloads copy)
+
+- No code edits this session. Confirmed the `.rvp-*` banner block is present
+  in `resources/css/app.css` L8458–8505 (additive, under the banner comment;
+  covers `.rvp-nav`, `.rvp-tile` / `.rvp-tile-link` / `.rvp-buka`, 480px
+  rules). No append needed.
+- `OfficerLayout.vue` (`.rvp-nav`) and `Officer/Dashboard.vue`
+  (`.rvp-tile`, `.rvp-tile-link`, `.rvp-buka`) carry all revamp classes;
+  zero edits to `.portal-shell`; `sidebarPortal.ts` and the `officerNav`
+  prop byte-identical.
+- `php -l` not run this session (shell tool down on this node); manual
+  review done. CR to re-run.
+- No server started; no commit/PR (target is not a git repo).
+
+## Session 2026-12-09 (verify + config-recovery closeout)
+
+- No code edits on TC-003 files. Verified on-disk: `OfficerLayout.vue`
+  (`rvp-nav` L157, `rvp-topbar` L203), `Officer/Dashboard.vue`
+  (`rvp-tile` L193, `rvp-tile-link` L232, `rvp-buka` L245) and the `app.css`
+  `.rvp-*` banner (L8458–8505) all carry the delivered revamp; `.portal-shell`
+  rules byte-identical; `sidebarPortal.ts` and the `officerNav` prop
+  unchanged.
+- The officer sidebar is driven by the separate `officerNav` (not
+  `industri_nav`), so the TC-001 config recovery does not change officer nav;
+  it is recorded for completeness under `TC-001/dev-notes.md` (Session
+  2026-12-09 closeout), including the "target is a git repo" correction.
+- `php -l` not run (shell down on this node); manual review done, CR re-runs.
+  No server started; no commit/PR.

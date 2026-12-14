@@ -1,0 +1,51 @@
+Fix round 5 verification - TC-001 KPI row 2x2 at 960-1100px
+Generated 2026-12-08T15:52+08:00
+=== node SFC check ===
+--- C:\Users\Admin\Downloads\mylrmp2-irfan_dev\mylrmp2-irfan_dev\resources\js\Layouts\IndustriLayout.vue
+PASS media query occurs exactly once: 1
+PASS 2x2 grid-template rule present
+PASS comment present
+PASS media query sits after the TC-001 revamp marker
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+--- C:\Users\Admin\work\mylrmp2\resources\js\Layouts\IndustriLayout.vue
+PASS media query occurs exactly once: 1
+PASS 2x2 grid-template rule present
+PASS comment present
+PASS media query sits after the TC-001 revamp marker
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+ALL CHECKS PASSED
+=== grep new media query (both trees) ===
+C:/Users/Admin/work/mylrmp2/resources/js/Layouts/IndustriLayout.vue:758:/* 960-1100px: four KPI cards cannot hold a two-word Malay label beside the sidebar; go 2x2 early. */
+C:/Users/Admin/work/mylrmp2/resources/js/Layouts/IndustriLayout.vue-759-@media (max-width: 1100px) and (min-width: 960px) {
+C:/Users/Admin/work/mylrmp2/resources/js/Layouts/IndustriLayout.vue-760-  .industri-shell .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+C:/Users/Admin/work/mylrmp2/resources/js/Layouts/IndustriLayout.vue-761-}
+--
+C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue:758:/* 960-1100px: four KPI cards cannot hold a two-word Malay label beside the sidebar; go 2x2 early. */
+C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue-759-@media (max-width: 1100px) and (min-width: 960px) {
+C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue-760-  .industri-shell .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue-761-}
+=== cmp layout between trees ===
+CMP: SAME
+=== diff -rq -x node_modules baseline vs delivery (expect exactly 7) ===
+EXIT 1
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/config/mylrmp-modules.php and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/config/mylrmp-modules.php differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/css/app.css and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/css/app.css differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/IndustriLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/OfficerLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/OfficerLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/Dashboard.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/PilihSyarikat.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/PilihSyarikat.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Officer/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Officer/Dashboard.vue differ
+=== git status --porcelain (clone) ===
+M resources/js/Layouts/IndustriLayout.vue
+=== git diff --stat (clone) ===
+resources/js/Layouts/IndustriLayout.vue | 4 ++++
+ 1 file changed, 4 insertions(+)
+=== branch and HEAD (clone) ===
+fix/tc001-kpi-960
+88b150a4 chore(build): rebuild public/build for a93306ba

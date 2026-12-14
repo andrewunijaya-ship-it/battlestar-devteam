@@ -5,9 +5,9 @@
   "repo": "developer-unijaya/mylrmp2",
   "watch_spec_rev": 3,
   "pr": 796,
-  "last_ok_tick": "2026-12-09T12:01:41+08:00",
+  "last_ok_tick": "2026-12-10T12:01:17+08:00",
   "last_ok_tick_channel": "cron",
-  "last_tick_result": "ok - rev-3 tick 1 (12:00 slot, dispatched twice): andrew_dev head 163e8b84 identical to the rev-3 baseline (compare identical 0/0), checks total_count 0 state none, issues disabled; zero triggers, zero alerts",
+  "last_tick_result": "ok - rev-3 tick 2026-12-10 12:00: andrew_dev head 163e8b84 unchanged (compare identical 0/0), top-5 commit list unchanged, check-runs total 0 state none, hasIssuesEnabled false; zero triggers, zero alerts; no watched surface advanced. No-change tick: no inbound/alerts/log entries written (spec step 3/4 - one line only).",
   "state": "MERGED",
   "isDraft": true,
   "headRefName": "TC-001-003/gui-revamp",
@@ -59,7 +59,7 @@
   "hasIssuesEnabled": false,
   "issuesSurface": "disabled",
   "lastChecked": {
-    "at": "2026-12-09T12:01:41+08:00",
+    "at": "2026-12-10T12:01:17+08:00",
     "watchSpecRev": 3,
     "source": "andrew_dev",
     "andrewDevHead": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
@@ -80,7 +80,8 @@
     "hasIssuesEnabled": false,
     "issues": "disabled - issue list skipped per 3.4",
     "retiredSurfaces": "irfan_dev 64c153fa and PR #796 (MERGED 88b150a4) not polled under rev 3",
-    "delta": "none. andrew_dev head identical to the rev-3 opening frame; checks none; issues disabled.",
+    "quietWindowGap": "none - continuous hourly window (previous ok tick 2026-12-10T11:02:17+08:00)",
+    "delta": "none. andrew_dev head identical to the 2026-12-10T11:02:17+08:00 tick; commit list unchanged; checks none; issues disabled.",
     "triggers": []
   },
   "watchedSurfaces": [
@@ -100,13 +101,13 @@
     "other repos",
     "other PRs"
   ],
-  "cadence": "0 9-18 * * 1-5 Europe/Kuala_Lumpur (Asia/Kuala_Lumpur, UTC+08)",
-  "quietHours": "18:00-09:00 +08 Mon-Fri, all day Sat+Sun",
+  "cadence": "every 12 hours (every 720m; owner instruction 2026-12-09, rev 3.1)",
+  "quietHours": "superseded by the 12-hour interval",
   "cronJobId": "4a684a1e9695",
   "baselineTickUtc": "2026-12-08T07:32:41Z",
   "baselineSnapshot": "projects/mylrmp/11-monitor/2026-12-08-baseline.md",
   "openSpecQuestion": "E5 says 'report once, then close the watch'; rev 2 plus the D8 tick instruction say the watch continues on irfan_dev. Watch kept OPEN on irfan_dev; the E5 close clause was held, not executed. [Leader] to record or amend in 00-brief/. Second question opened 2026-12-09: rev 2 has no trigger for 'irfan_dev rewound to a SHA already in seenIrfanDevShas'. E14 was applied on the descendant test (ahead_by=0, behind_by=8), which is the reading that matches D8's no-reset rule; [Leader] to confirm.",
-  "notes": "Dedupe ledger. An item is reported once, on the tick that first sees its id. Re-reading is idempotent: same state in, zero messages out. State is NOT advanced on a failed tick (E10) and the irfan_dev ledger is NOT advanced on divergence (E14). 2026-12-09T11:03 tick: irfan_dev head moved 163e8b84 (2026-12-08T09:22:31Z) -> 64c153fa (2026-12-01T03:58:02Z), 8 commits backward onto the rev-2 baseline SHA; compare 163e8b84...irfan_dev = behind 0/8 and compare 88b150a4...irfan_dev = behind 0/5, so the branch no longer contains V1 (a93306ba + build 88b150a4), V2 (5fb318e5), the fix 763795fa or its revert 163e8b84 - only pre-V1 content up to PR #794 remains. Both commits still resolve as objects and 88b150a4 is head of TC-001-003/gui-revamp only, so the ref was moved, not history deleted. PR #796 untouched: MERGED, isDraft true, head 88b150a4, 0 reviews, 1 known comment, issues disabled. 2026-12-09T11:07:21+08:00 duplicate slot (11:00 dispatched twice; owner 11:03): no second alert. NEW evidence filed in openIncident.pushEvidence - the activity ledger shows an explicit force_push by andrewunijaya-ship-it on refs/heads/irfan_dev at 2026-12-09T02:28:57Z (10:28:57 +08), 2s after branch_creation andrew_dev -> 163e8b84. The rewind therefore happened between the 10:02 and 11:03 ticks: nothing missed, nothing in quiet hours. public/build/manifest.json exists at the new head (sha 1703c12e), so no build-absence observation. | 2026-12-09 retarget (rev 3): watch moved to andrew_dev @ 163e8b84; irfan_dev restored to 64c153fa and retired; E14 incident closed as owner-directed (D9); PR #796 recorded terminal. | 2026-12-09T12:01:41+08:00 first rev-3 tick (12:00 slot, dispatched twice - see duplicateSlotRev3): andrew_dev head 163e8b84 unchanged from the opening frame, compare 163e8b84...andrew_dev identical 0/0, check-runs total_count 0, hasIssuesEnabled false. The change detector's diff listed the five commits already on the head (163e8b84 revert, 763795fa, 5fb318e5, 88b150a4, a93306ba) - all reported in the 2026-12-08 rev-2 ticks, so no E12 and no E11 observation. E15 not evaluated: no new version commit. Zero triggers, zero alerts, one tick line with proposed action none.",
+  "notes": "Dedupe ledger. An item is reported once, on the tick that first sees its id. Re-reading is idempotent: same state in, zero messages out. State is NOT advanced on a failed tick (E10) and the irfan_dev ledger is NOT advanced on divergence (E14). 2026-12-09T11:03 tick: irfan_dev head moved 163e8b84 (2026-12-08T09:22:31Z) -> 64c153fa (2026-12-01T03:58:02Z), 8 commits backward onto the rev-2 baseline SHA; compare 163e8b84...irfan_dev = behind 0/8 and compare 88b150a4...irfan_dev = behind 0/5, so the branch no longer contains V1 (a93306ba + build 88b150a4), V2 (5fb318e5), the fix 763795fa or its revert 163e8b84 - only pre-V1 content up to PR #794 remains. Both commits still resolve as objects and 88b150a4 is head of TC-001-003/gui-revamp only, so the ref was moved, not history deleted. PR #796 untouched: MERGED, isDraft true, head 88b150a4, 0 reviews, 1 known comment, issues disabled. 2026-12-09T11:07:21+08:00 duplicate slot (11:00 dispatched twice; owner 11:03): no second alert. NEW evidence filed in openIncident.pushEvidence - the activity ledger shows an explicit force_push by andrewunijaya-ship-it on refs/heads/irfan_dev at 2026-12-09T02:28:57Z (10:28:57 +08), 2s after branch_creation andrew_dev -> 163e8b84. The rewind therefore happened between the 10:02 and 11:03 ticks: nothing missed, nothing in quiet hours. public/build/manifest.json exists at the new head (sha 1703c12e), so no build-absence observation. | 2026-12-09 retarget (rev 3): watch moved to andrew_dev @ 163e8b84; irfan_dev restored to 64c153fa and retired; E14 incident closed as owner-directed (D9); PR #796 recorded terminal. | 2026-12-09T12:01:41+08:00 first rev-3 tick (12:00 slot, dispatched twice - see duplicateSlotRev3): andrew_dev head 163e8b84 unchanged from the opening frame, compare 163e8b84...andrew_dev identical 0/0, check-runs total_count 0, hasIssuesEnabled false. The change detector's diff listed the five commits already on the head (163e8b84 revert, 763795fa, 5fb318e5, 88b150a4, a93306ba) - all reported in the 2026-12-08 rev-2 ticks, so no E12 and no E11 observation. E15 not evaluated: no new version commit. Zero triggers, zero alerts, one tick line with proposed action none. | 2026-12-09 rev 3.1: owner reduced the watch to every 12 hours; hourly cadence and quiet hours retired.",
   "duplicateSlot": {
     "at": "2026-12-09T11:07:21+08:00",
     "owner": "cron tick 2026-12-09T11:03:12-11:03:15 (+08) - raised E14 and delivered its line at 11:03:59",

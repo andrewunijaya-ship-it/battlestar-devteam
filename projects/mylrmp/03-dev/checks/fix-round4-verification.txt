@@ -1,0 +1,59 @@
+--- C:\Users\Admin\Downloads\mylrmp2-irfan_dev\mylrmp2-irfan_dev\resources\js\Layouts\IndustriLayout.vue
+PASS selector present: .portal-shell.industri-shell .kpi-row .kpi {
+PASS selector present: .portal-shell.industri-shell .kpi-row .kpi.kpi-utama {
+PASS old shorthand primary rule absent
+PASS transparent 3px rule occurs exactly once
+PASS border-top-width: 3px present
+PASS border-top-color: transparent present
+PASS primary border-top-color: var(--el-biru) present
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+--- C:\Users\Admin\work\mylrmp2\resources\js\Layouts\IndustriLayout.vue
+PASS selector present: .portal-shell.industri-shell .kpi-row .kpi {
+PASS selector present: .portal-shell.industri-shell .kpi-row .kpi.kpi-utama {
+PASS old shorthand primary rule absent
+PASS transparent 3px rule occurs exactly once
+PASS border-top-width: 3px present
+PASS border-top-color: transparent present
+PASS primary border-top-color: var(--el-biru) present
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+ALL CHECKS PASSED
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/config/mylrmp-modules.php and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/config/mylrmp-modules.php differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/css/app.css and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/css/app.css differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/IndustriLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/OfficerLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/OfficerLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/Dashboard.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/PilihSyarikat.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/PilihSyarikat.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Officer/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Officer/Dashboard.vue differ
+=== grep new selectors (clone) ===
+723:.portal-shell.industri-shell .kpi-row .kpi {
+727:.portal-shell.industri-shell .kpi-row .kpi.kpi-utama {
+=== grep new selectors (delivery) ===
+723:.portal-shell.industri-shell .kpi-row .kpi {
+727:.portal-shell.industri-shell .kpi-row .kpi.kpi-utama {
+=== cmp layout ===
+CMP: SAME
+=== diff -rq -x node_modules (baseline vs delivery) ===
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/config/mylrmp-modules.php and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/config/mylrmp-modules.php differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/css/app.css and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/css/app.css differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/IndustriLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Layouts/OfficerLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/OfficerLayout.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/Dashboard.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Industri/PilihSyarikat.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/PilihSyarikat.vue differ
+Files C:/Users/Admin/work/mylrmp2-irfan-baseline/resources/js/Pages/Officer/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Officer/Dashboard.vue differ
+path count: 7
+=== git status --porcelain (clone) ===
+ M public/build/manifest.json
+ M resources/js/Layouts/IndustriLayout.vue
+ M resources/js/Pages/Industri/Dashboard.vue
+?? public/build/assets/
+=== static-check.mjs (full contract, clone tree) ===
+Patch apply evidence: checks/patch-apply.txt (two-state, baseline origin/irfan_dev).
+No server was started.
+
+ALL CHECKS PASSED

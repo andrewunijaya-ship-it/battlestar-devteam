@@ -309,3 +309,154 @@ VERIFY (command + output, full log `checks/fix-round3-verification.txt`):
 reviewer re-measures. No `php`, no `npm` install/build, no commit.
 
 [Dev] fix round 3 applied (F1, F2, F3) - measured baselines restored, ready for re-review.
+
+## Fix round 4 (equal 3px top border - 0px baseline offset)
+
+- Source: Leader card "Fix round 4 - one 2px baseline offset left in the TC-001
+  KPI row" (one-rule edit, touch nothing else).
+- Tree: `C:/Users/Admin/work/mylrmp2`, branch `TC-001-003/gui-revamp` at
+  `3a40ec1a`, uncommitted (card: do not commit, no server, no build).
+- Scope: one rule replaced inside the appended `TC-001 revamp` block of
+  `resources/js/Layouts/IndustriLayout.vue`. No template, markup, Blade, app.css,
+  backend or other CSS; nothing reformatted.
+
+Cause: after fix round 3 the primary card carried a `border-top: 3px` while the
+other three fell back to the app.css `border: 1px` shorthand. The extra 2px of
+border box pushed the primary's content down, so the measured `.kpi-val` tops were
+64/66/64/64 at 1440 and 960 and 58/60/... at 480.
+
+Fix (exact, same block):
+
+```css
+.portal-shell.industri-shell .kpi-row .kpi {
+  border-top-width: 3px;
+  border-top-color: transparent;
+}
+.portal-shell.industri-shell .kpi-row .kpi.kpi-utama {
+  border-top-color: var(--el-biru);
+  box-shadow: 0 6px 16px -8px var(--shadow-blue, rgba(50,50,93,.25)), var(--el-bayang, var(--stripe-shadow-sm));
+}
+```
+
+Rationale: a 3px transparent top border on all four cards reserves the same 2px
+of extra content offset, so the primary's indigo edge no longer shifts its value
+row; the 3px width also beats the app.css (0,4,0) 1px shorthand. Only
+`border-top-color` differs between the two rules, so the primary keeps its single
+indigo edge and raised shadow while all four `.kpi-val` rows share one top offset.
+The rule's own comment was reworded because "the one heavier border in the row"
+is no longer true; no other line changed.
+
+VERIFY (command + output, full log `checks/fix-round4-verification.txt`):
+
+| Command | Result |
+|---|---|
+| `grep -nF` for the two new selectors | lines `723` and `727` in both trees, byte-identical. |
+| `node projects/mylrmp/03-dev/checks/verify-fix-round-4.mjs` | `ALL CHECKS PASSED`: both selectors present, old shorthand rule absent, `SFC_OK` (parse 0 / template 0 / style 0) for both trees. |
+| `cmp` of `IndustriLayout.vue` between delivery tree and clone | `CMP: SAME`. |
+| `diff -rq -x node_modules <baseline> <delivery>` | exactly the same 7 paths as rounds 1-3: `config/mylrmp-modules.php`, `resources/css/app.css`, the two layouts, the two industri pages, the officer dashboard. |
+| `git -C C:/Users/Admin/work/mylrmp2 status --porcelain` | only the expected files: `IndustriLayout.vue` (this round), `Dashboard.vue` (round 3), plus the pre-existing `public/build` dirt. |
+
+**Not run:** browser re-measure (no server/browser on this node, per card); the
+reviewer re-measures the 1440/960/480 baselines. No `php`, no `npm` build, no commit.
+
+[Dev] fix round 4 applied - KPI baselines equal at 3px, ready for re-review.
+
+## Fix round 5 (2x2 KPI row 960-1100px)
+
+- Source: Leader card "Fix round 5 - one responsive breakpoint so the KPI row
+  cannot squeeze at 960px" (one CSS rule, touch nothing else).
+- Trees: delivery `C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev`
+  and clone `C:/Users/Admin/work/mylrmp2`, branch `fix/tc001-kpi-960` created
+  from `88b150a4` (merged `irfan_dev`), uncommitted per card.
+- Scope: one media query added at the end of the appended `TC-001 revamp` block
+  of `resources/js/Layouts/IndustriLayout.vue` (lines 758-761). No other
+  selector, template, Blade, backend or formatting change.
+
+Cause (QA Rev 3, real DOM, industri sidebar open): at a 960px viewport the
+4-column KPI grid left ~147px per card, two labels wrapped to two lines, the
+value rows sat 11px apart and the tracks sized unevenly
+(147.52/144.13/149.33/141.03). The existing 2-column switch only starts at
+`max-width: 959px`, so 960px kept four columns.
+
+Fix (exact, appended inside the same block):
+
+```css
+/* 960-1100px: four KPI cards cannot hold a two-word Malay label beside the sidebar; go 2x2 early. */
+@media (max-width: 1100px) and (min-width: 960px) {
+  .industri-shell .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+```
+
+Rationale: the 960-1100px range is the band where the 242px sidebar plus four
+KPI tracks cannot fit a two-word Malay label on one line. Switching to
+`repeat(2, minmax(0, 1fr))` in that band gives each card the full half-row
+width; below 960px the existing `max-width: 959px` rule already does the same,
+and above 1100px the 4-column grid has enough room. No `!important`, no
+template change, so the later `@media (max-width: 480px)` padding/value
+adjustments are untouched.
+
+VERIFY (command + output, full log `checks/fix-round5-verification.txt`):
+
+| Command | Result |
+|---|---|
+| `grep -n -A3 "960-1100px"` both trees | line `758` comment + `759-761` query, byte-identical. |
+| `node projects/mylrmp/03-dev/checks/verify-fix-round-5.mjs` | `ALL CHECKS PASSED`: query exactly once per tree, after the TC-001 revamp marker, `SFC_OK` (parse 0 / template 0 / style 0) both trees. |
+| `cmp` of `IndustriLayout.vue` between delivery tree and clone | `CMP: SAME`. |
+| `diff -rq -x node_modules <baseline> <delivery>` | exactly the same 7 paths as rounds 1-4: `config/mylrmp-modules.php`, `resources/css/app.css`, the two layouts, the two industri pages, the officer dashboard. |
+| `git -C C:/Users/Admin/work/mylrmp2 status --porcelain` | only ` M resources/js/Layouts/IndustriLayout.vue`; `git diff --stat` = 1 file, 4 insertions(+). |
+| Branch / HEAD | `fix/tc001-kpi-960` at `88b150a4`, no commit. |
+
+**Not run:** browser re-measure (no server/browser on this node, per card); the
+reviewer re-measures the 960px band with the sidebar open. No `php`, no
+`npm` build, no commit.
+
+[Dev] fix round 5 applied - 2x2 KPI row 960-1100px, ready for re-review.
+
+## Fix round 6 (2x2 KPI clamp 960-1240px - CR R6 B1)
+
+- Source: CR R6 `04-cr/pr-7-review-r6.md` B1 - with the real expanded sidebar the
+  4-column row returns at 1101-1210 with 182-209px cards, card 1's "JUMLAH
+  PERMOHONAN" wraps to two lines and its value sits 69px from the card top
+  against 58px on the others. The measured threshold for a 4-column row that
+  holds the label is 1211px.
+- Trees (both edited, byte-identical): delivery
+  `C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev` and clone
+  `C:/Users/Admin/work/mylrmp2`, branch `fix/tc001-kpi-960` at `88b150a4`,
+  uncommitted per card.
+- Scope: one media query in the appended `TC-001 revamp` block of
+  `resources/js/Layouts/IndustriLayout.vue` (comment `:758`, rule `:759-761`).
+  No other selector, template, Blade, backend or formatting change. No commit.
+
+Change (upper bound raised, comment updated):
+
+```css
+/* 960-1240px: four KPI cards cannot hold a two-word Malay label beside the sidebar; CR R6 B1 - the sidebar leaves <230px cards above that, so go 2x2 early. */
+@media (max-width: 1240px) and (min-width: 960px) {
+  .industri-shell .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+```
+
+Rationale: the 242px sidebar plus four KPI tracks leave cards under 230px wide
+above 1211px; CR measured the label wrap reappearing at 1101-1210. Extending the
+2x2 band to 1240px keeps the 4-column row from ever squeezing the label. Below
+960px the existing `max-width: 959px` rule still applies; above 1240px the
+4-column grid is wide enough. No `!important`, no template change, so the
+`@media (max-width: 480px)` block is untouched.
+
+VERIFY (command + output, full log `checks/fix-round6-verification.txt`):
+
+| Command | Result |
+|---|---|
+| `grep -n "960-1240px\|max-width: 1240px"` delivery | comment `:758` + query `:759`; old `max-width: 1100px` absent |
+| `node projects/mylrmp/03-dev/checks/verify-fix-round-6.mjs` | `ALL CHECKS PASSED`: new query exactly once per tree, old absent, comment + CR R6 B1 present, `SFC_OK` (parse 0 / template 0 / style 0) both trees |
+| `cmp` of `IndustriLayout.vue` between delivery tree and clone | `CMP: SAME` |
+| `diff -rq -x node_modules <baseline> <delivery>` | exactly the same 7 paths as rounds 1-5: `config/mylrmp-modules.php`, `resources/css/app.css`, the two layouts, the two industri pages, the officer dashboard |
+| `git -C C:/Users/Admin/work/mylrmp2 diff --numstat` | `4 0 resources/js/Layouts/IndustriLayout.vue` - 1 file |
+| `git -C C:/Users/Admin/work/mylrmp2 status --porcelain` | only ` M resources/js/Layouts/IndustriLayout.vue` |
+| Branch / HEAD | `fix/tc001-kpi-960` at `88b150a4`, no commit |
+
+**Not run:** browser re-measure (no server/browser on this node, per card); the
+reviewer re-measures 1240 / 1241 plus 1440 / 1101 / 1100 / 960 / 480. No `php`,
+no `npm` build, no commit.
+
+[Dev] fix round 6 applied - clamp to 1240px, ready for re-review.

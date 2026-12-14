@@ -1,0 +1,9 @@
+{
+ "message": "[Dev] TC-001..003 finalized on non-git Downloads copy (C:\\Users\\Admin\\Downloads\\mylrmp2-irfan_dev) - only edits: config/mylrmp-modules.php industri_nav reorder-only (3 edits, matches 02-design TC-001 Q2, 0 lost/0 dup/0 url-changed, can/external/badge/children byte-identical); .rvp-* CSS (app.css L8458-8505) + Vue classes verified on-disk, untouched; sidebarPortal.ts byte-identical. Deviations for CR/QA: (1) TC-001 KPI footer uses .kpi-pautan, not design's .card-link (which exists at app.css L171 + IndustriLayout.vue L563); (2) php -l skipped - shell tool down on this node, manual full-file review done, CR re-runs lint; (3) no PR - target not a git repo, Git role owns commits. Dev notes: projects/mylrmp/03-dev/TC-001|TC-002|TC-003/dev-notes.md. No server started.",
+ "artifact": "projects/mylrmp/03-dev/TC-001/dev-notes.md",
+ "project": "mylrmp",
+ "role": "07-dev",
+ "group": "battlestar-devteam",
+ "sent_at": "2026-12-09T00:00:00+08:00",
+ "hub_push": "queued (group messages have no hub route on this node; see team rules, dual-write = queue + retry)"
+}

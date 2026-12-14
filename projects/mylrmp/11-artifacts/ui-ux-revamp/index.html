@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLRMP · UI/UX revamp artifact — dashboard, sidebar &amp; picker</title>
+<style>
+  :root{
+    --navy:#1c1b47; --navy-2:#26245c; --indigo:#4f46e5; --indigo-soft:#eef0ff;
+    --ink:#12172b; --muted:#5b6b84; --line:#e3e7ef; --bg:#f5f6fa; --card:#ffffff;
+    --green:#16794b; --amber:#a35c00; --red:#b42318; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--indigo)}
+  .wrap{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  nav{background:var(--navy);color:#c9cbe0;padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+  nav .brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  nav .brand .logo{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--navy);font-size:14px}
+  nav .brand b{color:#fff;font-size:15px;line-height:1.2;display:block}
+  nav .brand span{font-size:11.5px;color:#9fa3c2}
+  nav a{display:block;color:#c9cbe0;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:13.5px;margin:1px 0}
+  nav a:hover{background:var(--navy-2);color:#fff}
+  nav .grp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7d81a8;margin:20px 10px 6px}
+  main{padding:38px 44px 70px;max-width:1260px}
+  header.hero{background:linear-gradient(135deg,var(--navy) 0%,#3a2a7a 60%,#4f46e5 100%);color:#fff;border-radius:18px;padding:34px 36px;margin-bottom:30px}
+  header.hero .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#c7c3ff;margin-bottom:10px}
+  header.hero h1{margin:0 0 10px;font-size:30px;line-height:1.25;font-weight:650}
+  header.hero p{margin:0;color:#dcd9ff;max-width:760px}
+  header.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  header.hero .tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:12.5px}
+  header.hero code{background:rgba(255,255,255,.18);color:#fff}
+  h2{font-size:21px;margin:38px 0 6px;letter-spacing:-.01em}
+  h2 .num{color:var(--indigo);font-weight:700;margin-right:8px}
+  p.lead{margin:0 0 18px;color:var(--muted);max-width:900px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;position:relative;box-shadow:0 1px 2px rgba(18,23,43,.04)}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;border-radius:14px 14px 0 0;background:var(--indigo);opacity:.9}
+  .card h3{margin:4px 0 8px;font-size:15.5px}
+  .card p{margin:0;color:var(--muted);font-size:13.5px}
+  .card .from{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--indigo);background:var(--indigo-soft);border-radius:6px;padding:2px 8px}
+  .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+  .tri .lang{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .tri .lang b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .tri .lang p{margin:0;font-size:13.5px;color:#2b3350}
+  .pair{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:18px 0}
+  .pair .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:14px}
+  .pair .head h4{margin:0;font-size:16px}
+  .pair .head .sub{color:var(--muted);font-size:12.5px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .shots .one{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfbfd}
+  .shots .cap{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px;border-bottom:1px solid var(--line);background:#fff}
+  .shots .cap .b{color:var(--red);font-weight:600;letter-spacing:.04em;font-size:11px;text-transform:uppercase}
+  .shots .cap .a{color:var(--green);font-weight:600;letter-spacing:.04em;font-size:11px;text-transform:uppercase}
+  .shots img{display:block;width:100%;height:auto}
+  .shots.mob img{max-width:390px;margin:0 auto}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8f9fc;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  code{font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#f1f2f7;border-radius:5px;padding:1px 6px}
+  .muted{color:var(--muted)}
+  .note{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#5c4a12;margin:16px 0}
+  .ok{background:#eefaf3;border:1px solid #bfe8d2;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#0f5132;margin:16px 0}
+  ul.tight{margin:8px 0 0;padding-left:20px}
+  ul.tight li{margin:5px 0}
+  .commits{font:12.5px/1.7 ui-monospace,Consolas,monospace;background:#12172b;color:#d7d9e6;border-radius:12px;padding:16px 18px;overflow:auto}
+  .commits .t{color:#8f8fb5}
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:960px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto}.shots{grid-template-columns:1fr}main{padding:24px 18px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">
+    <div class="logo">m</div>
+    <div><b>myLRMP</b><span>UI/UX revamp artifact</span></div>
+  </div>
+  <div class="grp">Overview</div>
+  <a href="#abstract">Abstract</a>
+  <a href="#changed">What changed</a>
+  <a href="#gallery">Before / after</a>
+  <div class="grp">Evidence</div>
+  <a href="#measured">Measured</a>
+  <a href="#scope">What did not change</a>
+  <div class="grp">Delivery</div>
+  <a href="#branches">Branches &amp; commits</a>
+  <a href="#docs">Briefings (MS/EN/ZH)</a>
+</nav>
+<main>
+
+<header class="hero">
+  <div class="kicker">Delivered build · 2026-12-09</div>
+  <h1>Dashboard &amp; sidebar revamp — company, agent and officer portals</h1>
+  <p>Change artifact for the MyLRMP GUI revamp: what each screen looked like before, what it looks like after, how it was measured, and where the work lives in git.</p>
+  <div class="meta">
+    <span class="tag">Delivery: <b>andrew_dev</b> @ <code>163e8b84</code></span>
+    <span class="tag">Baseline: `irfan_dev` @ <code>64c153fa</code></span>
+    <span class="tag">Scope: 7 source files + tracked <code>public/build</code></span>
+    <span class="tag">QA: 15 pass · 9 condition · 0 fail</span>
+  </div>
+</header>
+
+<h2 id="abstract">Abstract</h2>
+<p class="lead">The revamp gives the company dashboard one clear KPI primary, regroups the company sidebar under RACUN, makes the agent company-picker state unambiguous, and gives the officer portal a uniform module-tile grid — all at 390 px without sideways scrolling.</p>
+<div class="tri">
+  <div class="lang"><b>English</b><p>A visual and structural pass over three surfaces: the company dashboard and sidebar, the agent company picker, and the officer dashboard tiles. Layout, emphasis and tap targets changed; routes, controllers, data and permissions did not.</p></div>
+  <div class="lang"><b>Bahasa Melayu</b><p>Laluan visual dan struktur bagi tiga permukaan: papan pemuka dan bar sisi syarikat, pemilih syarikat ejen, serta jubin modul pegawai. Susun atur, penekanan dan sasaran sentuh berubah; laluan, pengawal, data dan kebenaran tidak berubah.</p></div>
+  <div class="lang"><b>中文</b><p>对三个界面做了视觉与结构改造：企业仪表盘与侧栏、代理公司选择器、官员模块磁贴。布局、强调与触控目标改变；路由、控制器、数据与权限未变。</p></div>
+</div>
+
+<h2 id="changed"><span class="num">1</span>What changed</h2>
+<div class="grid4">
+  <div class="card">
+    <h3>Company dashboard · /industri</h3>
+    <p>One KPI primary: all four cards reserve a 3 px top edge and only “Dalam Proses” paints it indigo. “PERLU TINDAKAN” moved into <code>kpi-foot</code> under the value; the label row has a 21 px floor, so the value baseline stops shifting (QA D3). 2-up between 960–1240 px; 44×44 controls at ≤480 px.</p>
+    <span class="from">TC-001 · D3 · AC3 · AC6</span>
+  </div>
+  <div class="card">
+    <h3>Company sidebar</h3>
+    <p><code>industri_nav</code> regrouped under RACUN — e-Premis, e-HTP, e-PCO, e-Iklan, e-Exam, e-Lesen, i-Services, e-Import, BAJA. Configuration only: 55 leaves keep label, route, parameters and permission gate (0 lost, 0 duplicated, 0 URL changed). External leaves get an arrow + screen-reader hint.</p>
+    <span class="from">TC-002 · Q2 · CR M1</span>
+  </div>
+  <div class="card">
+    <h3>Agent picker · /industri/pilih-syarikat</h3>
+    <p>The acting company carries a triple signal: 3 px indigo left accent, “Sedang digunakan” pill, primary “Teruskan dengan syarikat ini”. Others offer “Bertindak bagi syarikat ini”. Single-flight submit: all rows disabled, one spinner + “Sedang bertukar…”, <code>aria-busy</code>, reduced-motion respected. Real empty state.</p>
+    <span class="from">TC-003 · Q4</span>
+  </div>
+  <div class="card">
+    <h3>Officer portal · /pegawai</h3>
+    <p>Module tiles share one <code>.rvp-*</code> treatment: 28 px primary over 16 px secondary numerals, one jump control per tile, grid steps 4 → 2 → 1 columns, 44 px topbar/sidebar enumeration at ≤480 px. Block kept above the <code>Skrin:</code> banner anchors that <code>BingkaiTugasTest</code> asserts.</p>
+    <span class="from">TC-001 · Q6–Q8 · AC4 · QA F-2</span>
+  </div>
+</div>
+
+<h2 id="gallery"><span class="num">2</span>Before / after</h2>
+<p class="lead">Captured from the running app at the same session and viewport. <span style="color:var(--red)">Before</span> is <code>irfan_dev</code>@<code>64c153fa</code> (rebuilt <code>public/build</code>); <span style="color:var(--green)">after</span> is <code>andrew_dev</code>@<code>163e8b84</code>.</p>
+
+<div class="pair">
+  <div class="head"><h4>Company dashboard — KPI band</h4><span class="sub">1440 px · the D3 fix</span></div>
+  <div class="shots">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa</span></div><img src="images/before/07-company-kpi-1440.png" alt="Company dashboard KPI band before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84</span></div><img src="images/after/09-company-kpi-1440.png" alt="Company dashboard KPI band after"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><h4>Company dashboard — mobile</h4><span class="sub">390 px · stacked, no sideways scroll, 44 px controls</span></div>
+  <div class="shots mob">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa</span></div><img src="images/before/08-company-kpi-390.png" alt="Company KPI band mobile before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84</span></div><img src="images/after/10-company-kpi-390.png" alt="Company KPI band mobile after"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><h4>Agent company picker</h4><span class="sub">1440 px · triple signal + single-flight buttons</span></div>
+  <div class="shots">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa</span></div><img src="images/before/03-agent-picker-1440.png" alt="Picker before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84</span></div><img src="images/after/03-agent-picker-1440.png" alt="Picker after"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><h4>Agent company picker — mobile</h4><span class="sub">390 px · rows stack instead of squeezing</span></div>
+  <div class="shots mob">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa</span></div><img src="images/before/04-agent-picker-390.png" alt="Picker mobile before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84</span></div><img src="images/after/04-agent-picker-390.png" alt="Picker mobile after"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><h4>Officer landing — module tiles</h4><span class="sub">1440 px · the 11-tile grid (before: no tiles)</span></div>
+  <div class="shots">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa · task inbox only</span></div><img src="images/before/09-officer-filters-1440.png" alt="Officer landing before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84 · Kerja Saya grid</span></div><img src="images/after/07-officer-tiles-1440.png" alt="Officer tiles after"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <div class="head"><h4>Officer portal — mobile</h4><span class="sub">390 px · same shell, 44 px enumeration</span></div>
+  <div class="shots mob">
+    <div class="one"><div class="cap"><span class="b">Before</span><span class="muted">64c153fa</span></div><img src="images/before/10-officer-filters-390.png" alt="Officer mobile before"></div>
+    <div class="one"><div class="cap"><span class="a">After</span><span class="muted">163e8b84</span></div><img src="images/after/06-officer-dashboard-390.png" alt="Officer mobile after"></div>
+  </div>
+</div>
+
+<h2 id="measured"><span class="num">3</span>Measured evidence</h2>
+<table>
+  <tr><th>Check</th><th>Result</th><th>Where</th></tr>
+  <tr><td>KPI row, 1241 px</td><td>4 equal columns, 217.25 px each</td><td>design Q1 · AC3</td></tr>
+  <tr><td>KPI row, 1240 / 1100 / 960 / 480 / 390 px</td><td>2-up — 450 / 380 / 310 / 211 / 166 px; no horizontal scroll</td><td>CR B1 · Q3</td></tr>
+  <tr><td>Tap targets at 480 px</td><td>topbar 44×44, 7 of 7 per portal; sidebar rows ≥44 (16 company, 14 officer)</td><td>AC6 · QA D1</td></tr>
+  <tr><td>Officer tiles</td><td>11 <code>.rvp-tile</code> at every width; grid 4 × 263 px @1440 → 2 × 300 px @960 → 1 × 448 px @480</td><td>Q7 · AC4</td></tr>
+  <tr><td>Navigation</td><td>55 leaves: 0 lost, 0 duplicated, 0 URL changed</td><td>AC1</td></tr>
+  <tr><td>Blade views</td><td>135 files, zero diff, spot-checked byte-identical</td><td>scope proof</td></tr>
+</table>
+
+<h2 id="scope"><span class="num">4</span>What did not change</h2>
+<div class="ok">No route, controller, middleware, authentication rule or database schema was touched. The change set has <b>0 paths</b> under <code>app/</code>, <code>routes/</code>, <code>database/</code> and <code>tests/</code>. No new colour, type scale, spacing token or dependency — the revamp uses existing tokens only; <code>SidebarPortal.ts</code> and all i18n copy are unchanged.</div>
+<div class="note"><b>Scope note.</b> A out-of-scope fix for missing seeded roles (<code>763795fa</code>) slipped onto <code>irfan_dev</code> at 17:08 and was reverted by <code>163e8b84</code> at 17:22. The fix is preserved verbatim on <code>fix/spec-missing-roles</code>.</div>
+
+<h2 id="branches"><span class="num">5</span>Branches &amp; commits</h2>
+<p class="lead"><code>irfan_dev</code> is restored to its pre-revamp tip; every revamp commit now lives on <code>andrew_dev</code>.</p>
+<div class="commits">
+<span class="t"># remote state (developer-unijaya/mylrmp2)</span>
+irfan_dev        = 64c153fa   <span class="t">(restored: original tip, revamp removed)</span>
+andrew_dev       = 163e8b84   <span class="t">(full revamp line, tracking branch)</span>
+TC-001-003/gui-revamp = 88b150a4
+fix/spec-missing-roles = 763795fa
+fix/tc001-kpi-960      = 163e8b84
+
+<span class="t"># andrew_dev, oldest → newest</span>
+d553b56c  feat(ui): company and officer dashboard revamp (TC-001..TC-003)
+4fd2bec8  fix(ui): TC-004 — Blade paths out of scope, .rvp-* namespace fixes, KPI/tile polish
+3a40ec1a  fix(ui): complete Q3 44px tap-target floor — topbar and sidebar, ≤480px
+a93306ba  fix(ui): KPI row reserves one 3px top edge, chip sits under the value
+88b150a4  chore(build): rebuild public/build for a93306ba
+5fb318e5  fix(ui): 2-up KPI band 960–1240px + .rvp-* banner above screen anchors (QA run-1 F-2/D3)
+763795fa  fix(spec): tolerate missing seeded roles (500 on spec forms) + seed e-IMPORT roles
+163e8b84  Revert "fix(spec): tolerate missing seeded roles …"
+</div>
+
+<h2 id="docs"><span class="num">6</span>Briefings</h2>
+<p class="lead">The post-commit briefing, frozen and rendered in three languages (TC-008):</p>
+<ul class="tight">
+  <li><a href="../00-brief/briefing-revamp.en.md">00-brief/briefing-revamp.en.md</a> — frozen English source</li>
+  <li><a href="../08-trans-ms/briefing-revamp.ms.md">08-trans-ms/briefing-revamp.ms.md</a> — Bahasa Melayu</li>
+  <li><a href="../09-trans-en/briefing-revamp.en.md">09-trans-en/briefing-revamp.en.md</a> — English edition</li>
+  <li><a href="../10-trans-zh/briefing-revamp.zh.md">10-trans-zh/briefing-revamp.zh.md</a> — 中文</li>
+</ul>
+
+<footer>
+  MyLRMP · BattleStar DevTeam · artifact generated 2026-12-09 from the running build · screenshots: <code>images/before</code> (64c153fa) and <code>images/after</code> (163e8b84) · open this file directly in a browser.
+</footer>
+
+</main>
+</div>
+</body>
+</html>

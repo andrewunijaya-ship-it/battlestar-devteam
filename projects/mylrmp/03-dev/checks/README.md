@@ -33,6 +33,17 @@ catch missing controls. Transcripts: `static-checks.txt` (new tree, green) and
   change set;
 - every touched file ends with a newline.
 
+`verify-fix-round-4.mjs` is the fix-round-4 gate: it asserts the two KPI
+selectors, the absent shorthand primary rule and a clean SFC compile in both
+trees, then prints `ALL CHECKS PASSED`. Transcript: `fix-round4-verification.txt`
+(also holds the grep, `cmp`, `diff -rq` and `git status` output).
+
+`verify-fix-round-5.mjs` is the fix-round-5 gate: it asserts the
+`960-1100px` media query appears exactly once per tree after the TC-001 revamp
+marker with the 2x2 grid rule, and a clean SFC compile in both trees, then
+prints `ALL CHECKS PASSED`. Transcript: `fix-round5-verification.txt` (also
+holds the grep, `cmp`, `diff -rq` and `git status` output).
+
 `patch-apply.txt` is the two-state apply record (baseline exit 0;
 post-image forward exit 1 / reverse exit 0). `diff-evidence.txt` captures the
 name-status/stat, staged status, AC2/AC3 greps, hashes and PR #796 facts for

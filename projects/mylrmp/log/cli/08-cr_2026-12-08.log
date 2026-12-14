@@ -61,3 +61,6 @@ Artefact projects/mylrmp/04-cr/pr-7-review-r5.md; PR #796 stays draft until QA s
 2026-12-08T16:10:30+08:00 [08-cr] artifact: projects/mylrmp/04-cr/README.md
 2026-12-08T16:10:30+08:00 [08-cr] hub_push: failed (404 no hub transport) - queued to log/hub/pending-20261208-161030.json
 2026-12-08T16:10:30+08:00 [08-cr] task done - [CR] R7 - APPROVE (B1 closed).
+2026-12-08T16:11:30.5921583+08:00 ["[CR]"] launched backend=hermes exit=0
+2026-12-08T16:11:30.5921583+08:00 ["[CR]"] "[CR]" task done - [CR] R7 - APPROVE (B1 closed).
+2026-12-08T16:11:30.6263119+08:00 [08-cr] "[CR]" task done - [CR] R7 - APPROVE (B1 closed).

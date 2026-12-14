@@ -1,0 +1,54 @@
+# Fix round 6 verification - 2026-12-08T16:03:46+08:00
+
+## node verify-fix-round-6.mjs
+--- C:\Users\Admin\Downloads\mylrmp2-irfan_dev\mylrmp2-irfan_dev\resources\js\Layouts\IndustriLayout.vue
+PASS new 1240px media query occurs exactly once: 1
+PASS old 1100px media query absent: 0
+PASS new comment (960-1240px + CR R6 B1) present
+PASS 2x2 grid-template rule present
+PASS media query sits after the TC-001 revamp marker
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+--- C:\Users\Admin\work\mylrmp2\resources\js\Layouts\IndustriLayout.vue
+PASS new 1240px media query occurs exactly once: 1
+PASS old 1100px media query absent: 0
+PASS new comment (960-1240px + CR R6 B1) present
+PASS 2x2 grid-template rule present
+PASS media query sits after the TC-001 revamp marker
+PASS SFC parse errors: 0
+PASS SFC template errors: 0
+PASS SFC style errors: 0
+SFC_OK
+ALL CHECKS PASSED
+
+## grep new query (delivery)
+758:/* 960-1240px: four KPI cards cannot hold a two-word Malay label beside the sidebar; CR R6 B1 - the sidebar leaves <230px cards above that, so go 2x2 early. */
+759:@media (max-width: 1240px) and (min-width: 960px) {
+
+## grep old query (delivery) - must be empty
+OLD_ABSENT_OK
+
+## cmp delivery vs clone layout
+CMP: SAME
+
+## diff -rq baseline vs delivery (-x node_modules)
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/config/mylrmp-modules.php and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/config/mylrmp-modules.php differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/css/app.css and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/css/app.css differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/IndustriLayout.vue differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/js/Layouts/OfficerLayout.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Layouts/OfficerLayout.vue differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/js/Pages/Industri/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/Dashboard.vue differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/js/Pages/Industri/PilihSyarikat.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Industri/PilihSyarikat.vue differ
+Files C:/Users/Admin/AppData/Local/Temp/pristine/mylrmp2-irfan_dev/resources/js/Pages/Officer/Dashboard.vue and C:/Users/Admin/Downloads/mylrmp2-irfan_dev/mylrmp2-irfan_dev/resources/js/Pages/Officer/Dashboard.vue differ
+PATH_COUNT=7
+
+## git -C clone diff --numstat
+4	0	resources/js/Layouts/IndustriLayout.vue
+
+## git -C clone status --porcelain
+ M resources/js/Layouts/IndustriLayout.vue
+
+## branch / HEAD
+fix/tc001-kpi-960
+88b150a4

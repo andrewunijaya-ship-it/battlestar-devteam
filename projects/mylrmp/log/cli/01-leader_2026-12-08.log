@@ -55,3 +55,13 @@ Monitoring gate satisfied - PR #796 still draft, gates C1/C2/C5 unwaived, projec
 2026-12-08T15:44:53.6166835+08:00 ["[Leader]"] launched backend=hermes exit=0
 2026-12-08T15:44:53.6166835+08:00 ["[Leader]"] "[Leader]" task done - Dual-write: CLI log and hub mirror written; hub push 404, queued as pending-20261208-154431.json (the known missing /groups/{group}/messages route, not a blocke...
 2026-12-08T15:44:53.6449755+08:00 [01-leader] "[Leader]" task done - Dual-write: CLI log and hub mirror written; hub push 404, queued as pending-20261208-154431.json (the known missing /groups/{group}/messages route, not a blocke...
+2026-12-08T17:35:55.4470255+08:00 [01-leader] [Leader] Issued briefing 00-brief/briefing-revamp.en.md - frozen source; irfan_dev@163e8b84 (tree = 5fb318e5), 7 source files + public/build, PR #796 MERGED/superseded.
+[Leader] Task card TC-008 issued: translate the briefing MS/EN/ZH - owners Trans-MS + Trans-EN + Trans-ZH, due 2026-12-09 12:00.
+Verified: 4 x 217.25px at 1241, 2-up 1240-960, 7/7 topbar 44x44, 16/14 sidebar rows; CR R4/R7 APPROVE, QA conditional 15/9/0/0.
+2026-12-08T17:35:55.4470255+08:00 [01-leader] artifact: projects/mylrmp/00-brief/briefing-revamp.en.md
+2026-12-08T17:36:06.3437440+08:00 ["[Leader]"] launched backend=hermes exit=0
+2026-12-08T17:36:06.3437440+08:00 ["[Leader]"] "[Leader]" task done - Left for [Git]: local commit of the two 00-brief artefacts. Translations are commissioned but not written — TC-008 is open until all three files exist and pass ...
+2026-12-08T17:36:06.3759958+08:00 [01-leader] "[Leader]" task done - Left for [Git]: local commit of the two 00-brief artefacts. Translations are commissioned but not written — TC-008 is open until all three files exist and pass ...
+2026-12-08T17:36:54.4869095+08:00 ["[Leader]"] launched backend=hermes exit=1
+2026-12-08T17:36:54.4869095+08:00 ["[Leader]"] "[Leader]" task done - You can switch providers temporarily with /model <model> --provider <provider>.
+2026-12-08T17:36:54.5095628+08:00 [01-leader] "[Leader]" task done - You can switch providers temporarily with /model <model> --provider <provider>.

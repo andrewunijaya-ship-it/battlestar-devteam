@@ -50,3 +50,33 @@ honour the task's named files; the live implementation is Vue.
 - `node 03-dev/checks/static-check.mjs` → ALL CHECKS PASSED.
 - Blade directive/tag balance, Vue SFC structure, route names checked.
 - No server started.
+
+## Session 2026-12-09 (finalize — non-git Downloads copy)
+
+- No code edits this session on TC-002 files. Verified on-disk:
+  `resources/js/Pages/Industri/PilihSyarikat.vue` and the shared
+  `IndustriLayout.vue` sidebar already carry the delivered implementation
+  (prior "irfan" pass); nothing to re-apply.
+- This session's TC-001 `industri_nav` reorder (config-only,
+  `config/mylrmp-modules.php`) also changes this route's sidebar order — same
+  reorder-only guarantee (0 lost / 0 dup / 0 URL-changed); the picker page
+  itself is unaffected.
+- `php -l` not run this session (shell tool down on this node); manual
+  review done. CR to re-run.
+- No server started; no commit/PR (target is not a git repo).
+
+## Session 2026-12-09 (verify + config-recovery closeout)
+
+- No code edits on TC-002 files. Verified on-disk: `PilihSyarikat.vue` carries
+  the delivered revamp — `pl-baris-emas` current-row accent (L36 template,
+  L70 rule), `pl-spinner`/`pl-putar` busy state (L43/L71–72) with the
+  reduced-motion guard (L78); the shared `IndustriLayout.vue` sidebar is
+  unchanged. Nothing to re-apply.
+- This session's config work (TC-001 `industri_nav` reorder) also governs this
+  route's sidebar order — same reorder-only guarantee; the picker page itself
+  is unaffected.
+- The config **recovery** and the **"target is a git repo" correction** are
+  recorded under `TC-001/dev-notes.md` (Session 2026-12-09 closeout); they
+  apply to the shared `config/mylrmp-modules.php`.
+- `php -l` not run (shell down on this node); manual review done, CR re-runs.
+  No server started; no commit/PR.

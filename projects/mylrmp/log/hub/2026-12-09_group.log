@@ -10,3 +10,7 @@
 2026-12-09T11:07:25.9371902+08:00 [12-monitor] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
 2026-12-09T12:01:41.5762038+08:00 [Monitor] -> [Leader] 2026-12-09T12:01:41+08:00 cron andrew_dev no change since 2026-12-09T11:07:21+08:00 (head 163e8b84, compare identical, checks none, issues disabled) - proposed action: none
 2026-12-09T12:01:41.5762038+08:00 [12-monitor] hub_push: failed (The remote server returned an error: (404) Not Found.)
+2026-12-09T12:03:16.0353904+08:00 "[Monitor]" task done -   • `C:\Users\Admin\battlestar-devteam\projects\mylrmp\log\hub\pending-20261209-120141.json` — [write_file] Refusing to overwrite `C:\Users\Admin\battlestar-dev...
+2026-12-09T12:03:16.0353904+08:00 [12-monitor] hub_push: failed (Response status code does not indicate success: 404 (Not Found).)
+2026-12-09T17:02:18.5822406+08:00 [Monitor] -> [Leader] 2026-12-09T17:02:18+08:00 cron andrew_dev no change since 2026-12-09T16:02:18+08:00 (head 163e8b84, compare identical 0/0, checks none, issues disabled) - proposed action: none
+2026-12-09T17:02:18.5822406+08:00 [12-monitor] hub_push: failed (The remote server returned an error: (404) Not Found.)
