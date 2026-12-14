@@ -21,7 +21,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/11-git_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: false
     artifacts:
       - "projects/{slug}/07-git/{date}-branch-merge-tag.log"
@@ -29,3 +29,7 @@ rules:
     format: "[Git] {scope}: {action} {ref} - {result}."
     max_lines: 3
   escalation: "Merge conflict or dirty tree blocking delivery -> @leader in group."
+
+skills:
+  always: [echo-discipline]
+  on_demand: [echo-delivery-roles]

@@ -20,7 +20,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/06-design_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/02-design/{task-id}/"
@@ -29,3 +29,7 @@ rules:
     format: "[Design] Screens ready: {path} - {n} screens, {m} states. Ready for Dev."
     max_lines: 3
   escalation: "Spec contradicts brand or accessibility baseline -> flag in group, block after 2h."
+
+skills:
+  always: [echo-discipline, echo-design]
+  on_demand: [echo-frontend-vue, echo-frontend-react, echo-delivery-roles]

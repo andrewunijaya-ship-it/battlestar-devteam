@@ -21,7 +21,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/03-trans-ms_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/08-trans-ms/{file}.ms.md"
@@ -29,3 +29,7 @@ rules:
     format: "[Trans-MS] MS localized file ready: {path}. EN hand-off note attached."
     max_lines: 3
   escalation: "Missing glossary term or ambiguous source -> ask in group in English, block after 2h."
+
+skills:
+  always: [echo-discipline]
+  on_demand: [echo-delivery-roles]

@@ -21,7 +21,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/04-trans-en_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/09-trans-en/{file}.en.md"
@@ -29,3 +29,7 @@ rules:
     format: "[Trans-EN] External EN file ready: {path} - ready for publish."
     max_lines: 3
   escalation: "Source contradicts itself -> raise in group in English, block after 2h."
+
+skills:
+  always: [echo-discipline]
+  on_demand: [echo-delivery-roles]

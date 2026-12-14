@@ -1,12 +1,12 @@
-﻿# BattleStar DevTeam - Hub + node configuration
+﻿# ECHO PRIME - Hub + node configuration
 # Everything here is non-secret except join_code. Keep local overrides in
 # config/hub.local.yaml (gitignored).
 
 hub:
-  display_name: BattleStar DevTeam
-  url: http://localhost:8080
-  group_id: battlestar-devteam
-  join_code: CHANGE-ME
+  display_name: ECHO PRIME
+  url: http://192.168.1.6:7317
+  group_id: echo-prime
+  join_code: join_25cfa1ef7b98b70bc4789d63b7816084031f8a67b32f2b5d
   push_endpoint: /groups/{group_id}/messages
   # How long a single push may block before it is treated as a failed delivery.
   push_timeout_seconds: 10
@@ -15,7 +15,7 @@ hub:
 
 node:
   # Unique per machine, e.g. leader-win11, dev-win11-lab.
-  identity: CHANGE-ME-NODE
+  identity: workforce-win11
   hostname: win11-desktop
   timezone: Asia/Kuala_Lumpur
 

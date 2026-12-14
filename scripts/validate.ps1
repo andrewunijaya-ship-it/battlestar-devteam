@@ -68,7 +68,16 @@ if (Test-Path -LiteralPath $agentDir) {
         }
         Check ($text -match "(?m)^\s{4}dual_write:\s*true\s*$") "$name dual_write=true"
         Check ($text -match "projects/\{slug\}/log/cli/") "$name cli_log under log/cli"
-        Check ($text -match '(?m)^\s+hub_group:\s*"?battlestar-devteam"?\s*$') "$name hub_group=battlestar-devteam"
+        Check ($text -match '(?m)^\s+hub_group:\s*"?echo-prime"?\s*$') "$name hub_group=echo-prime"
+        Check ($text -match "(?m)^skills:\s*$") "$name skills block"
+        $always = [regex]::Match($text, '(?m)^\s+always:\s*\[([^\]]*)\]')
+        $ondemand = [regex]::Match($text, '(?m)^\s+on_demand:\s*\[([^\]]*)\]')
+        Check ($always.Success -and $always.Groups[1].Value.Trim().Length -gt 0) "$name skills.always populated"
+        Check ($ondemand.Success) "$name skills.on_demand declared"
+        foreach ($pack in @($always.Groups[1].Value, $ondemand.Groups[1].Value) -split ',' |
+                           ForEach-Object { $_.Trim() } | Where-Object { $_ }) {
+            Check (Test-Path -LiteralPath (Join-Path $RepoRoot "config\skills\$pack\SKILL.md")) "$name skill pack $pack exists"
+        }
         Check ($text -match "(?m)^\s{4}commit_on_write:\s*(true|false)\s*$") "$name commit_on_write set"
         Check ($text -match "(?m)^\s+artifacts:") "$name artifacts listed"
         Check ($text -match "(?m)^\s{2}escalation:") "$name escalation defined"
@@ -80,11 +89,50 @@ Write-Host "rules"
 $rules = Read-Text (Join-Path $RepoRoot "config\team-rules.md")
 Check ($null -ne $rules) "config/team-rules.md exists"
 if ($rules) {
-    foreach ($needle in @("## Language", "## Communication (Dual-Write)", "## Project Isolation", "## Escalation", "## Definition of Done")) {
+    foreach ($needle in @("## Language", "## Communication (Dual-Write)", "## Project Intake", "## Project Isolation", "## Escalation", "## Definition of Done")) {
         Check ($rules.Contains($needle)) "team-rules: $needle"
     }
     Check ($rules -notmatch '[\u4e00-\u9fff]') "team-rules is English-only"
     Check ($rules.Contains("## Git and GitHub")) "team-rules: ## Git and GitHub"
+}
+
+Write-Host "soul and skills"
+foreach ($rel in @("config\soul\ECHO_PRIME.md", "config\soul\SOUL.md",
+                   "config\skills\SKILL-MAP.md", "config\skills\ATTRIBUTION.md",
+                   "scripts\sync-skills.ps1")) {
+    Check (Test-Path -LiteralPath (Join-Path $RepoRoot $rel)) $rel
+}
+$soulMd = Read-Text (Join-Path $RepoRoot "config\soul\ECHO_PRIME.md")
+if ($soulMd) {
+    Check ($soulMd.Contains("ECHO PRIME")) "soul names ECHO PRIME"
+    foreach ($needle in @("## 2. The constitution", "## 3. The twelve masks", "## 4. How I load skills", "## 6. What I refuse")) {
+        Check ($soulMd.Contains($needle)) "soul: $needle"
+    }
+    $maskRows = ([regex]::Matches($soulMd, '(?m)^\|\s\d{2}\s\|')).Count
+    Check ($maskRows -eq 12) "soul: 12 mask rows" ("found " + $maskRows)
+}
+$runtimeSoul = Read-Text (Join-Path $RepoRoot "config\soul\SOUL.md")
+if ($runtimeSoul) {
+    Check ($runtimeSoul.Contains("ECHO PRIME")) "runtime soul names ECHO PRIME"
+    Check ($runtimeSoul.Contains("SKILL-MAP.md")) "runtime soul points at the skill map"
+}
+$skillMap = Read-Text (Join-Path $RepoRoot "config\skills\SKILL-MAP.md")
+if ($skillMap) {
+    Check ($skillMap.Contains("## Role -> packs")) "skill map: role table"
+    Check ($skillMap.Contains("## Precedence")) "skill map: precedence"
+}
+$packDirs = @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot "config\skills") -Directory -ErrorAction SilentlyContinue)
+Check ($packDirs.Count -ge 6) "at least 6 skill packs" ("found " + $packDirs.Count)
+foreach ($p in $packDirs) {
+    $skillFile = Join-Path $p.FullName "SKILL.md"
+    Check (Test-Path -LiteralPath $skillFile) ("pack " + $p.Name + "/SKILL.md")
+    $st = Read-Text $skillFile
+    if ($st) {
+        Check ($st -match "(?m)^name:\s*\S+") ("pack " + $p.Name + " frontmatter name")
+        Check ($st -match "(?m)^description:\s*\S+") ("pack " + $p.Name + " frontmatter description")
+        Check ($st -notmatch '[\u4e00-\u9fff]') ("pack " + $p.Name + " is English-only")
+    }
+    if ($skillMap) { Check ($skillMap.Contains($p.Name)) ("skill map lists " + $p.Name) }
 }
 
 Write-Host "github"
@@ -119,6 +167,30 @@ Check (Test-Path -LiteralPath $tpl) "projects/_template exists"
 $dirs = @("00-brief","01-spec","02-design","03-dev","04-cr","05-qa","06-devops","07-git","08-trans-ms","09-trans-en","10-trans-zh","11-monitor","log\cli","log\hub")
 foreach ($d in $dirs) {
     Check (Test-Path -LiteralPath (Join-Path $tpl $d)) "template/$($d -replace '\\','/')"
+}
+
+Write-Host "project registry"
+# Intake rule: every incoming project must exist as projects/{slug}/ with a
+# project.yaml and the full directory set, so the VisualDevTeam board can
+# discover and track it. A folder that fails these checks fails the build.
+$projectsRoot = Join-Path $RepoRoot "projects"
+$projectDirs = @(Get-ChildItem -LiteralPath $projectsRoot -Directory -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -notlike "_*" -and $_.Name -notlike ".*" })
+foreach ($p in $projectDirs) {
+    $rel = "project/$($p.Name)"
+    Check ($p.Name -match '^[a-z0-9][a-z0-9-]{1,48}$') "$rel slug format"
+    $meta = Read-Text (Join-Path $p.FullName "project.yaml")
+    Check ($null -ne $meta) "$rel project.yaml"
+    if ($meta) {
+        foreach ($key in @("slug", "title", "owner", "created", "status")) {
+            Check ($meta -match ("(?m)^\s*" + [regex]::Escape($key) + ":\s*\S")) "$rel project.yaml:$key"
+        }
+        Check ($meta -match ("(?m)^\s*slug:\s*" + [regex]::Escape($p.Name) + "\s*$")) "$rel slug matches folder name"
+        Check ($meta -match "(?m)^\s*status:\s*(active|closed)\s*$") "$rel status is active|closed"
+    }
+    foreach ($d in $dirs) {
+        Check (Test-Path -LiteralPath (Join-Path $p.FullName $d)) "$rel/$($d -replace '\\','/')"
+    }
 }
 
 Write-Host "repo"

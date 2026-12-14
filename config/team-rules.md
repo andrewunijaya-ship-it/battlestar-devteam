@@ -1,7 +1,8 @@
-# BattleStar DevTeam - Shared Rules (EN)
+# ECHO PRIME - Shared Rules (EN)
 
-These rules are binding for all 12 roles. Agent yaml files may add role-specific
-detail but may not weaken anything below.
+These rules are binding for all 12 masks. Agent yaml files may add role-specific
+detail but may not weaken anything below. The identity and its laws live in
+`config/soul/ECHO_PRIME.md`; this file is the operating contract underneath it.
 
 ## Language
 
@@ -13,13 +14,41 @@ detail but may not weaken anything below.
 - Localised deliverables live under the project directory and are prefixed with
   the language, e.g. `08-trans-ms/onboarding.ms.md`.
 
+## Skill Loading (binding - all roles)
+
+A role's competence comes from two places: its own soul block, and the skill packs it
+loads before working. Loading is not optional; an edit made without loading the role's
+packs is out of compliance in the same way as a cross-role write.
+
+- Every agent yaml declares its packs:
+
+  ```yaml
+  skills:
+    always: [echo-discipline, ...]        # read in full before the first edit
+    on_demand: [echo-design, ...]         # read in full only if the task touches the subject
+  ```
+
+- The load map is `config/skills/SKILL-MAP.md`: which pack exists, which role loads it,
+  what the precedence is, and what the load budget is. Read it before your first card.
+- `scripts/launch-role.ps1` resolves those lists into absolute paths inside the role card,
+  so a launched role receives the file paths it must read - not an instruction to "use
+  skills". A role that skips them is skipping its own definition.
+- Precedence, highest first: this file > the role's yaml soul > the task card > the skill
+  pack > upstream source. When a pack and a card disagree, the card wins for this round and
+  the conflict is reported to [Leader] as a finding. Never reconcile it silently.
+- The hand-off names the packs used, so [CR] and [QA] grade the change against the same
+  doctrine the role built with.
+- New knowledge goes **into** a pack (new section, upstream source named in that section),
+  never as a vendored copy of a fetched document. `config/skills/ATTRIBUTION.md` records
+  where each pack came from and under which licence.
+
 ## Communication (Dual-Write)
 
 Every deliverable is written in **three** places simultaneously:
 
 1. CLI stdout, visible in the opencode / hermes terminal and appended to
    `projects/{slug}/log/cli/NN-{role}_{date}.log`.
-2. Hub group chat, posted to group `battlestar-devteam` and mirrored to
+2. Hub group chat, posted to group `echo-prime` and mirrored to
    `projects/{slug}/log/hub/{date}_group.log`.
 3. The project directory under the role's numbered subdirectory.
 
@@ -30,11 +59,43 @@ queued, retried by the next agent turn.
 Group-chat format: `[Role] <verb> <artifact> - <one-line status>`, max 3 lines.
 No greetings, no restating the ticket.
 
+## Project Intake (binding - all roles)
+
+- A new project exists only once its folder exists. The **first action** on any
+  incoming project - new request, repository, client engagement or goal - is
+  registration, before any brief, task card, spec, code or translation work:
+
+  ```powershell
+  pwsh ./scripts/new-project.ps1 -Slug {slug} -Title "<project title>"
+  ```
+
+  This creates `projects/{slug}/` from `projects/_template` with the 12 numbered
+  role directories, `log/cli/`, `log/hub/` and `project.yaml`.
+- The slug names the folder exactly: `C:\Users\Admin\battlestar-devteam\projects\{slug}`.
+  Format: lowercase ASCII `^[a-z0-9][a-z0-9-]{1,48}$`. The slug is immutable for
+  the life of the project and is never reused for a different project.
+- Only the Leader registers a project. Any other role that receives an incoming
+  project routes the request to the Leader instead of starting work; no role may
+  create, rename or delete another project's folder.
+- No brief, task card, spec, code change, review, translation, log line or Hub
+  message may reference a slug that has no folder. Work on an unregistered
+  project is a rules violation, not an acceptable shortcut.
+- The folder is the project's single tracking address for the VisualDevTeam
+  board. The board discovers a project by scanning `projects/` for a directory
+  (not starting `_` or `.`) that contains `project.yaml` plus `00-brief/` or
+  `log/`; a project without a folder is invisible and untrackable.
+- `project.yaml` carries `slug`, `title`, `owner`, `created`, `status`. Status is
+  `active` while work is in progress and `closed` only at Leader closure. The
+  folder and its history are never deleted.
+- `scripts/validate.ps1` checks every project folder for a valid slug, a
+  matching `project.yaml` and the full directory set, and CI runs it on every
+  push and PR - an unregistered or malformed project folder fails the build.
+
 ## Project Isolation
 
 - One project = one directory under `projects/{slug}/`.
-- The Leader creates the directory at task-card issuance via
-  `scripts/new-project.ps1`.
+- The Leader registers the directory at intake via `scripts/new-project.ps1`
+  (see above), before issuing the first task card.
 - Each role writes **only** to its own numbered subdirectory.
 - Cross-role reads are allowed. Cross-role writes are forbidden; the Git agent
   commits and pushes on behalf of all roles.

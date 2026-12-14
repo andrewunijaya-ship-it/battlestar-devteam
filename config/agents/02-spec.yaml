@@ -20,7 +20,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/02-spec_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/01-spec/{task-id}-spec.md"
@@ -29,3 +29,7 @@ rules:
     format: "[Spec] Spec ready: {path} - {n} acceptance criteria, {m} open questions."
     max_lines: 3
   escalation: "Requirement conflict or missing owner decision > 2h -> @leader in group + CLI alert."
+
+skills:
+  always: [echo-discipline, echo-delivery-roles]
+  on_demand: [echo-engineering, echo-stacks, echo-design]

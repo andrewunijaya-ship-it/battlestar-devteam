@@ -32,6 +32,19 @@ pr:
 # own repository and branch, never to this repo. Flat keys: <slug>_<field>.
 projects:
   mylrmp_repo: developer-unijaya/mylrmp2
-  mylrmp_base_branch: irfan_dev
+  mylrmp_base_branch: andrew_dev
   mylrmp_workdir: C:/Users/Admin/work/mylrmp2
   mylrmp_model: direct
+  # SupportOS: GitHub line of the internal GitLab project. Production still
+  # deploys from GitLab; see docs/plans/github-development-and-merge-back.md in
+  # the repository. Never force-push either host.
+  supportos_repo: andrewunijaya-ship-it/unijaya-supportos
+  supportos_base_branch: main
+  supportos_workdir: C:/Users/Admin/work/supportos
+  supportos_model: direct
+  # UniOrchestra (2026-12-10, D7): private repo, ONE branch - all coding on main,
+  # CI-on-push is the gate, no task branches and no PR (gh-ship.ps1 not used).
+  uniorchestra_repo: andrewunijaya-ship-it/uniorchestra
+  uniorchestra_base_branch: main
+  uniorchestra_workdir: C:/Users/Admin/work/uniorchestra
+  uniorchestra_model: direct-main

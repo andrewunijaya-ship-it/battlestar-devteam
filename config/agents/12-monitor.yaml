@@ -26,7 +26,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/12-monitor_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/11-monitor/{date}-alerts.md"
@@ -34,3 +34,7 @@ rules:
     format: "[Monitor] alert: {metric} {value} on {service} at {time} - owner {role}."
     max_lines: 3
   escalation: "Production incident -> open incident channel, page [Leader] and [DevOps] within 5 min."
+
+skills:
+  always: [echo-discipline, echo-qa]
+  on_demand: [echo-engineering, echo-delivery-roles]

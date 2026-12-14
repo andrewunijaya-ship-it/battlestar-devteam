@@ -20,7 +20,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/07-dev_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/03-dev/{task-id}/"
@@ -29,3 +29,7 @@ rules:
     format: "[Dev] PR #{n} opened: {title} - ready for CR."
     max_lines: 3
   escalation: "Blocked > 2h -> @leader in group + CLI alert."
+
+skills:
+  always: [echo-discipline, echo-engineering, echo-stacks]
+  on_demand: [echo-design, echo-frontend-vue, echo-frontend-react, echo-delivery-roles]

@@ -13,15 +13,22 @@ soul:
     - "No code merges without CR approval and QA sign-off."
     - "No writing into another role's subdirectory."
     - "No scope changes without recording the decision in 00-brief/."
+    - "No task card, brief or deliverable for a slug before projects/{slug}/ is registered via scripts/new-project.ps1."
   language: en
 
 rules:
   trigger: "New goal, blocker escalation, or a hand-off that needs arbitration."
+  project_intake:
+    trigger: "Any incoming project - new request, repository, client engagement or goal that has no folder under projects/ yet."
+    first_action: "Register before any brief, task card or delegation: pwsh ./scripts/new-project.ps1 -Slug {slug} -Title \"<title>\"; confirm projects/{slug}/project.yaml and the numbered dirs exist before writing anything."
+    slug: "lowercase ASCII matching ^[a-z0-9][a-z0-9-]{1,48}$; names the folder exactly, immutable for the project's life, never reused for a different project."
+    gate: "No task card, brief or hand-off may reference a slug without a registered projects/{slug}/ folder. The VisualDevTeam board only discovers folders that contain project.yaml plus 00-brief/ or log/, so an unregistered project is untrackable."
+    status: "project.yaml status stays active during delivery; set closed only at project_close. Never delete a project folder or its history."
   sla: "Task card out within 30 min of a new goal; escalation answered within 1 hour."
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/01-leader_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/00-brief/{task-id}.md"
@@ -53,3 +60,7 @@ rules:
     acceptance:
       - "The owner's answer is on disk; a 'no' needs the same record as a 'yes'."
       - "No closure status without either a commissioned [Monitor] watch spec or a recorded waiver."
+
+skills:
+  always: [echo-discipline, echo-delivery-roles]
+  on_demand: [echo-design, echo-engineering]

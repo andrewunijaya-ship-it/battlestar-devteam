@@ -1,7 +1,9 @@
-# BattleStar DevTeam
+# ECHO PRIME
 
-A 12-role delivery team that runs on opencode + hermes and coordinates through
-BattleStar Hub. Work is organized **one directory per project**, not per role.
+One prime agent, twelve masks: a 12-role delivery team that runs on opencode + hermes and
+coordinates through BattleStar Hub. The identity, laws and skill-loading contract are in
+`config/soul/ECHO_PRIME.md`; the runtime soul is `config/soul/SOUL.md`; the packs each mask
+loads are in `config/skills/` (start at `SKILL-MAP.md`). Work is organized **one directory per project**, not per role.
 Everything in this repo is in **English** (translator *outputs* are the only
 exception).
 
@@ -55,8 +57,21 @@ projects/{slug}/
     └── hub/   {date}_group.log
 ```
 
-The Leader creates the project directory when the first task card is issued.
-Every other role writes **only** into its own numbered subdirectory.
+**Intake rule:** every incoming project is registered before any work starts.
+The Leader runs `scripts/new-project.ps1 -Slug {slug} -Title "<title>"`, which
+creates `C:\Users\Admin\battlestar-devteam\projects\{slug}\` with the full tree
+above plus `project.yaml` (`slug`, `title`, `owner`, `created`, `status`). No
+task card, brief, spec, log line or Hub message may reference a slug that has no
+folder; only the Leader registers a project, and any other role routes a new
+project to the Leader.
+
+The folder is the unit the VisualDevTeam board visualises and tracks: the board
+scans `projects/` and shows every directory containing `project.yaml` plus
+`00-brief/` or `log/`. An unregistered project is invisible on the board, and
+`scripts/validate.ps1` (run by CI on every push and PR) fails on a project
+folder with an invalid slug, a mismatched or missing `project.yaml`, or missing
+directories. Every role other than the Leader writes **only** into its own
+numbered subdirectory.
 
 ## Delivery rules
 
@@ -67,6 +82,10 @@ Every other role writes **only** into its own numbered subdirectory.
 - **Dual-write**: every deliverable lands in three places at once — CLI stdout
   (and the CLI transcript under `log/cli/`), the Hub group chat (mirrored under
   `log/hub/`), and the project directory.
+- **Intake**: a project does not exist until `projects/{slug}/` exists with
+  `project.yaml` and the numbered directories; register it with
+  `scripts/new-project.ps1` before any brief, task card or code work. The
+  VisualDevTeam board and `scripts/validate.ps1` both key off that folder.
 - **Isolation**: cross-role reads are fine; cross-role writes are forbidden
   (the Git agent commits on behalf of everyone).
 - **Escalation**: blocked more than 2 hours → group post + CLI alert → Leader

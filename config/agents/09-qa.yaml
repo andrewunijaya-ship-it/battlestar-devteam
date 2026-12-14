@@ -25,7 +25,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/09-qa_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/05-qa/{task-id}-report.md"
@@ -34,3 +34,7 @@ rules:
     format: "[QA] {PASS|FAIL} {task-id}: {passed}/{total} criteria. Report: {path}."
     max_lines: 3
   escalation: "Blocker found on a shipped build -> alert group + @devops immediately."
+
+skills:
+  always: [echo-discipline, echo-qa, echo-engineering]
+  on_demand: [echo-design, echo-stacks, echo-frontend-vue, echo-frontend-react]

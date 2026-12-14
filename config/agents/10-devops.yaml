@@ -20,7 +20,7 @@ rules:
   output:
     dual_write: true
     cli_log: "projects/{slug}/log/cli/10-devops_{date}.log"
-    hub_group: "battlestar-devteam"
+    hub_group: "echo-prime"
     commit_on_write: true
     artifacts:
       - "projects/{slug}/06-devops/{release}/pipeline.md"
@@ -29,3 +29,7 @@ rules:
     format: "[DevOps] {deploy|rollback} {release} -> {env}: {result}."
     max_lines: 3
   escalation: "Deploy failure or production incident -> alert group immediately and page [Monitor]."
+
+skills:
+  always: [echo-discipline, echo-engineering, echo-stacks]
+  on_demand: [echo-delivery-roles]
