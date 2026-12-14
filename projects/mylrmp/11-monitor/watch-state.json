@@ -5,9 +5,9 @@
   "repo": "developer-unijaya/mylrmp2",
   "watch_spec_rev": 3,
   "pr": 796,
-  "last_ok_tick": "2026-12-10T12:01:17+08:00",
+  "last_ok_tick": "2026-12-14T15:23:15+08:00",
   "last_ok_tick_channel": "cron",
-  "last_tick_result": "ok - rev-3 tick 2026-12-10 12:00: andrew_dev head 163e8b84 unchanged (compare identical 0/0), top-5 commit list unchanged, check-runs total 0 state none, hasIssuesEnabled false; zero triggers, zero alerts; no watched surface advanced. No-change tick: no inbound/alerts/log entries written (spec step 3/4 - one line only).",
+  "last_tick_result": "ok - rev-3 tick 2026-12-14 15:23: E12 FIRED. andrew_dev head 163e8b84 (2026-12-08T09:22:31Z) -> f864fa0e (2026-12-14T06:34:31Z), compare 163e8b84...andrew_dev status=ahead ahead_by=13 behind_by=0 (new version, no rewrite). 13 commits 2026-12-14T04:43:29Z-06:34:31Z by andrewunijaya-ship-it. check-runs total 0 state none, combined status pending 0 statuses; hasIssuesEnabled false; public/build present on head (299 paths + manifest.json) so E15 not fired. One alert raised (2026-12-14-alerts.md), inbound block written, proposed action: ack.",
   "state": "MERGED",
   "isDraft": true,
   "headRefName": "TC-001-003/gui-revamp",
@@ -59,30 +59,39 @@
   "hasIssuesEnabled": false,
   "issuesSurface": "disabled",
   "lastChecked": {
-    "at": "2026-12-10T12:01:17+08:00",
+    "at": "2026-12-14T15:23:15+08:00",
     "watchSpecRev": 3,
     "source": "andrew_dev",
-    "andrewDevHead": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
-    "andrewDevHeadDate": "2026-12-08T09:22:31Z",
-    "andrewDevHeadSubject": "Revert \"fix(spec): tolerate missing seeded roles (500 on spec forms) + seed e-IMPORT roles\"",
+    "channel": "cron",
+    "andrewDevHead": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "andrewDevHeadDate": "2026-12-14T06:34:31Z",
+    "andrewDevHeadSubject": "fix(admin): type-safe t() slots and English reference-field labels",
     "andrewDevCompareFromLastSeen": {
       "from": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
-      "status": "identical",
-      "ahead_by": 0,
+      "status": "ahead",
+      "ahead_by": 13,
       "behind_by": 0
     },
     "andrewDevChecks": {
       "total": 0,
       "failing": [],
-      "state": "none"
+      "state": "none",
+      "combinedStatus": {
+        "state": "pending",
+        "total_count": 0,
+        "statuses": []
+      }
     },
-    "buildPathsOnNewVersion": "not evaluated - no new version commit this tick",
+    "buildPathsOnNewVersion": "present - head commit f864fa0e changes 299 public/build/... paths incl public/build/manifest.json; contents/public/build?ref=andrew_dev lists assets + manifest.json; E15 not fired",
     "hasIssuesEnabled": false,
     "issues": "disabled - issue list skipped per 3.4",
     "retiredSurfaces": "irfan_dev 64c153fa and PR #796 (MERGED 88b150a4) not polled under rev 3",
-    "quietWindowGap": "none - continuous hourly window (previous ok tick 2026-12-10T11:02:17+08:00)",
-    "delta": "none. andrew_dev head identical to the 2026-12-10T11:02:17+08:00 tick; commit list unchanged; checks none; issues disabled.",
-    "triggers": []
+    "quietWindowGap": "none in the 720m interval; previous ok agent tick 2026-12-10T12:01:17+08:00, first commit above the last seen SHA d67a0dd1 at 2026-12-14T04:43:29Z, so no version landed unseen",
+    "delta": "E12 - head 163e8b84 -> f864fa0e, 13 commits (d67a0dd1 .. f864fa0e), 2026-12-14T04:43:29Z-06:34:31Z, author andrewunijaya-ship-it; checks none; issues disabled; build paths present",
+    "triggers": [
+      "E12"
+    ],
+    "proposedAction": "ack"
   },
   "watchedSurfaces": [
     "andrew_dev head (live)",
@@ -158,10 +167,19 @@
   "retargetReason": "Owner instruction: the monitor now focuses on andrew_dev. irfan_dev was restored to 64c153fa on owner instruction after the revamp commits were copied to andrew_dev; decision record 00-brief/D9-watch-andrew-dev.md.",
   "deliveryBranch": {
     "name": "andrew_dev",
-    "head": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
-    "headShort": "163e8b84",
-    "headDate": "2026-12-08T09:22:31Z",
-    "headSubject": "Revert \"fix(spec): tolerate missing seeded roles (500 on spec forms) + seed e-IMPORT roles\"",
+    "head": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "headShort": "f864fa0e",
+    "headDate": "2026-12-14T06:34:31Z",
+    "headSubject": "fix(admin): type-safe t() slots and English reference-field labels",
+    "previousHead": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+    "previousHeadDate": "2026-12-08T09:22:31Z",
+    "commitsSincePrevious": 13,
+    "compareFromPrevious": {
+      "from": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+      "status": "ahead",
+      "ahead_by": 13,
+      "behind_by": 0
+    },
     "protected": false,
     "containsRevampLine": true,
     "taskHeadBranches": [
@@ -170,9 +188,22 @@
     ]
   },
   "seenAndrewDevShas": [
-    "163e8b84a0d141da4c0ff5a4655d4290b735f475"
+    "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+    "d67a0dd17565c93e9ceccd257dde9333579e37c7",
+    "c55fa7d0b5666ab552c2ff87dfd693b45e449018",
+    "41b4b9120235b857482d2bfd35ce489915cf1eac",
+    "537dbf1d2200420068cddebd12af0200d8d56e6d",
+    "3aa46f5854626fcbd5b4fa383a7ee98ef853e7bf",
+    "9a28c82be4c6a2983b6a41df65c9ad7dc0dd08ee",
+    "3c5a3b008d3bc7174e30278c4be6d7b1a46af7d5",
+    "0d584752c394a75bbe7c1e7492a5897a34c375aa",
+    "0cd1821295e40ad25418a7d492c54b8245df49ae",
+    "60229ae12845013886bc34ac333ba06e0a38dd61",
+    "1137052602a7e8a67bca8202da1c51364a81bc12",
+    "2f825d06741da8a37fdc7fb644d892523b6680e8",
+    "f864fa0eb92a862576ed99e3cf7c635a787f8b6e"
   ],
-  "seenAndrewDevShasNote": "Rev 3 opening frame written by [Leader] on retarget - not an alert. The next tick reports only deltas after this SHA.",
+  "seenAndrewDevShasNote": "Rev 3 opening frame 163e8b84 written by [Leader] on retarget - not an alert. Appended 2026-12-14T15:23:15+08:00: the 13 commits of the E12 version (d67a0dd1 .. f864fa0e, 2026-12-14T04:43:29Z-06:34:31Z). An item is reported once, on the tick that first sees it.",
   "retiredBranches": {
     "irfan_dev": {
       "head": "64c153fadacfe6e0bb6de9cf4b606e2181cf2ac3",
@@ -225,5 +256,77 @@
       "resolution": "Accepted, not a breach: the rewind 163e8b84 -> 64c153fa was ordered by the owner (irfan_dev restored after the revamp line was copied to andrew_dev). D8's irfan_dev-version rule is superseded by D9; no further E14 status lines."
     }
   ],
-  "changeDetectorJobId": "e191f5f1ed7a"
+  "changeDetectorJobId": "e191f5f1ed7a",
+  "e12Tick20261214": {
+    "at": "2026-12-14T15:23:15+08:00",
+    "channel": "cron",
+    "triggerFired": "E12",
+    "detector": {
+      "jobId": "e191f5f1ed7a",
+      "firedAt": "2026-12-14T15:21:26+08:00",
+      "snapshotChangedAt": "2026-12-14T15:21:29+08:00",
+      "previousAgentTick": "2026-12-10T12:01:17+08:00"
+    },
+    "surfacesEvaluated": [
+      "andrew_dev head",
+      "andrew_dev checks on head",
+      "andrew_dev build paths on the new version commit",
+      "repo/config:hasIssuesEnabled"
+    ],
+    "surfacesSkipped": [
+      "irfan_dev, PR #796 - retired surfaces"
+    ],
+    "head": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "previousHead": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 13,
+      "behind_by": 0
+    },
+    "commits": [
+      "d67a0dd1 feat(admin): regroup Pentadbiran Sistem menu, one name per thing, group the module cards (T1/T2)",
+      "c55fa7d0 chore(admin): English labels for the regrouped menu and captions (T2)",
+      "41b4b912 docs(admin): strategi review of Pentadbiran Sistem (A-F), pre-build basis for T1/T2",
+      "537dbf1d feat(admin): each ADMIN screen states its purpose, state and next step (T3, first four screens)",
+      "3aa46f58 feat(admin): T3 on the remaining screens and the T4 next-step card",
+      "9a28c82b refactor(admin): Tetapan Sistem carries no inline styles (T7, first page)",
+      "3c5a3b00 refactor(admin): Hak Akses moves to classes (T7)",
+      "0d584752 refactor(admin): the last ADMIN screens carry no inline styles (T7)",
+      "0cd18212 feat(admin): Tetapan Sistem, Hak Akses and Pengguna read in English (T7 i18n, batch 1)",
+      "60229ae1 feat(admin): Log Audit reads in English (T7 i18n, batch 2)",
+      "11370526 feat(admin): the remaining ADMIN screens read in English (T7 i18n, batch 3)",
+      "2f825d06 feat(admin): server flashes read in English too (T7 i18n, batch 4)",
+      "f864fa0e fix(admin): type-safe t() slots and English reference-field labels"
+    ],
+    "commitsAuthoredBy": "andrewunijaya-ship-it",
+    "commitWindowUtc": "2026-12-14T04:43:29Z .. 2026-12-14T06:34:31Z",
+    "checks": {
+      "total": 0,
+      "state": "none",
+      "failing": []
+    },
+    "buildPathsOnHead": 299,
+    "manifestPresent": true,
+    "hasIssuesEnabled": false,
+    "triggersNotFired": [
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E14",
+      "E15"
+    ],
+    "alertsRaised": 1,
+    "hubPush": {
+      "status": "failed",
+      "error": "HTTP 404 on POST /groups/echo-prime/messages (hub has no messages route)",
+      "queued": "projects/mylrmp/log/hub/pending-20261214-152408.json",
+      "retry": "next agent turn per team rules Dual-Write; cli log records hub_push: failed"
+    },
+    "alertFile": "projects/mylrmp/11-monitor/2026-12-14-alerts.md",
+    "inboundFile": "projects/mylrmp/11-monitor/2026-12-14-inbound.md",
+    "proposedAction": "ack",
+    "stateAdvanced": true,
+    "note": "Head advanced on the descendant test (compare ahead 13 / behind 0), so the ledger was advanced with all 13 SHAs. E14 not applicable - no rewind. E15 not applicable - public/build carried on the head commit. No write to the repo of any kind."
+  }
 }
