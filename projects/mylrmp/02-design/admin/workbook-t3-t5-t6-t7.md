@@ -175,6 +175,7 @@ Semua kerja T7 masuk terus ke `andrew_dev` (tiada cabang tugas kekal).
 | `60229ae1` | `t()`: Log Audit (termasuk kad perlindungan + semakan) — 35 kunci EN |
 | `11370526` | `t()`: Data Rujukan, Zon, Integrasi, Pengumuman, kad T4, Sejarah — 41 kunci EN |
 | `2f825d06` | `__()`: `UserController` (5), `SystemConfigController` (2), `AccessControlController` (3) — 14 kunci EN |
+| `f864fa0e` | Slot `t()` selamat-jenis + label medan Data Rujukan (kepala jadual, `data-label`, dialog) |
 
 Disahkan: setiap skrin disemak pada 1440 dengan `bahasa=en` (tajuk, subtajuk, baris keadaan,
 kepala jadual, keadaan kosong, dialog terjemah); `__()` disahkan melalui `tinker`
@@ -183,7 +184,8 @@ hijau; `vue-tsc` tiada ralat baharu. Tangkapan: `02-design/admin/t7/*-en.png`.
 
 ### 7.4 Baki T7
 
-1. Nama medan pengesahan dalam `resources/lang/en/validation.php` (baharu sahaja).
+1. Nama medan pengesahan dalam `resources/lang/en/validation.php` (baharu sahaja); pilihan
+   dropdown Data Rujukan (`Premis`/`Syarikat`/`Kedua-duanya`) masih BM kerana nilainya disimpan.
 2. Teks langkah T4 daripada `SpecApplicationController` masih BM (5 ayat `langkahAdmin`) —
    perlu `__()` + slot sebelum dianggap selesai.
 3. Tajuk/subtajuk dinamik `Users/History.vue` (mengandungi nama pengguna) belum dipecah slot.
