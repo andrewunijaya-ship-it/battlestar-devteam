@@ -1,0 +1,6 @@
+2026-12-15T03:26:29+08:00 [12-monitor] [Monitor] -> [Leader] 2026-12-15T03:26:29+08:00 cron andrew_dev E12 new version: head f864fa0e (2026-12-14T06:34:31Z) -> b22324af (2026-12-14T08:59:09Z) subject 'feat(admin): T4 next-step texts and the sign-in history read in English'; compare f864fa0e...andrew_dev status=ahead ahead_by=1 behind_by=0; 1 commit 2026-12-14T08:59:09Z by andrewunijaya-ship-it; check-runs total 0 state none; hasIssuesEnabled false; public/build present on head (299 paths incl manifest.json); E8/E9/E10/E14/E15 not fired - proposed action: ack.
+2026-12-15T03:26:29+08:00 [12-monitor] artifact: projects/mylrmp/11-monitor/2026-12-15-alerts.md
+2026-12-15T03:26:29+08:00 [12-monitor] artifact: projects/mylrmp/11-monitor/2026-12-15-inbound.md
+2026-12-15T03:26:29+08:00 [12-monitor] state: projects/mylrmp/11-monitor/watch-state.json (andrewDevHead=b22324af38fd8989894a4776ba5a25c001f7745d, seenAndrewDevShas +1)
+2026-12-15T03:26:29+08:00 [12-monitor] hub_push: failed (HTTP 404 on POST /groups/echo-prime/messages) - queued pending-20261215-032629.json
+2026-12-15T03:26:29+08:00 [12-monitor] packs used: echo-discipline, echo-qa (always-load); neither on-demand pack applied.

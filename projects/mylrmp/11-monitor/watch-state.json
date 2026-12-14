@@ -5,9 +5,9 @@
   "repo": "developer-unijaya/mylrmp2",
   "watch_spec_rev": 3,
   "pr": 796,
-  "last_ok_tick": "2026-12-14T15:23:15+08:00",
+  "last_ok_tick": "2026-12-15T03:26:29+08:00",
   "last_ok_tick_channel": "cron",
-  "last_tick_result": "ok - rev-3 tick 2026-12-14 15:23: E12 FIRED. andrew_dev head 163e8b84 (2026-12-08T09:22:31Z) -> f864fa0e (2026-12-14T06:34:31Z), compare 163e8b84...andrew_dev status=ahead ahead_by=13 behind_by=0 (new version, no rewrite). 13 commits 2026-12-14T04:43:29Z-06:34:31Z by andrewunijaya-ship-it. check-runs total 0 state none, combined status pending 0 statuses; hasIssuesEnabled false; public/build present on head (299 paths + manifest.json) so E15 not fired. One alert raised (2026-12-14-alerts.md), inbound block written, proposed action: ack.",
+  "last_tick_result": "ok - rev-3 tick 2026-12-15 03:26: E12 FIRED. andrew_dev head f864fa0e (2026-12-14T06:34:31Z) -> b22324af (2026-12-14T08:59:09Z), compare f864fa0e...andrew_dev status=ahead ahead_by=1 behind_by=0 (new version, no rewrite). 1 commit by andrewunijaya-ship-it. check-runs total 0 state none, combined status pending 0 statuses; hasIssuesEnabled false; public/build present on head (299 paths + manifest.json) so E15 not fired. One alert raised (2026-12-15-alerts.md), inbound block written, proposed action: ack.",
   "state": "MERGED",
   "isDraft": true,
   "headRefName": "TC-001-003/gui-revamp",
@@ -35,6 +35,8 @@
   ],
   "seenIrfanDevShasNote": "Frozen history of the retired surface - not advanced by rev-3 ticks (irfan_dev is no longer polled).",
   "liveSurface": "andrew_dev (delivery-branch head) - further pushes are the version events",
+  "andrewDevHead": "b22324af38fd8989894a4776ba5a25c001f7745d",
+  "andrewDevHeadNote": "Current andrew_dev head (spec 7 field), advanced 2026-12-15T03:26:29+08:00.",
   "statusChecks": [],
   "seenReviewIds": [],
   "seenCommentIds": [
@@ -59,17 +61,17 @@
   "hasIssuesEnabled": false,
   "issuesSurface": "disabled",
   "lastChecked": {
-    "at": "2026-12-14T15:23:15+08:00",
+    "at": "2026-12-15T03:26:29+08:00",
     "watchSpecRev": 3,
     "source": "andrew_dev",
     "channel": "cron",
-    "andrewDevHead": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
-    "andrewDevHeadDate": "2026-12-14T06:34:31Z",
-    "andrewDevHeadSubject": "fix(admin): type-safe t() slots and English reference-field labels",
+    "andrewDevHead": "b22324af38fd8989894a4776ba5a25c001f7745d",
+    "andrewDevHeadDate": "2026-12-14T08:59:09Z",
+    "andrewDevHeadSubject": "feat(admin): T4 next-step texts and the sign-in history read in English",
     "andrewDevCompareFromLastSeen": {
-      "from": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+      "from": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
       "status": "ahead",
-      "ahead_by": 13,
+      "ahead_by": 1,
       "behind_by": 0
     },
     "andrewDevChecks": {
@@ -82,12 +84,11 @@
         "statuses": []
       }
     },
-    "buildPathsOnNewVersion": "present - head commit f864fa0e changes 299 public/build/... paths incl public/build/manifest.json; contents/public/build?ref=andrew_dev lists assets + manifest.json; E15 not fired",
+    "buildPathsOnNewVersion": "present - head commit b22324af changes 299 public/build/... paths out of 300 files incl public/build/manifest.json; contents/public/build?ref=andrew_dev lists assets + manifest.json; E15 not fired",
     "hasIssuesEnabled": false,
     "issues": "disabled - issue list skipped per 3.4",
     "retiredSurfaces": "irfan_dev 64c153fa and PR #796 (MERGED 88b150a4) not polled under rev 3",
-    "quietWindowGap": "none in the 720m interval; previous ok agent tick 2026-12-10T12:01:17+08:00, first commit above the last seen SHA d67a0dd1 at 2026-12-14T04:43:29Z, so no version landed unseen",
-    "delta": "E12 - head 163e8b84 -> f864fa0e, 13 commits (d67a0dd1 .. f864fa0e), 2026-12-14T04:43:29Z-06:34:31Z, author andrewunijaya-ship-it; checks none; issues disabled; build paths present",
+    "delta": "E12 - head f864fa0e -> b22324af, 1 commit (b22324af, 2026-12-14T08:59:09Z), author andrewunijaya-ship-it; checks none; issues disabled; build paths present",
     "triggers": [
       "E12"
     ],
@@ -116,7 +117,7 @@
   "baselineTickUtc": "2026-12-08T07:32:41Z",
   "baselineSnapshot": "projects/mylrmp/11-monitor/2026-12-08-baseline.md",
   "openSpecQuestion": "E5 says 'report once, then close the watch'; rev 2 plus the D8 tick instruction say the watch continues on irfan_dev. Watch kept OPEN on irfan_dev; the E5 close clause was held, not executed. [Leader] to record or amend in 00-brief/. Second question opened 2026-12-09: rev 2 has no trigger for 'irfan_dev rewound to a SHA already in seenIrfanDevShas'. E14 was applied on the descendant test (ahead_by=0, behind_by=8), which is the reading that matches D8's no-reset rule; [Leader] to confirm.",
-  "notes": "Dedupe ledger. An item is reported once, on the tick that first sees its id. Re-reading is idempotent: same state in, zero messages out. State is NOT advanced on a failed tick (E10) and the irfan_dev ledger is NOT advanced on divergence (E14). 2026-12-09T11:03 tick: irfan_dev head moved 163e8b84 (2026-12-08T09:22:31Z) -> 64c153fa (2026-12-01T03:58:02Z), 8 commits backward onto the rev-2 baseline SHA; compare 163e8b84...irfan_dev = behind 0/8 and compare 88b150a4...irfan_dev = behind 0/5, so the branch no longer contains V1 (a93306ba + build 88b150a4), V2 (5fb318e5), the fix 763795fa or its revert 163e8b84 - only pre-V1 content up to PR #794 remains. Both commits still resolve as objects and 88b150a4 is head of TC-001-003/gui-revamp only, so the ref was moved, not history deleted. PR #796 untouched: MERGED, isDraft true, head 88b150a4, 0 reviews, 1 known comment, issues disabled. 2026-12-09T11:07:21+08:00 duplicate slot (11:00 dispatched twice; owner 11:03): no second alert. NEW evidence filed in openIncident.pushEvidence - the activity ledger shows an explicit force_push by andrewunijaya-ship-it on refs/heads/irfan_dev at 2026-12-09T02:28:57Z (10:28:57 +08), 2s after branch_creation andrew_dev -> 163e8b84. The rewind therefore happened between the 10:02 and 11:03 ticks: nothing missed, nothing in quiet hours. public/build/manifest.json exists at the new head (sha 1703c12e), so no build-absence observation. | 2026-12-09 retarget (rev 3): watch moved to andrew_dev @ 163e8b84; irfan_dev restored to 64c153fa and retired; E14 incident closed as owner-directed (D9); PR #796 recorded terminal. | 2026-12-09T12:01:41+08:00 first rev-3 tick (12:00 slot, dispatched twice - see duplicateSlotRev3): andrew_dev head 163e8b84 unchanged from the opening frame, compare 163e8b84...andrew_dev identical 0/0, check-runs total_count 0, hasIssuesEnabled false. The change detector's diff listed the five commits already on the head (163e8b84 revert, 763795fa, 5fb318e5, 88b150a4, a93306ba) - all reported in the 2026-12-08 rev-2 ticks, so no E12 and no E11 observation. E15 not evaluated: no new version commit. Zero triggers, zero alerts, one tick line with proposed action none. | 2026-12-09 rev 3.1: owner reduced the watch to every 12 hours; hourly cadence and quiet hours retired.",
+  "notes": "Dedupe ledger. An item is reported once, on the tick that first sees its id. Re-reading is idempotent: same state in, zero messages out. State is NOT advanced on a failed tick (E10) and the irfan_dev ledger is NOT advanced on divergence (E14). 2026-12-09T11:03 tick: irfan_dev head moved 163e8b84 (2026-12-08T09:22:31Z) -> 64c153fa (2026-12-01T03:58:02Z), 8 commits backward onto the rev-2 baseline SHA; compare 163e8b84...irfan_dev = behind 0/8 and compare 88b150a4...irfan_dev = behind 0/5, so the branch no longer contains V1 (a93306ba + build 88b150a4), V2 (5fb318e5), the fix 763795fa or its revert 163e8b84 - only pre-V1 content up to PR #794 remains. Both commits still resolve as objects and 88b150a4 is head of TC-001-003/gui-revamp only, so the ref was moved, not history deleted. PR #796 untouched: MERGED, isDraft true, head 88b150a4, 0 reviews, 1 known comment, issues disabled. 2026-12-09T11:07:21+08:00 duplicate slot (11:00 dispatched twice; owner 11:03): no second alert. NEW evidence filed in openIncident.pushEvidence - the activity ledger shows an explicit force_push by andrewunijaya-ship-it on refs/heads/irfan_dev at 2026-12-09T02:28:57Z (10:28:57 +08), 2s after branch_creation andrew_dev -> 163e8b84. The rewind therefore happened between the 10:02 and 11:03 ticks: nothing missed, nothing in quiet hours. public/build/manifest.json exists at the new head (sha 1703c12e), so no build-absence observation. | 2026-12-09 retarget (rev 3): watch moved to andrew_dev @ 163e8b84; irfan_dev restored to 64c153fa and retired; E14 incident closed as owner-directed (D9); PR #796 recorded terminal. | 2026-12-09T12:01:41+08:00 first rev-3 tick (12:00 slot, dispatched twice - see duplicateSlotRev3): andrew_dev head 163e8b84 unchanged from the opening frame, compare 163e8b84...andrew_dev identical 0/0, check-runs total_count 0, hasIssuesEnabled false. The change detector's diff listed the five commits already on the head (163e8b84 revert, 763795fa, 5fb318e5, 88b150a4, a93306ba) - all reported in the 2026-12-08 rev-2 ticks, so no E12 and no E11 observation. E15 not evaluated: no new version commit. Zero triggers, zero alerts, one tick line with proposed action none. | 2026-12-09 rev 3.1: owner reduced the watch to every 12 hours; hourly cadence and quiet hours retired. | 2026-12-15T03:26:29+08:00 rev-3 tick: E12 new version on andrew_dev, head f864fa0e -> b22324af (1 commit, 2026-12-14T08:59:09Z), compare ahead 1 / behind 0; checks total 0 state none; hasIssuesEnabled false; public/build present (299 paths + manifest.json); alert raised in 2026-12-15-alerts.md; hub push failed 404 and queued.",
   "duplicateSlot": {
     "at": "2026-12-09T11:07:21+08:00",
     "owner": "cron tick 2026-12-09T11:03:12-11:03:15 (+08) - raised E14 and delivered its line at 11:03:59",
@@ -167,17 +168,17 @@
   "retargetReason": "Owner instruction: the monitor now focuses on andrew_dev. irfan_dev was restored to 64c153fa on owner instruction after the revamp commits were copied to andrew_dev; decision record 00-brief/D9-watch-andrew-dev.md.",
   "deliveryBranch": {
     "name": "andrew_dev",
-    "head": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
-    "headShort": "f864fa0e",
-    "headDate": "2026-12-14T06:34:31Z",
-    "headSubject": "fix(admin): type-safe t() slots and English reference-field labels",
-    "previousHead": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
-    "previousHeadDate": "2026-12-08T09:22:31Z",
-    "commitsSincePrevious": 13,
+    "head": "b22324af38fd8989894a4776ba5a25c001f7745d",
+    "headShort": "b22324af",
+    "headDate": "2026-12-14T08:59:09Z",
+    "headSubject": "feat(admin): T4 next-step texts and the sign-in history read in English",
+    "previousHead": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "previousHeadDate": "2026-12-14T06:34:31Z",
+    "commitsSincePrevious": 1,
     "compareFromPrevious": {
-      "from": "163e8b84a0d141da4c0ff5a4655d4290b735f475",
+      "from": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
       "status": "ahead",
-      "ahead_by": 13,
+      "ahead_by": 1,
       "behind_by": 0
     },
     "protected": false,
@@ -201,9 +202,10 @@
     "60229ae12845013886bc34ac333ba06e0a38dd61",
     "1137052602a7e8a67bca8202da1c51364a81bc12",
     "2f825d06741da8a37fdc7fb644d892523b6680e8",
-    "f864fa0eb92a862576ed99e3cf7c635a787f8b6e"
+    "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "b22324af38fd8989894a4776ba5a25c001f7745d"
   ],
-  "seenAndrewDevShasNote": "Rev 3 opening frame 163e8b84 written by [Leader] on retarget - not an alert. Appended 2026-12-14T15:23:15+08:00: the 13 commits of the E12 version (d67a0dd1 .. f864fa0e, 2026-12-14T04:43:29Z-06:34:31Z). An item is reported once, on the tick that first sees it.",
+  "seenAndrewDevShasNote": "Rev 3 opening frame 163e8b84 written by [Leader] on retarget - not an alert. Appended 2026-12-14T15:23:15+08:00: 13 commits of the E12 version (d67a0dd1 .. f864fa0e). Appended 2026-12-15T03:26:29+08:00: the single commit of the E12 version b22324af (2026-12-14T08:59:09Z). An item is reported once, on the tick that first sees it.",
   "retiredBranches": {
     "irfan_dev": {
       "head": "64c153fadacfe6e0bb6de9cf4b606e2181cf2ac3",
@@ -328,5 +330,62 @@
     "proposedAction": "ack",
     "stateAdvanced": true,
     "note": "Head advanced on the descendant test (compare ahead 13 / behind 0), so the ledger was advanced with all 13 SHAs. E14 not applicable - no rewind. E15 not applicable - public/build carried on the head commit. No write to the repo of any kind."
+  },
+  "e12Tick20261215": {
+    "at": "2026-12-15T03:26:29+08:00",
+    "channel": "cron",
+    "triggerFired": "E12",
+    "detector": {
+      "jobId": "e191f5f1ed7a"
+    },
+    "surfacesEvaluated": [
+      "andrew_dev head",
+      "andrew_dev checks on head",
+      "andrew_dev build paths on the new version commit",
+      "repo/config:hasIssuesEnabled"
+    ],
+    "surfacesSkipped": [
+      "irfan_dev, PR #796 - retired surfaces"
+    ],
+    "head": "b22324af38fd8989894a4776ba5a25c001f7745d",
+    "previousHead": "f864fa0eb92a862576ed99e3cf7c635a787f8b6e",
+    "compare": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0
+    },
+    "commits": [
+      "b22324af feat(admin): T4 next-step texts and the sign-in history read in English"
+    ],
+    "commitsAuthoredBy": "andrewunijaya-ship-it (Git author name BattleStar Workforce)",
+    "commitWindowUtc": "2026-12-14T08:59:09Z .. 2026-12-14T08:59:09Z",
+    "checks": {
+      "total": 0,
+      "state": "none",
+      "failing": []
+    },
+    "buildPathsOnHead": 299,
+    "manifestPresent": true,
+    "hasIssuesEnabled": false,
+    "triggersNotFired": [
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E14",
+      "E15"
+    ],
+    "alertsRaised": 1,
+    "hubPush": {
+      "status": "failed",
+      "error": "HTTP 404 on POST /groups/echo-prime/messages (hub has no messages route)",
+      "queued": "projects/mylrmp/log/hub/pending-20261215-032629.json",
+      "retry": "next agent turn per team rules Dual-Write; cli log records hub_push: failed"
+    },
+    "alertFile": "projects/mylrmp/11-monitor/2026-12-15-alerts.md",
+    "inboundFile": "projects/mylrmp/11-monitor/2026-12-15-inbound.md",
+    "proposedAction": "ack",
+    "stateAdvanced": true,
+    "note": "Head advanced on the descendant test (compare ahead 1 / behind 0), so the ledger was advanced with b22324af. E14 not applicable - no rewind. E15 not applicable - public/build carried on the head commit. No write to the repo of any kind."
   }
 }
