@@ -17,7 +17,7 @@
 - **Tugasan ADMIN (T1–T7) selesai mengikut skop takrif tugasan** pada `andrew_dev` @ `b22324af`
   (14 Dis): menu dikumpulkan, nama diseragamkan, setiap skrin menyatakan tujuan/keadaan/langkah
   seterusnya, pautan «Langkah seterusnya» selepas kelulusan, gaya sebaris 98 → 0, skrin dan mesej
-  flash dwibahasa (BM/EN), 24 fail berubah (+980/−410, tidak mengira `public/build`), 217 kunci
+  flash dwibahasa (BM/EN), 24 fail berubah (+980/−410, tidak mengira `public/build`), 216 kunci
   baharu dalam `en.json`.
 - **Hari ini (15 Dis)** satu varian baharu dibina atas cabang sendiri — `andrew/admin-ui-mega`:
   mega menu «Semua menu» di bar atas, **stepper** susunan kerja di setiap skrin ADMIN, lencana
