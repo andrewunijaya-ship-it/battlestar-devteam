@@ -43,7 +43,7 @@ for m in mods:
     belum = sum(1 for s in subs if s["status"] not in ("aktif", "separa"))
     modul_rows.append({
         "id": m["key"], "modul": LABEL[m["key"]], "kod": m["code"], "nama": m["name"],
-        "fasa": f"Fasa {m['phase']}", "sistem": "e-Lesen LRMP" if m["elesen"] else "myLRMP",
+        "fasa": f"Fasa {m['phase']}", "sistem": "e-Lesen LRMP" if m["key"] in ("elesen", "eimport") else "myLRMP",
         "submodul": n, "aktif": aktif, "separa": separa, "belum": belum,
         "progress": round(aktif / n, 3) if n else 0,
     })
