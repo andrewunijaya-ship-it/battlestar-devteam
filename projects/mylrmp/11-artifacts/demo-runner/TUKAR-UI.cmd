@@ -22,12 +22,14 @@ if not defined GIT (
 echo   Git: %GIT%
 
 set "PILIH=%~1"
-if "%PILIH%"=="" set /p "PILIH=Pilih varian (a / b / c): "
+if "%PILIH%"=="" set /p "PILIH=Pilih varian (a / b / c / m): "
 if /i "%PILIH%"=="a" set "CABANG=andrew/admin-ui-a"
 if /i "%PILIH%"=="b" set "CABANG=andrew/admin-ui-b"
 if /i "%PILIH%"=="c" set "CABANG=andrew/admin-ui-c"
+if /i "%PILIH%"=="m" set "CABANG=andrew/admin-ui-mega"
+if /i "%PILIH%"=="mega" set "CABANG=andrew/admin-ui-mega"
 if "%CABANG%"=="" (
-  echo Pilihan tidak sah. Guna a, b atau c.
+  echo Pilihan tidak sah. Guna a, b, c atau m.
   pause
   exit /b 1
 )

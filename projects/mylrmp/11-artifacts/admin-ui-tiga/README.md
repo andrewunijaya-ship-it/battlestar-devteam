@@ -8,6 +8,7 @@ Open `index.html` in a browser (no server needed).
 | A — four task groups | `andrew/admin-ui-a` | 9 items | 4 (Pengguna dan akses, Tetapan sistem, Log audit, Data rujukan) |
 | B — four groups + Rekod (proposed) | `andrew/admin-ui-b` | 12 items | 5 |
 | C — six daily tasks + «Lagi (cari)» | `andrew/admin-ui-c` | 6 + 6 folded | 5 |
+| Mega + stepper | `andrew/admin-ui-mega` | 12 (B base) | 5 |
 
 Shared changes on every branch:
 - a numbered guide strip «Ikut urutan ini» at the top of the module page (5 steps, each a link to its screen);
@@ -18,7 +19,12 @@ Shared changes on every branch:
 
 Screenshots: `a|b|c-1440.png` and `a|b|c-390.png` (also `.webp` used by the page).
 
-Local demo: `C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c` switches the working copy to the branch and
+Mega + stepper (`andrew/admin-ui-mega`, from B): a «Menu» button in the top bar opens «Semua menu» — every module the
+account can open as a column (code + name, pages under the sidebar captions); `officerModuleCtx.panduan` feeds a
+numbered stepper above every ADMIN screen (done steps coloured, current step filled, hint in the title). The hint
+card on the module page is removed in this variant; the stepper replaces it. `screenshots m-1440 / m-390`.
+
+Local demo: `C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c|m` switches the working copy to the branch and
 opens `http://127.0.0.1:8000/pegawai/modul/admin`.
 
 Verification on each branch: `NavigasiTest|AdminAliranTest` 15 passed / 1 skipped / 333 assertions; `vue-tsc` 37
