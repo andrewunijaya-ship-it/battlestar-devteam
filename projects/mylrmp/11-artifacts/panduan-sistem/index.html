@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLRMP — 入门报告 / Laporan pengenalan</title>
+<style>
+  :root { --ink:#10192a; --ink2:#3d4a5f; --mut:#5b6b84; --line:#e2e6ee; --bg:#f6f7fb; --card:#fff; --navy:#12365c; --accent:#4f46e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15.5px/1.65 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans SC","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(90deg,#0b2447,#12365c 55%,#1e3a8a); color:#fff; padding:20px 26px; position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+  header h1 { margin:0; font-size:19px; font-weight:700; }
+  header .sub { opacity:.78; font-size:13px; }
+  .switch { margin-left:auto; display:flex; gap:6px; }
+  .switch button { font:inherit; font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:#fff; color:var(--navy); border-color:#fff; }
+  main { max-width:960px; margin:0 auto; padding:22px 22px 60px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 30px; box-shadow:0 1px 2px rgba(16,25,42,.04); }
+  article[hidden] { display:none; }
+  h1 { font-size:24px; margin:0 0 6px; color:var(--navy); }
+  h2 { font-size:19px; margin:30px 0 10px; padding-top:14px; border-top:1px solid var(--line); color:var(--navy); }
+  article > h2:first-of-type { border-top:0; padding-top:0; }
+  h3 { font-size:16.5px; margin:22px 0 8px; color:var(--ink); }
+  p { margin:8px 0; color:var(--ink2); }
+  strong { color:var(--ink); }
+  code { font:13.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; background:#eef1f8; border:1px solid #dde3ee; border-radius:4px; padding:1px 5px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f4fa; color:var(--ink); font-weight:600; }
+  td { color:var(--ink2); }
+  ul, ol { margin:8px 0 10px; padding-left:22px; color:var(--ink2); }
+  li { margin:3px 0; }
+  hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
+  .wrap { overflow-x:auto; }
+  @media (max-width:640px) { article { padding:18px 16px; } table { font-size:13px; } header h1 { font-size:16px; } }
+  @media print { header { position:static; } .switch { display:none; } article[hidden] { display:block; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MyLRMP — 新人入门报告 / Laporan pengenalan anggota baharu</h1>
+    <div class="sub">Andrew · 2026-12-15 · andrew_dev @ b22324af · 中文 + Bahasa Melayu</div>
+  </div>
+  <div class="switch" role="group" aria-label="语言 Language">
+    <button type="button" id="btn-zh" aria-pressed="true">中文</button>
+    <button type="button" id="btn-ms" aria-pressed="false">Bahasa Melayu</button>
+  </div>
+</header>
+<main>
+  <article id="art-zh" lang="zh"><h1>MyLRMP — 新人入门报告（中文）</h1>
+<p><strong>给 Andrew · 2026-12-15 · 依据：<code>andrew_dev</code> @ b22324af、SRS 数据、演示站实机</strong></p>
+<hr>
+<h2>0. 一页看懂</h2>
+<p><strong>MyLRMP</strong>（myLRMP = <em>Sistem Bersepadu Racun Makhluk Perosak</em>，农药综合系统）是马来西亚农业部（Jabatan Pertanian）用来管理「农药从申请到上市、再到执法」的系统。</p>
+<ul>
+<li><strong>三个门户</strong>：公众（<code>/</code>）、公司（<code>/industri</code>）、官员（<code>/pegawai</code>）。旧的 <code>/admin</code>、<code>/console</code> 已废弃，</li>
+</ul>
+<p>旧地址一律跳到官员门户的「Pentadbiran Sistem」。</p>
+<ul>
+<li><strong>体量</strong>：13 个菜单元模块（门户里），SRS 里 <strong>11 个模块、55 条流程、370 个步骤</strong>；<strong>5 条泳道</strong></li>
+</ul>
+<p>（谁来做：Syarikat / Pegawai / Pengurusan / Lembaga / Sistem）；<strong>73 张表单</strong>（其中 70 张已挂进流程）； <strong>43 个官员角色</strong>；模块之间的交接 <strong>119 处</strong>（67 处已打通）。</p>
+<ul>
+<li><strong>一条主干流程</strong>：公司提交农药登记申请 → 初筛 → 名称审核（KU 批准）→ Borang A → 技术评估 → 标签审核 →</li>
+</ul>
+<p>JKT 会议 → 董事会决定 → 缴费（通知后 48 小时）→ 批准，拿到证书 + 带二维码的标签。中间可发 <strong>kuiri （查询）</strong>，公司 5 个工作日内答复。状态机共 <strong>14 个状态</strong>（见 §3）。</p>
+<ul>
+<li><strong>原型进度</strong>：阶段 1 的模块（RACUN 登记、ADMIN、e-LAB、标签、数据技术）大体可用；阶段 2 部分可用。</li>
+</ul>
+<p>370 步里 <strong>109 步</strong>有真实页面或表单；DOA 还有 <strong>496 个</strong>待答问题（已决定 211 个）。</p>
+<ul>
+<li><strong>你的工作</strong>：ADMIN（Pentadbiran Sistem）模块的收尾（T1–T7），见 §6。</li>
+</ul>
+<hr>
+<h2>1. 谁在用：三个门户</h2>
+<table><thead><tr><th>门户</th><th>网址</th><th>谁</th><th>能做什么</th></tr></thead><tbody><tr><td>公众</td><td><code>/</code></td><td>任何人</td><td>查已登记农药（<code>/produk</code>）、Warta（<code>/warta</code>）、扫码核验（<code>/semak</code>）、BKRPB 目录、市价、e-Info 监测、计算器、投诉</td></tr><tr><td>公司</td><td><code>/industri</code></td><td>农药公司（Pendaftar 等）</td><td>新登记申请（初筛 → Borang A）、答复查询（kuiri）、看倒计时与期限、缴费/付款、自己的申请清单与状态</td></tr><tr><td>官员</td><td><code>/pegawai</code></td><td>DOA 官员（43 个角色）</td><td>菜单 = 13 个模块（见 §2）；首页「Tugasan Saya」是轮到你处理的事；右上角搜索、通知、Peta Aliran（流程图）…</td></tr></tbody></table>
+<p>&gt; 演示账号：登录页都有「<strong>Lihat Akaun Demo</strong>」按钮，点开是公司或官员样例账号，<strong>不需要也不要记密码</strong>。</p>
+<hr>
+<h2>2. 系统能做什么（13 个菜单模块 / 11 个 SRS 模块）</h2>
+<table><thead><tr><th>模块（门户代码）</th><th>一句话：做什么</th><th>阶段</th></tr></thead><tbody><tr><td><strong>RACUN</strong> — Pendaftaran Racun</td><td>农药产品登记：申请、初筛、名称、技术评估、标签、董事会、缴费、批准、证书</td><td>1</td></tr><tr><td><strong>RACUN</strong> — Label Produk</td><td>商品名审核、标签评估、换标签、加包装规格、BAJA 标签</td><td>1</td></tr><tr><td><strong>RACUN</strong> — Data Teknikal</td><td>技术数据评估：药效、毒理、保质期、包装、MRL、个案</td><td>1</td></tr><tr><td><strong>e-LAB</strong> — Makmal</td><td>实验室样品：登记、执法、PRM / 投诉</td><td>1</td></tr><tr><td><strong>ADMIN</strong> — Pentadbiran Sistem</td><td>用户、权限、系统设置、参考资料、审计日志（<strong>你的模块</strong>）</td><td>1</td></tr><tr><td><strong>e-IKLAN</strong> — Iklan Racun</td><td>农药广告：初步询问、申请、审批、撤销与暂停</td><td>2</td></tr><tr><td><strong>e-IMPORT</strong> — Import &amp; Eksport</td><td>进口许可、出口支持信、活性成分通知 —— <strong>在 e-Lesen LRMP 里办</strong>（本系统只做入口）</td><td>2</td></tr><tr><td><strong>e-LESEN</strong> — Pelesenan</td><td>在线考试、场次、题库 —— 执照/许可/场所也在 <strong>e-Lesen LRMP</strong></td><td>2</td></tr><tr><td><strong>i-MONITORING</strong> — Pemantauan</td><td>登记后监测：境外残留、中毒个案、容器回收、PRM 计划</td><td>2</td></tr><tr><td><strong>i-SURVEILLANCE</strong> — Penguatkuasaan</td><td>执法：情报、行动队伍、突击、调查、起诉</td><td>2</td></tr><tr><td><strong>BAJA</strong> — Pendaftaran Baja</td><td>化肥登记：新登记、重新登记、变更、撤销、特案（范围待 DOA 确认）</td><td>2</td></tr><tr><td><strong>i-SERVICES</strong> — Perkhidmatan</td><td>综合服务：目录、收费、投诉、资料库、公开查询</td><td>2</td></tr><tr><td><strong>MOBILE</strong> — 手机应用</td><td>一套手机 PWA：公众/农民、公司、外勤官员各看各的菜单</td><td>2</td></tr></tbody></table>
+<p>&gt; 说明：SRS 的「11 个模块」里，Label Produk 和 Data Teknikal 算在 RACUN 之下，e-IMPORT / e-LESEN 由 &gt; e-Lesen LRMP 承接；门户菜单为了好看把它们拆成 13 个入口。</p>
+<p><strong>每条流程都按「5 条泳道」写</strong>（谁来做，流程图用颜色区分）：</p>
+<ul>
+<li>🟢 <strong>Syarikat</strong> 公司 · 🔵 <strong>Pegawai</strong> 官员 · 🟣 <strong>Pengurusan</strong> 管理层（KU/主管） · 🔴 <strong>Lembaga</strong> 董事会 · ⚫ <strong>Sistem</strong> 系统</li>
+<li>在官员门户每屏顶部的 <strong>Peta Aliran</strong> 面板能看到该屏在流程里的位置，并标出「Anda di sini（你在这里）」。</li>
+</ul>
+<hr>
+<h2>3. 主干流程：农药登记（RACUN P1）</h2>
+<p>一句话：<strong>公司提交 → 官员审核名字 → 公司填 Borang A → 技术评估 → 标签评估 → 上会 → 董事会决定 → 缴费 → 批准。</strong></p>
+<p><strong>14 个状态（状态机，<code>ApplicationStage</code>）</strong></p>
+<table><thead><tr><th>顺序</th><th>状态</th><th>含义</th><th>谁</th></tr></thead><tbody><tr><td>1</td><td><code>draft</code></td><td>草稿（公司还没提交）</td><td>公司</td></tr><tr><td>2</td><td><code>submitted</code></td><td>已提交（Dihantar）</td><td>公司</td></tr><tr><td>3</td><td><code>name_review</code></td><td>商品名审核（Semakan Nama Dagangan）</td><td>官员（Pendaftar）</td></tr><tr><td>4</td><td><code>name_approval</code></td><td>商品名批准（KU 盖章）</td><td>Ketua Unit</td></tr><tr><td>5</td><td><code>name_revision</code></td><td>商品名退回修改</td><td>公司</td></tr><tr><td>6</td><td><code>tech_review</code></td><td>技术评估（四个技术单元）</td><td>技术官员</td></tr><tr><td>7</td><td><code>label_review</code></td><td>标签评估</td><td>标签组</td></tr><tr><td>8</td><td><code>jkt</code></td><td>JKT 会议（技术委员会）</td><td>会议</td></tr><tr><td>9</td><td><code>decision</code></td><td>董事会决定</td><td>Lembaga</td></tr><tr><td>10</td><td><code>registration_fee</code></td><td>缴登记费（通知起 48 小时）</td><td>公司</td></tr><tr><td>11</td><td><code>approved</code></td><td>已批准 → 生成电子证书 + 带 QR 的最终标签</td><td>系统</td></tr><tr><td>–</td><td><code>needs_revision</code></td><td><strong>等公司答复</strong>（收到 kuiri，5 个工作日内）</td><td>公司</td></tr><tr><td>–</td><td><code>rejected</code></td><td>被拒</td><td>官员/董事会</td></tr><tr><td>–</td><td><code>cancelled</code></td><td>撤销</td><td>公司/官员</td></tr></tbody></table>
+<p><strong>几个你会常遇到的词</strong></p>
+<ul>
+<li><strong>Kuiri（查询）</strong>：官员对某个章节的疑问，必须写理由、绑定到具体章节；公司看到 5 个工作日的倒计时（跳过周末），</li>
+</ul>
+<p>在 Borang A 的同一章节就地作答 → 申请回到技术/标签评估。</p>
+<ul>
+<li><strong>Borang A</strong>：正式登记申请表（公司端填），官方表单措辞保留马来文。</li>
+<li><strong>JKT（Jawatankuasa Teknikal）</strong>：技术委员会会议；<strong>Lembaga</strong>＝董事会，做最终决定。</li>
+<li><strong>缴费</strong>：批准通知后 48 小时内付登记费，逾期申请作废（K-805）。</li>
+<li><strong>审批节奏</strong>：商业部分两天、技术评估看数据、每个动作都会写进 Log Audit（审计）。</li>
+</ul>
+<p><strong>其它流程长什么样（每条都在「Peta Aliran / 流程手册」里逐步可看）</strong></p>
+<ul>
+<li><strong>e-IKLAN 广告</strong>：初步询问（5 个工作日答复）→ Borang A → JIRP 技术评估 → 委员会/JIRP → 董事会 → 发证 → 撤销/暂停。</li>
+<li><strong>e-LAB</strong>：样品登记 → 分配 → 分析结果 → 报告；分「登记」「执法」「PRM/投诉」三类。</li>
+<li><strong>i-SURVEILLANCE 执法</strong>：情报/投诉 → 立案 → 行动队伍（现场同填一屏）→ 突击/查扣 → 样品 → 调查 → 起诉。</li>
+<li><strong>i-MONITORING</strong>：境外残留/MRL → 个案 → PRM（残留监测计划）→ 容器回收 → 处方类监测。</li>
+<li><strong>BAJA 化肥</strong>：新登记、重新登记、变更、撤销、特案（流程与 RACUN 同构但更短）。</li>
+<li><strong>ADMIN（你的模块）</strong>：09-01 用户管理 · 09-02 权限 · 09-03 参考资料 · 09-04 通知模板（<strong>未建</strong>）·</li>
+</ul>
+<p>09-05 流程时长/SLA（部分）· 09-06 备份官员与任务重分配 · 09-07 审计日志 · 09-08 费率（<strong>未建</strong>）。</p>
+<hr>
+<h2>4. 现在做到哪（截至 2026-12-15）</h2>
+<p><strong>已经能演示/可用</strong></p>
+<ul>
+<li>公司端：初筛 → 提交 → 收 kuiri → 看期限 → Borang A 作答 → 付款清单。</li>
+<li>官员端：Tugasan Saya 收件箱（按阶段列），审核名字（Kuiri/Lulus/KU 批准），技术评估样本，标签、决策、</li>
+</ul>
+<p>已批准记录（带证书号 <code>LRMP.R/10002</code> 与标签/证书下载），Log Audit，ADMIN 全套屏。</p>
+<ul>
+<li>登录演示、双语文（BM｜EN 切换，界面上几乎全部覆盖；ADMIN 已做完 T7 双语）。</li>
+</ul>
+<p><strong>还没做 / 等别人</strong></p>
+<table><thead><tr><th>事项</th><th>状态</th></tr></thead><tbody><tr><td>T6 三个配置屏（09-04 通知模板、09-05 流程时长屏、09-08 费率屏）</td><td>⏳ 等 Syafiq 的数据模型（12-20 前），目标 12-31</td></tr><tr><td>DOA 未答问题</td><td>496 题「terbuka」；你的 T4/T5 用「最简方案」先做，并标注 <code>[?] menunggu S-xxx</code></td></tr><tr><td>e-LESEN / e-IMPORT</td><td>在 e-Lesen LRMP（JKT 已定方案）只做入口链接</td></tr><tr><td>付款</td><td>FPX / iGFMAS 目前是模拟；MyDigital ID 未接</td></tr><tr><td>原型中无页面的步骤</td><td>370 步中约 261 步只有文字流程（部分有草稿屏）</td></tr></tbody></table>
+<p><strong>你的 ADMIN 任务（T1–T7）现状（详见 02-design/admin/cross-check-andrew.md）</strong></p>
+<table><thead><tr><th>任务</th><th>状态</th></tr></thead><tbody><tr><td>T1 菜单重组（B1 方案已上）</td><td>基本完成；「Alat projek 只给 Super Admin」还缺权限过滤</td></tr><tr><td>T2 统一命名（Log Audit/Pengguna/Hak Akses…）</td><td>完成</td></tr><tr><td>T3 每屏第一眼（目的/状态/下一步）</td><td>8 屏完成；模块首页缺「待处理 Permohonan Pentadbiran」区块</td></tr><tr><td>T4 批准后「Langkah seterusnya」链接</td><td>完成；「做完改动后标申请完成」未做；2 条标题没走 <code>__()</code></td></tr><tr><td>T5 状态与确认</td><td>空状态/确认齐全；(i) 帮助句未做；参考值用「Padam」不是「Sorok」</td></tr><tr><td>T6 配置屏</td><td>等 Syafiq</td></tr><tr><td>T7 代码整理（内联样式 0、<code>t()</code>、<code>__()</code>）</td><td>完成（<code>Users/Show.vue</code> 两处小尾巴）</td></tr></tbody></table>
+<p><strong>额外的 4 个菜单变体分支（供你挑）</strong>：<code>andrew/admin-ui-a</code>（9 项 4 组）、<code>-b</code>（12 项 5 组，推荐）、 <code>-c</code>（6 项 + Lagi）、<code>-mega</code>（顶栏大菜单 + stepper，带流程色/步骤编号徽章）。切换： <code>C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c|m</code>。</p>
+<hr>
+<h2>5. 30 分钟上手</h2>
+<ol>
+<li><strong>开演示站</strong>（本机）：<code>cd C:\Users\Admin\work\mylrmp2</code> → <code>php artisan serve</code> → http://127.0.0.1:8000</li>
+<li><strong>看真实流程</strong>（脚本自动走 23 步，按 <code>E</code> 看中文讲解）：</li>
+</ol>
+<p><code>C:\Users\Admin\work\lrmp-demo-runner\MULA-DEMO-CINA.cmd</code></p>
+<ol>
+<li><strong>看流程图</strong>：官员门户右上角 <strong>Peta Aliran</strong>（可切到「Semua modul」看全系统 11 模块交接）；</li>
+</ol>
+<p>或打开对比页 artifact / <code>11-artifacts/panduan-aliran/index.html</code></p>
+<ol>
+<li><strong>读两份东西</strong>：<code>CLAUDE.md</code>（规矩：怎么改代码、双语、每屏要求）；<code>docs/pembangun/</code>（尤其第 3 章界面、第 7 章</li>
+</ol>
+<p>已否决选项）</p>
+<ol>
+<li><strong>看数据源</strong>（流程/表单/问题都在这，别去翻 PDF）：</li>
+</ol>
+<p><code>resources/data/srs-proses.json</code>、<code>srs-borang.json</code>、<code>docs/data/srs-v2/soalan.json</code>、<code>config/mylrmp-peta.php</code></p>
+<ol>
+<li><strong>你的模块先点这几处</strong>：<code>/pegawai/modul/admin</code> → 用户 → 权限 → 系统设置 → 参考资料 → 日志审计</li>
+</ol>
+<hr>
+<h2>6. 术语表</h2>
+<table><thead><tr><th>词</th><th>意思</th></tr></thead><tbody><tr><td>SRS</td><td>需求规格（Software Requirement Specification）—— 系统的「法律条文」</td></tr><tr><td>Fasa 1 / 2</td><td>第 1 阶段（RACUN 登记主线 + ADMIN 等）/ 第 2 阶段（广告、监测、执法、化肥…）</td></tr><tr><td>Lorong（泳道）</td><td>流程里「谁来做」：Syarikat / Pegawai / Pengurusan / Lembaga / Sistem</td></tr><tr><td>Pelaku</td><td>具体执行者（例：Pentadbir Bisnes、Penilai Teknikal）</td></tr><tr><td>Peranan（角色）</td><td>门户账号的角色，共 43 个（OfficerRoles）</td></tr><tr><td>Borang A</td><td>登记申请正式表（公司填）</td></tr><tr><td>Kuiri</td><td>官员就某章节发的查询；公司 5 个工作日内答</td></tr><tr><td>JKT / Lembaga</td><td>技术委员会 / 董事会（审批层级）</td></tr><tr><td>KU</td><td>Ketua Unit（单位主管）</td></tr><tr><td>K-xxx / S-xxx</td><td>已定决策编号 / 待答问题编号（<code>keputusan.json</code> / <code>soalan.json</code>）</td></tr><tr><td>e-Lesen LRMP</td><td>另一个系统：执照、进口许可在里面办，本系统只链过去</td></tr><tr><td>Tugasan Saya</td><td>官员首页的「轮到你处理」清单</td></tr></tbody></table>
+<hr>
+<h2>7. 需要谁</h2>
+<ul>
+<li><strong>Irfan</strong>：业务规则、审批谁做（S-069、S-071 等）、要求澄清</li>
+<li><strong>Syafiq</strong>：T6 的数据模型与接口（流程时长、费率、通知模板）</li>
+<li><strong>DOA</strong>：496 个待答问题；任何新业务问题进 <code>docs/data/srs-v2/soalan.json</code>，不要直接问同事</li>
+</ul></article>
+  <article id="art-ms" lang="ms" hidden><h1>MyLRMP — Laporan Pengenalan untuk Anggota Baharu (Bahasa Melayu)</h1>
+<p><strong>Kepada Andrew · 15 Disember 2026 · Asas: <code>andrew_dev</code> @ b22324af, data SRS, demo tempatan</strong></p>
+<hr>
+<h2>0. Ringkasan satu halaman</h2>
+<p><strong>MyLRMP</strong> (<em>Sistem Bersepadu Racun Makhluk Perosak</em>) ialah sistem Jabatan Pertanian untuk mengurus racun makhluk perosak — daripada permohonan pendaftaran produk, penilaian dan kelulusan, sehinggalah pemantauan dan penguatkuasaan.</p>
+<ul>
+<li><strong>Tiga portal</strong>: awam (<code>/</code>), syarikat (<code>/industri</code>), pegawai (<code>/pegawai</code>). <code>/admin</code> dan <code>/console</code> sudah</li>
+</ul>
+<p>dibersarakan — kedua-duanya hanya mencantumkan pengguna ke «Pentadbiran Sistem» dalam portal pegawai.</p>
+<ul>
+<li><strong>Skop</strong>: 13 sub-modul dalam menu portal; SRS menyimpan <strong>11 modul, 55 proses, 370 langkah</strong>; <strong>5 lorong</strong></li>
+</ul>
+<p>(siapa buat: Syarikat / Pegawai / Pengurusan / Lembaga / Sistem); <strong>73 borang</strong> (70 sudah diletakkan dalam proses); <strong>43 peranan pegawai</strong>; <strong>119 serahan kerja</strong> antara modul (67 sudah bersambung).</p>
+<ul>
+<li><strong>Aliran utama</strong>: syarikat hantar permohonan → saringan → semakan nama (diluluskan KU) → Borang A → penilaian</li>
+</ul>
+<p>teknikal → penilaian label → mesyuarat JKT → keputusan Lembaga → bayar fi (48 jam selepas notis) → diluluskan, sijil + label berkod QR. Sepanjang jalan ada <strong>kuiri</strong> (syarikat jawab dalam 5 hari bekerja). Mesin keadaan ada <strong>14 status</strong> (lihat §3).</p>
+<ul>
+<li><strong>Keadaan prototaip</strong>: modul Fasa 1 (RACUN, ADMIN, e-LAB, label, data teknikal) hampir lengkap; Fasa 2 sebahagian.</li>
+</ul>
+<p>Daripada 370 langkah, <strong>109</strong> ada skrin atau borang; DOA masih ada <strong>496 soalan terbuka</strong> (211 sudah diputuskan).</p>
+<ul>
+<li><strong>Kerja anda</strong>: kemaskan modul ADMIN (Pentadbiran Sistem) — T1–T7, lihat §6.</li>
+</ul>
+<hr>
+<h2>1. Siapa yang menggunakan: tiga portal</h2>
+<table><thead><tr><th>Portal</th><th>Alamat</th><th>Siapa</th><th>Apa yang boleh dibuat</th></tr></thead><tbody><tr><td>Awam</td><td><code>/</code></td><td>Semua orang</td><td>Cari racun berdaftar (<code>/produk</code>), Warta (<code>/warta</code>), semakan QR (<code>/semak</code>), direktori BKRPB, harga pasaran, e-Info pemantauan, kalkulator, aduan</td></tr><tr><td>Syarikat</td><td><code>/industri</code></td><td>Syarikat racun</td><td>Permohonan baharu (saringan → Borang A), jawab kuiri, lihat tarikh akhir, bayaran, senarai permohonan sendiri</td></tr><tr><td>Pegawai</td><td><code>/pegawai</code></td><td>Pegawai DOA (43 peranan)</td><td>Menu = 13 modul (§2); «Tugasan Saya» di papan pemuka = kerja yang tiba giliran; carian, notifikasi, Peta Aliran …</td></tr></tbody></table>
+<p>&gt; Akaun demo: setiap halaman log masuk ada butang «<strong>Lihat Akaun Demo</strong>» (akaun contoh syarikat dan pegawai). &gt; Jangan salin atau taip kata laluan — butang itu memadai.</p>
+<hr>
+<h2>2. Apa yang sistem boleh buat (13 sub-modul menu / 11 modul SRS)</h2>
+<table><thead><tr><th>Modul (kod portal)</th><th>Satu ayat: buat apa</th><th>Fasa</th></tr></thead><tbody><tr><td><strong>RACUN</strong> — Pendaftaran Racun</td><td>Pendaftaran produk racun: permohonan, saringan, nama, penilaian teknikal, label, Lembaga, fi, kelulusan, sijil</td><td>1</td></tr><tr><td><strong>RACUN</strong> — Label Produk</td><td>Semakan nama dagangan, penilaian label, tukar label, tambah saiz pek, label BAJA</td><td>1</td></tr><tr><td><strong>RACUN</strong> — Data Teknikal</td><td>Penilaian data: efikasi, toksikologi, jangka hayat, pembungkusan, MRL, kes</td><td>1</td></tr><tr><td><strong>e-LAB</strong> — Makmal</td><td>Sampel makmal: pendaftaran, penguatkuasaan, PRM / aduan</td><td>1</td></tr><tr><td><strong>ADMIN</strong> — Pentadbiran Sistem</td><td>Pengguna, hak akses, tetapan sistem, data rujukan, log audit (<strong>modul anda</strong>)</td><td>1</td></tr><tr><td><strong>e-IKLAN</strong> — Iklan Racun</td><td>Iklan racun: pertanyaan awal, permohonan, kelulusan, pembatalan dan penggantungan</td><td>2</td></tr><tr><td><strong>e-IMPORT</strong> — Import &amp; Eksport</td><td>Permit import, surat sokongan eksport, notifikasi perawis — <strong>diurus dalam e-Lesen LRMP</strong> (sistem ini hanya pintu)</td><td>2</td></tr><tr><td><strong>e-LESEN</strong> — Pelesenan</td><td>Peperiksaan dalam talian, sesi, bank soalan — lesen/permit/premis juga dalam <strong>e-Lesen LRMP</strong></td><td>2</td></tr><tr><td><strong>i-MONITORING</strong> — Pemantauan</td><td>Pemantauan pasca pendaftaran: residu luar negara, kes keracunan, kitar semula bekas, program PRM</td><td>2</td></tr><tr><td><strong>i-SURVEILLANCE</strong> — Penguatkuasaan</td><td>Risikan, pasukan operasi, serbuan, siasatan, pendakwaan</td><td>2</td></tr><tr><td><strong>BAJA</strong> — Pendaftaran Baja</td><td>Baja: pendaftaran baharu, pendaftaran semula, variasi, pembatalan, kes khas (skop belum disahkan DOA)</td><td>2</td></tr><tr><td><strong>i-SERVICES</strong> — Perkhidmatan</td><td>Direktori, bayaran, aduan, repositori, carian awam</td><td>2</td></tr><tr><td><strong>MOBILE</strong> — Aplikasi Mudah Alih</td><td>Satu aplikasi telefon (PWA): orang awam/petani, syarikat, pegawai lapangan — menu ikut pengguna</td><td>2</td></tr></tbody></table>
+<p>&gt; Nota: «11 modul» SRS mengira Label Produk dan Data Teknikal di bawah RACUN, manakala e-IMPORT dan e-LESEN &gt; dipegang oleh e-Lesen LRMP; menu portal memecahkannya kepada 13 pintu masuk supaya senang dicari.</p>
+<p><strong>Setiap proses ditulis atas 5 lorong</strong> (siapa buat; warna pada peta aliran):</p>
+<ul>
+<li>🟢 <strong>Syarikat</strong> · 🔵 <strong>Pegawai</strong> · 🟣 <strong>Pengurusan</strong> (KU / ketua) · 🔴 <strong>Lembaga</strong> · ⚫ <strong>Sistem</strong></li>
+<li>Panel <strong>Peta Aliran</strong> di kepala setiap skrin portal pegawai menunjukkan kedudukan skrin itu dalam proses dan</li>
+</ul>
+<p>menanda «Anda di sini».</p>
+<hr>
+<h2>3. Aliran utama: pendaftaran racun (RACUN P1)</h2>
+<p>Ringkasnya: <strong>syarikat hantar → pegawai semak nama → syarikat isi Borang A → penilaian teknikal → penilaian label → mesyuarat → keputusan Lembaga → bayar fi → diluluskan.</strong></p>
+<p><strong>14 status (<code>ApplicationStage</code>)</strong></p>
+<table><thead><tr><th>Bil</th><th>Status</th><th>Maksud</th><th>Siapa</th></tr></thead><tbody><tr><td>1</td><td><code>draft</code></td><td>Draf (belum dihantar)</td><td>Syarikat</td></tr><tr><td>2</td><td><code>submitted</code></td><td>Dihantar</td><td>Syarikat</td></tr><tr><td>3</td><td><code>name_review</code></td><td>Semakan Nama Dagangan</td><td>Pegawai (Pendaftar)</td></tr><tr><td>4</td><td><code>name_approval</code></td><td>Kelulusan Nama Dagangan (KU)</td><td>Ketua Unit</td></tr><tr><td>5</td><td><code>name_revision</code></td><td>Nama dipinda semula</td><td>Syarikat</td></tr><tr><td>6</td><td><code>tech_review</code></td><td>Penilaian Teknikal (empat unit teknikal)</td><td>Pegawai teknikal</td></tr><tr><td>7</td><td><code>label_review</code></td><td>Penilaian Label</td><td>Unit Label</td></tr><tr><td>8</td><td><code>jkt</code></td><td>Mesyuarat JKT (Jawatankuasa Teknikal)</td><td>Mesyuarat</td></tr><tr><td>9</td><td><code>decision</code></td><td>Keputusan Lembaga</td><td>Lembaga</td></tr><tr><td>10</td><td><code>registration_fee</code></td><td>Bayar Fi Pendaftaran (48 jam selepas notis)</td><td>Syarikat</td></tr><tr><td>11</td><td><code>approved</code></td><td>Diluluskan → sijil elektronik + label akhir berkod QR</td><td>Sistem</td></tr><tr><td>–</td><td><code>needs_revision</code></td><td><strong>Menunggu jawapan syarikat</strong> (kuiri; 5 hari bekerja)</td><td>Syarikat</td></tr><tr><td>–</td><td><code>rejected</code></td><td>Ditolak</td><td>Pegawai / Lembaga</td></tr><tr><td>–</td><td><code>cancelled</code></td><td>Dibatalkan</td><td>Syarikat / pegawai</td></tr></tbody></table>
+<p><strong>Istilah yang selalu muncul</strong></p>
+<ul>
+<li><strong>Kuiri</strong>: pertanyaan pegawai tentang satu bab; sebab wajib, terikat pada bab berkenaan. Syarikat melihat</li>
+</ul>
+<p>kiraan detik 5 hari bekerja (hujung minggu tidak dikira) dan menjawab di bab yang sama dalam Borang A → permohonan kembali ke penilaian teknikal/label.</p>
+<ul>
+<li><strong>Borang A</strong>: borang pendaftaran rasmi (diisi syarikat); perkataan rasmi DOA kekal dalam Bahasa Melayu.</li>
+<li><strong>JKT</strong>: Jawatankuasa Teknikal; <strong>Lembaga</strong> membuat keputusan akhir.</li>
+<li><strong>Fi</strong>: bayar dalam 48 jam selepas notis kelulusan (K-805); lewat, permohonan terbatal.</li>
+<li>Setiap tindakan dicatat dalam <strong>Log Audit</strong>.</li>
+</ul>
+<p><strong>Aliran lain dalam satu ayat</strong></p>
+<ul>
+<li><strong>e-IKLAN</strong>: pertanyaan awal (jawab 5 hari bekerja) → Borang A → penilaian JIRP → jawatankuasa → Lembaga → sijil →</li>
+</ul>
+<p>pembatalan/penggantungan.</p>
+<ul>
+<li><strong>e-LAB</strong>: sampel didaftar → diagih → keputusan analisis → laporan; tiga jenis: pendaftaran, penguatkuasaan, PRM/aduan.</li>
+<li><strong>i-SURVEILLANCE</strong>: risikan/aduan → kes → pasukan operasi (satu skrin untuk semua ahli) → serbuan/rampasan → sampel →</li>
+</ul>
+<p>siasatan → pendakwaan.</p>
+<ul>
+<li><strong>i-MONITORING</strong>: residu/MRL luar negara → kes → PRM → kitar semula bekas → pemantauan.</li>
+<li><strong>BAJA</strong>: pendaftaran baharu, semula, variasi, pembatalan, kes khas (struktur seperti RACUN tetapi lebih pendek).</li>
+<li><strong>ADMIN (modul anda)</strong>: 09-01 pengguna · 09-02 hak akses · 09-03 data rujukan · 09-04 templat notifikasi (<strong>belum</strong>) ·</li>
+</ul>
+<p>09-05 tempoh proses/SLA (separa) · 09-06 backup officer &amp; agihan semula · 09-07 log audit · 09-08 kadar fi (<strong>belum</strong>).</p>
+<hr>
+<h2>4. Keadaan sekarang (setakat 15 Disember 2026)</h2>
+<p><strong>Sudah boleh didemokan / digunakan</strong></p>
+<ul>
+<li>Portal syarikat: saringan → hantar → terima kuiri → lihat tarikh akhir → jawab Borang A → senarai bayaran.</li>
+<li>Portal pegawai: «Tugasan Saya» (senarai ikut peringkat), semakan nama (Kuiri/Lulus/KU lulus), sampel penilaian</li>
+</ul>
+<p>teknikal, label, keputusan, rekod diluluskan (no. sijil <code>LRMP.R/10002</code>, muat turun label/sijil), Log Audit, semua skrin ADMIN.</p>
+<ul>
+<li>Demo log masuk; dwibahasa (BM｜EN, hampir penuh; ADMIN siap T7).</li>
+</ul>
+<p><strong>Belum / menunggu orang lain</strong></p>
+<table><thead><tr><th>Perkara</th><th>Keadaan</th></tr></thead><tbody><tr><td>Tiga skrin konfigurasi T6 (09-04 templat notifikasi, 09-05 tempoh proses, 09-08 kadar fi)</td><td>⏳ menunggu model data Syafiq (sebelum 20 Dis); sasaran 31 Dis</td></tr><tr><td>Soalan DOA</td><td>496 «terbuka»; T4/T5 dibina dengan cara paling ringkas dan ditanda <code>[?] menunggu S-xxx</code></td></tr><tr><td>e-LESEN / e-IMPORT</td><td>Dalam e-Lesen LRMP (keputusan JKT) — sistem ini hanya pautan</td></tr><tr><td>Bayaran</td><td>FPX / iGFMAS masih simulasi; MyDigital ID belum bersambung</td></tr><tr><td>Langkah tanpa skrin</td><td>370 langkah; kira-kira 261 hanya teks proses (sebahagian ada skrin draf)</td></tr></tbody></table>
+<p><strong>Status tugasan ADMIN anda (T1–T7; butiran penuh: 02-design/admin/cross-check-andrew.md)</strong></p>
+<table><thead><tr><th>Tugasan</th><th>Status</th></tr></thead><tbody><tr><td>T1 susun semula menu (pilihan B1 sudah masuk)</td><td>hampir siap; «Alat projek untuk Super Admin sahaja» belum ada tapisan peranan</td></tr><tr><td>T2 satu nama satu perkara (Log Audit/Pengguna/Hak Akses…)</td><td>siap</td></tr><tr><td>T3 pandangan pertama setiap skrin</td><td>8 skrin siap; halaman modul belum ada blok «Permohonan Pentadbiran menunggu»</td></tr><tr><td>T4 «Langkah seterusnya» selepas lulus</td><td>siap; «tandakan selesai selepas perubahan» belum; 2 tajuk belum melalui <code>__()</code></td></tr><tr><td>T5 keadaan &amp; pengesahan</td><td>keadaan kosong/pengesahan siap; teks bantuan (i) belum; nilai rujukan «Padam» bukan «Sorok»</td></tr><tr><td>T6 skrin konfigurasi</td><td>menunggu Syafiq</td></tr><tr><td>T7 kemas kod (gaya sebaris 0, <code>t()</code>, <code>__()</code>)</td><td>siap (dua teks kecil dalam <code>Users/Show.vue</code>)</td></tr></tbody></table>
+<p><strong>Empat cabang variasi menu (untuk anda pilih)</strong>: <code>andrew/admin-ui-a</code> (9 item, 4 kumpulan), <code>-b</code> (12 item, 5 kumpulan, cadangan), <code>-c</code> (6 item + Lagi), <code>-mega</code> (mega menu di bar atas + stepper, lencana warna lorong dan nombor langkah). Tukar: <code>C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c|m</code>.</p>
+<hr>
+<h2>5. Mula dalam 30 minit</h2>
+<ol>
+<li><strong>Hidupkan demo</strong> (tempatan): <code>cd C:\Users\Admin\work\mylrmp2</code> → <code>php artisan serve</code> → http://127.0.0.1:8000</li>
+<li><strong>Tengok aliran sebenar</strong> (skrip 23 langkah; tekan <code>E</code> untuk penerangan Cina):</li>
+</ol>
+<p><code>C:\Users\Admin\work\lrmp-demo-runner\MULA-DEMO-CINA.cmd</code> (atau <code>MULA-DEMO.cmd</code> untuk BM/EN)</p>
+<ol>
+<li><strong>Tengok peta aliran</strong>: butang <strong>Peta Aliran</strong> di penjuru kanan portal pegawai (tukar ke «Semua modul» untuk</li>
+</ol>
+<p>11 modul dan serahan kerjanya); atau <code>11-artifacts/panduan-aliran/index.html</code></p>
+<ol>
+<li><strong>Baca dua perkara</strong>: <code>CLAUDE.md</code> (peraturan: cara ubah kod, dwibahasa, «Every screen»); <code>docs/pembangun/</code></li>
+</ol>
+<p>(bab 3 antara muka, bab 7 keputusan yang sudah ditolak)</p>
+<ol>
+<li><strong>Sumber data</strong> (proses, borang, soalan semuanya di sini — jangan buka PDF semula):</li>
+</ol>
+<p><code>resources/data/srs-proses.json</code>, <code>srs-borang.json</code>, <code>docs/data/srs-v2/soalan.json</code>, <code>config/mylrmp-peta.php</code></p>
+<ol>
+<li><strong>Enam skrin modul anda</strong>: <code>/pegawai/modul/admin</code> → Pengguna → Hak Akses → Tetapan Sistem → Data Rujukan → Log Audit</li>
+</ol>
+<hr>
+<h2>6. Glosari</h2>
+<table><thead><tr><th>Istilah</th><th>Maksud</th></tr></thead><tbody><tr><td>SRS</td><td>Spesifikasi keperluan sistem — «undang-undang» sistem</td></tr><tr><td>Fasa 1 / 2</td><td>Fasa 1 (RACUN + ADMIN dan lain-lain) / Fasa 2 (iklan, pemantauan, penguatkuasaan, baja…)</td></tr><tr><td>Lorong</td><td>Siapa yang membuat langkah: Syarikat / Pegawai / Pengurusan / Lembaga / Sistem</td></tr><tr><td>Pelaku</td><td>Pelaku khusus (cth. Pentadbir Bisnes, Penilai Teknikal)</td></tr><tr><td>Peranan</td><td>Peranan akaun portal, 43 semuanya (<code>OfficerRoles</code>)</td></tr><tr><td>Borang A</td><td>Borang rasmi permohonan pendaftaran (diisi syarikat)</td></tr><tr><td>Kuiri</td><td>Pertanyaan pegawai pada satu bab; syarikat jawab dalam 5 hari bekerja</td></tr><tr><td>JKT / Lembaga</td><td>Jawatankuasa Teknikal / Lembaga (peringkat kelulusan)</td></tr><tr><td>KU</td><td>Ketua Unit</td></tr><tr><td>K-xxx / S-xxx</td><td>Nombor keputusan / soalan terbuka (<code>keputusan.json</code> / <code>soalan.json</code>)</td></tr><tr><td>e-Lesen LRMP</td><td>Sistem lain: lesen dan permit import diurus di sana; sistem ini hanya berpaut</td></tr><tr><td>Tugasan Saya</td><td>Senarai «tiba giliran anda» di papan pemuka pegawai</td></tr></tbody></table>
+<hr>
+<h2>7. Kepada siapa</h2>
+<ul>
+<li><strong>Irfan</strong>: peraturan perniagaan, siapa meluluskan (S-069, S-071 dll.), penjelasan tugasan</li>
+<li><strong>Syafiq</strong>: model data dan antara muka T6 (tempoh proses, kadar fi, templat notifikasi)</li>
+<li><strong>DOA</strong>: 496 soalan terbuka; soalan perniagaan baharu masuk ke <code>docs/data/srs-v2/soalan.json</code>, bukan ditanya kepada rakan sekerja</li>
+</ul></article>
+</main>
+<script>
+  const bz = document.getElementById('btn-zh'), bm = document.getElementById('btn-ms');
+  const az = document.getElementById('art-zh'), am = document.getElementById('art-ms');
+  const pilih = (zh) => {
+    az.hidden = !zh; am.hidden = zh;
+    bz.setAttribute('aria-pressed', zh ? 'true' : 'false');
+    bm.setAttribute('aria-pressed', zh ? 'false' : 'true');
+    document.documentElement.lang = zh ? 'zh' : 'ms';
+  };
+  bz.addEventListener('click', () => pilih(true));
+  bm.addEventListener('click', () => pilih(false));
+</script>
+</body>
+</html>

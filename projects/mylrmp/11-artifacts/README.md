@@ -13,6 +13,7 @@ Self-contained HTML artifacts and change records for the MyLRMP project. Every f
 | `panduan-aliran/` | Flow handbook built from the SRS data (11 modules, 55 processes, 370 steps, 86 actors) |
 | `panduan-aliran-interaktif/` | Interactive single-file flow guide (module / process / actor walk, step links) |
 | `aliran-peranan-board/` | Board data: 14 role lanes, 98 boxes, 219 items |
+| `panduan-sistem/` | Onboarding report for a newcomer: what MyLRMP does, the main flow, prototype status, ADMIN brief — 中文 + Bahasa Melayu toggle |
 | `status-report-2026-12-14-v0.1.md` | Status report issued 2026-12-14 |
 
 Task branches on GitHub (`developer-unijaya/mylrmp2`): `andrew/admin-ui-a`, `andrew/admin-ui-b`,
