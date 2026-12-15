@@ -1,0 +1,302 @@
+{
+  "a": {
+    "branch": "andrew/admin-ui-a",
+    "items": [
+      {
+        "label": "Ringkasan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengguna",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Hak Akses",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Permohonan Pentadbiran",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Tetapan Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Integrasi Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengumuman",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Log Audit",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Data Rujukan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Zon Penguatkuasaan",
+        "badge": false,
+        "peta": null
+      }
+    ],
+    "kumpulan": [
+      "PENGGUNA DAN AKSES",
+      "TETAPAN SISTEM",
+      "LOG AUDIT",
+      "DATA RUJUKAN"
+    ],
+    "jumlah": 10,
+    "kumpulanBil": 4
+  },
+  "b": {
+    "branch": "andrew/admin-ui-b",
+    "items": [
+      {
+        "label": "Ringkasan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengguna",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Hak Akses",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Permohonan Pentadbiran",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Tetapan Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Integrasi Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengumuman",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Log Audit",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Data Rujukan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Zon Penguatkuasaan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Syarikat",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Produk",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Laporan",
+        "badge": false,
+        "peta": null
+      }
+    ],
+    "kumpulan": [
+      "PENGGUNA DAN AKSES",
+      "TETAPAN SISTEM",
+      "LOG AUDIT",
+      "DATA RUJUKAN",
+      "REKOD"
+    ],
+    "jumlah": 13,
+    "kumpulanBil": 5
+  },
+  "c": {
+    "branch": "andrew/admin-ui-c",
+    "items": [
+      {
+        "label": "Ringkasan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengguna",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Hak Akses",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Permohonan Pentadbiran",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Tetapan Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Log Audit",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Data Rujukan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Zon Penguatkuasaan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Syarikat",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Produk",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Laporan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Integrasi Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengumuman",
+        "badge": false,
+        "peta": null
+      }
+    ],
+    "kumpulan": [
+      "PENGGUNA DAN AKSES",
+      "TETAPAN SISTEM",
+      "LOG AUDIT",
+      "DATA RUJUKAN",
+      "LAGI (CARI)"
+    ],
+    "jumlah": 13,
+    "kumpulanBil": 5
+  },
+  "m": {
+    "branch": "andrew/admin-ui-mega",
+    "items": [
+      {
+        "label": "Ringkasan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "1 Pengguna P1·2",
+        "badge": true,
+        "peta": "P1·2"
+      },
+      {
+        "label": "2 Hak Akses P2·4",
+        "badge": true,
+        "peta": "P2·4"
+      },
+      {
+        "label": "Permohonan Pentadbiran",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "3 Tetapan Sistem P4·4",
+        "badge": true,
+        "peta": "P4·4"
+      },
+      {
+        "label": "Integrasi Sistem",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Pengumuman",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "5 Log Audit P5·2",
+        "badge": true,
+        "peta": "P5·2"
+      },
+      {
+        "label": "4 Data Rujukan P4·3",
+        "badge": true,
+        "peta": "P4·3"
+      },
+      {
+        "label": "Zon Penguatkuasaan",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "Syarikat",
+        "badge": false,
+        "peta": null
+      },
+      {
+        "label": "12 Produk P1·12",
+        "badge": true,
+        "peta": "P1·12"
+      },
+      {
+        "label": "Laporan",
+        "badge": false,
+        "peta": null
+      }
+    ],
+    "kumpulan": [
+      "PENGGUNA DAN AKSES",
+      "TETAPAN SISTEM",
+      "LOG AUDIT",
+      "DATA RUJUKAN",
+      "REKOD"
+    ],
+    "jumlah": 13,
+    "kumpulanBil": 5
+  }
+}

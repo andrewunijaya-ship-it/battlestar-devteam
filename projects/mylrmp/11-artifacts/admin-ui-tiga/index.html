@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiga bentuk menu ADMIN — MyLRMP</title>
+<title>Empat bentuk menu ADMIN — MyLRMP (T1)</title>
 <style>
   :root { --ink:#12213a; --mut:#5b6b84; --line:#dde3ee; --bg:#f6f8fc; }
   * { box-sizing:border-box; }
@@ -14,69 +14,73 @@
   main { padding:22px 28px 40px; max-width:1200px; margin:0 auto; }
   .v { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:0 0 22px; }
   .v h2 { margin:0 0 2px; font-size:18px; }
-  .v .meta { margin:0 0 8px; color:var(--mut); font-size:13px; }
-  .items { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:10px 0 14px; list-style:none; counter-reset:x; }
+  .v .meta { margin:0 0 4px; color:var(--mut); font-size:13px; }
+  .v .branch { margin:0 0 8px; font-size:12.5px; }
+  .v .branch a { color:#3730a3; word-break:break-all; }
+  .caps { margin:6px 0 4px; }
+  .cap { display:inline-block; margin:0 5px 5px 0; padding:1px 7px; border-radius:4px; background:#eef1f8; color:var(--mut); font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .items { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:8px 0 14px; list-style:none; }
   .items li { border:1px solid var(--line); border-radius:999px; padding:3px 10px; font-size:12.5px; background:#f8fafc; }
   figure { margin:0 0 12px; }
   figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
   figure.m { max-width:260px; }
   .note { color:var(--mut); font-size:13px; }
+  code { font:12.5px ui-monospace,Consolas,monospace; background:#eef1f8; border-radius:4px; padding:1px 5px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Empat bentuk menu Pentadbiran Sistem (T1)</h1>
-  <p>MyLRMP · demo 14 Disember 2026 · setiap varian ada cabang GitHub sendiri dan boleh ditukar pada demo setempat dengan TUKAR-UI.cmd</p>
+  <p>MyLRMP · dilaraskan 15 Disember 2026 daripada sisi sebenar setiap cabang (branches.json) · tukar varian pada demo: TUKAR-UI.cmd a | b | c | m</p>
 </header>
 <main>
-  <p class="note">Ketiga-tiga varian berkongsi jalur panduan bernombor «Ikut urutan ini» di atas halaman modul: lima langkah kerja
-  (Pengguna → Hak Akses → Tetapan Sistem → Data Rujukan → Log Audit), setiap satu pautan ke skrinnya, supaya pegawai tahu
-  urutan kerja tanpa meneka. Alat projek (Pustaka Sistem, Kemajuan Projek, Soalan Bengkel, Studio Dokumen) dan pautan
-  Profil/Carta Organisasi tidak lagi memenuhi sisi — kedua-duanya sudah ada dalam menu akaun.</p>
+  <p class="note">Kandungan setiap kad (kapsyen kumpulan, senarai item dan tangkapan layar 1440/390) diambil terus daripada
+  menu sisi cabang masing-masing pada 15 Dis 2026 — bukan disalin dengan tangan. Semua cabang berasaskan
+  <code>andrew_dev</code> @ <code>b22324af</code> di repositori <code>developer-unijaya/mylrmp2</code>.</p>
   
   <section class="v" id="v-a">
     <h2>Pilihan A — empat kumpulan tugas</h2>
-    <p class="meta">9 item ADMIN · 4 kumpulan</p>
-    <p>Rekod (Syarikat, Produk, Laporan) pindah ke modul Pendaftaran Racun, kumpulan Rekod. Alat projek keluar dari sisi.</p>
-    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Log Audit</li></ol>
-    <figure><img src="a-1440.webp" alt="Varian A 1440px"></figure>
+    <p class="meta">9 item + Ringkasan · 4 kumpulan · cabang <code>andrew/admin-ui-a</code></p>
+    <p class="branch"><a href="https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-a" target="_blank" rel="noopener">https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-a</a></p>
+    <p>Rekod (Syarikat, Produk, Laporan) tidak lagi dalam menu ADMIN; dipautkan dari modul Pendaftaran Racun (kumpulan Rekod). Alat projek dan pautan akaun keluar dari sisi.</p>
+    <p class="caps"><span class="cap">Pengguna Dan Akses</span><span class="cap">Tetapan Sistem</span><span class="cap">Log Audit</span><span class="cap">Data Rujukan</span></p>
+    <ol class="items"><li>Ringkasan</li><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Log Audit</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li></ol>
+    <figure><img src="a-1440.webp" alt="Varian A 1440px (1440)"></figure>
     <figure class="m"><img src="a-390.webp" alt="Varian A 390px"></figure>
+    
   </section>
   <section class="v" id="v-b">
     <h2>Pilihan B — empat kumpulan + Rekod (cadangan)</h2>
-    <p class="meta">12 item ADMIN · 5 kumpulan</p>
-    <p>Tiada pautan hilang; rekod dikumpul dalam satu kumpulan; alat projek keluar dari sisi.</p>
-    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Syarikat</li><li>Produk</li><li>Laporan</li><li>Log Audit</li></ol>
-    <figure><img src="b-1440.webp" alt="Varian B 1440px"></figure>
+    <p class="meta">12 item + Ringkasan · 5 kumpulan · cabang <code>andrew/admin-ui-b</code></p>
+    <p class="branch"><a href="https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-b" target="_blank" rel="noopener">https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-b</a></p>
+    <p>Semua yang pentadbir guna kekal; rekod dikumpul dalam kumpulan Rekod; alat projek dan pautan akaun keluar dari sisi.</p>
+    <p class="caps"><span class="cap">Pengguna Dan Akses</span><span class="cap">Tetapan Sistem</span><span class="cap">Log Audit</span><span class="cap">Data Rujukan</span><span class="cap">Rekod</span></p>
+    <ol class="items"><li>Ringkasan</li><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>Log Audit</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Syarikat</li><li>Produk</li><li>Laporan</li></ol>
+    <figure><img src="b-1440.webp" alt="Varian B 1440px (1440)"></figure>
     <figure class="m"><img src="b-390.webp" alt="Varian B 390px"></figure>
+    
   </section>
   <section class="v" id="v-c">
     <h2>Pilihan C — enam tugas harian + «Lagi (cari)»</h2>
-    <p class="meta">6 + 6 item · 5 kumpulan</p>
-    <p>Menu paling pendek; selebihnya di bawah satu kumpulan «Lagi (cari)».</p>
-    <ol class="items"><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Log Audit</li><li>Data Rujukan</li></ol>
-    <figure><img src="c-1440.webp" alt="Varian C 1440px"></figure>
+    <p class="meta">12 item + Ringkasan · 5 kumpulan · cabang <code>andrew/admin-ui-c</code></p>
+    <p class="branch"><a href="https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-c" target="_blank" rel="noopener">https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-c</a></p>
+    <p>Hanya enam tugas di depan; Zon, Rekod, Integrasi dan Pengumuman dilipat di bawah «Lagi (cari)».</p>
+    <p class="caps"><span class="cap">Pengguna Dan Akses</span><span class="cap">Tetapan Sistem</span><span class="cap">Log Audit</span><span class="cap">Data Rujukan</span><span class="cap">Lagi (Cari)</span></p>
+    <ol class="items"><li>Ringkasan</li><li>Pengguna</li><li>Hak Akses</li><li>Permohonan Pentadbiran</li><li>Tetapan Sistem</li><li>Log Audit</li><li>Data Rujukan</li><li>Zon Penguatkuasaan</li><li>Syarikat</li><li>Produk</li><li>Laporan</li><li>Integrasi Sistem</li><li>Pengumuman</li></ol>
+    <figure><img src="c-1440.webp" alt="Varian C 1440px (1440)"></figure>
     <figure class="m"><img src="c-390.webp" alt="Varian C 390px"></figure>
+    
   </section>
-
   <section class="v" id="v-m">
-    <h2>Pilihan «Mega + stepper» — mega menu di bar atas, stepper susunan kerja</h2>
-    <p class="meta">12 item ADMIN (asas B) · 5 langkah stepper · 46 daripada 99 pautan bertanda</p>
-    <p><strong>Petunjuk dalam panel:</strong> «Siapa buat» — Syarikat (hijau), Pegawai (biru), Pengurusan (ungu),
-    Lembaga (merah tua), Sistem (kelabu) — memberi warna lencana; nombor lencana = langkah dalam proses, dengan rujukan
-    P1·2 (proses P1, langkah 2); bagi Pentadbiran Sistem, 1–5 ialah urutan kerja pada stepper.</p>
-    <p>Butang «Menu» di bar atas membuka panel <strong>Semua menu</strong>: satu lajur bagi setiap modul yang boleh dibuka
-    akaun (kod + nama), halamannya di bawah kapsyen yang sama dengan menu sisi. Di atas setiap skrin ADMIN, stepper
-    bernombor menunjukkan susunan kerja — Pengguna → Hak Akses → Tetapan Sistem → Data Rujukan → Log Audit — dengan
-    langkah siap berwarna, langkah semasa diisi dan tooltip ke setiap skrin. Setiap halaman yang <strong>ditempatkan oleh
-    Peta Aliran</strong> membawa <strong>lencana warna lorong «Siapa buat»</strong> (Syarikat hijau, Pegawai biru,
-    Pengurusan ungu, Lembaga merah tua, Sistem kelabu), <strong>nombor langkah</strong> (nombor panduan untuk ADMIN,
-    nombor langkah SRS untuk modul lain) dan rujukan proses P1·2, P2·4 … pada stepper, item menu sisi dan mega menu;
-    tooltip menyebut pelaku. «P.Pemuka» dan «Notifikasi» kini satu baris di sisi.</p>
-    <ol class="items"><li>Menu (bar atas)</li><li>Semua menu — 12 lajur modul</li><li>Stepper 5 langkah + lencana warna</li><li>46 pautan bertanda (P1·2 …)</li><li>P.Pemuka + Notifikasi satu baris</li><li>390px: satu lajur, stepper boleh skrol</li></ol>
-    <figure><img src="m-1440.webp" alt="Varian Mega + stepper 1440px"></figure>
-    <figure><img src="m-menu-1440.webp" alt="Mega menu Semua menu dibuka"></figure>
-    <figure class="m"><img src="m-390.webp" alt="Varian Mega + stepper 390px"></figure>
+    <h2>Pilihan «Mega + stepper» — mega menu bar atas + stepper + lencana Peta Aliran</h2>
+    <p class="meta">12 item + Ringkasan · 5 kumpulan · cabang <code>andrew/admin-ui-mega</code></p>
+    <p class="branch"><a href="https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-mega" target="_blank" rel="noopener">https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-mega</a></p>
+    <p>Butang «Menu» di bar atas membuka panel «Semua menu» (12 lajur modul); stepper 5 langkah di setiap skrin ADMIN; lencana warna lorong «Siapa buat» + nombor langkah + rujukan P1·2 pada pautan yang ditempatkan Peta Aliran; «P.Pemuka» + «Notifikasi» sebaris dengan lencana merah bilangan belum baca.</p>
+    <p class="caps"><span class="cap">Pengguna Dan Akses</span><span class="cap">Tetapan Sistem</span><span class="cap">Log Audit</span><span class="cap">Data Rujukan</span><span class="cap">Rekod</span></p>
+    <ol class="items"><li>Ringkasan</li><li>1 Pengguna P1·2</li><li>2 Hak Akses P2·4</li><li>Permohonan Pentadbiran</li><li>3 Tetapan Sistem P4·4</li><li>Integrasi Sistem</li><li>Pengumuman</li><li>5 Log Audit P5·2</li><li>4 Data Rujukan P4·3</li><li>Zon Penguatkuasaan</li><li>Syarikat</li><li>12 Produk P1·12</li><li>Laporan</li></ol>
+    <figure><img src="m-1440.webp" alt="Varian M 1440px (1440)"></figure>
+    <figure class="m"><img src="m-390.webp" alt="Varian M 390px"></figure>
+    <figure><img src="m-menu-1440.webp" alt="Mega menu Semua menu"></figure>
   </section>
 </main>
 </body>

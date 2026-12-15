@@ -1,7 +1,16 @@
-# ADMIN menu variants A / B / C (T1) — change artifact
+# ADMIN menu variants A / B / C / Mega+stepper (T1) — change artifact
 
-Static comparison page for the three Pentadbiran Sistem menu layouts built on 2026-12-14.
-Open `index.html` in a browser (no server needed).
+Static comparison page, regenerated 15 Dec 2026 from the **live sidebar of each branch** (`branches.json` =
+captured DOM: captions + item labels in order; screenshots 1440 + 390 re-taken from the same run). Open `index.html`.
+
+GitHub branches (repo `developer-unijaya/mylrmp2`, all from `andrew_dev` @ `b22324af`):
+
+| Variant | GitHub branch URL | Sidebar (captured) |
+|---|---|---|
+| A | https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-a | 9 items + Ringkasan, 4 captions (Pengguna dan akses, Tetapan sistem, Log audit, Data rujukan) |
+| B | https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-b | 12 items + Ringkasan, 5 captions (+ Rekod) |
+| C | https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-c | 12 items + Ringkasan, 5 captions (6 visible + 6 under «Lagi (cari)») |
+| Mega+stepper | https://github.com/developer-unijaya/mylrmp2/tree/andrew/admin-ui-mega | 12 items + Ringkasan, 5 captions, stepper + flow-map badges + P.Pemuka + notification badge |
 
 | Variant | GitHub branch | ADMIN sidebar | Groups |
 |---|---|---|---|
