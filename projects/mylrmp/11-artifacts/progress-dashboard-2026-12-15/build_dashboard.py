@@ -31,7 +31,7 @@ LABEL = {
     "pemantauan": "i-MONITORING", "imonitoring": "i-SURVEILLANCE", "baja": "BAJA",
     "iservices": "i-SERVICES", "mobile": "MOBILE",
 }
-STATUS_ZH = {"aktif": "已建 (aktif)", "separa": "部分 (separa)", "dalam-pembangunan": "未开始 (dalam pembangunan)"}
+STATUS_MS = {"aktif": "Aktif (aktif)", "separa": "Sebahagian (separa)", "dalam-pembangunan": "Belum (dalam pembangunan)"}
 
 # ── modul (13 registry groups) ───────────────────────────────────────────────────────────
 modul_rows = []
@@ -57,7 +57,7 @@ for m in mods:
                 "id": f"{m['key']}::{s['code']}",
                 "modul": LABEL[m["key"]], "kod": m["code"], "fasa": f"Fasa {m['phase']}",
                 "submodul": s["code"], "nama": (s["name"] or "").strip(),
-                "status": STATUS_ZH.get(s["status"], s["status"]),
+                "status": STATUS_MS.get(s["status"], s["status"]),
                 "catatan": (s["catatan"] or "").strip(),
             })
 kerja_rows.sort(key=lambda r: (r["modul"], r["submodul"]))
@@ -68,9 +68,9 @@ aktif_t = sum(r["aktif"] for r in modul_rows)
 separa_t = sum(r["separa"] for r in modul_rows)
 belum_t = sum(r["belum"] for r in modul_rows)
 status_rows = [
-    {"status": "已建 (aktif)", "bil": aktif_t},
-    {"status": "部分 (separa)", "bil": separa_t},
-    {"status": "未开始", "bil": belum_t},
+    {"status": "Aktif", "bil": aktif_t},
+    {"status": "Separa", "bil": separa_t},
+    {"status": "Belum", "bil": belum_t},
 ]
 
 # ── soalan per SRS module ────────────────────────────────────────────────────────────────
@@ -92,15 +92,15 @@ proses_t = sum(len(m["proses"]) for m in proses["modul"])
 langkah_t = sum(len(p["langkah"]) for m in proses["modul"] for p in m["proses"])
 
 fakta_rows = [
-    {"id": "submodul", "label": "子模块总数", "nilai": tot},
-    {"id": "aktif", "label": "已建子模块", "nilai": aktif_t},
-    {"id": "separa", "label": "部分完成", "nilai": separa_t},
-    {"id": "belum", "label": "未开始", "nilai": belum_t},
-    {"id": "peratus", "label": "开发进度", "nilai": round(aktif_t / tot, 4)},
-    {"id": "proses", "label": "SRS 流程", "nilai": proses_t},
-    {"id": "langkah", "label": "SRS 步骤", "nilai": langkah_t},
-    {"id": "terbuka", "label": "DOA 待答问题", "nilai": terbuka_t},
-    {"id": "diputuskan", "label": "已决定问题", "nilai": diputuskan_t},
+    {"id": "submodul", "label": "Jumlah submodul", "nilai": tot},
+    {"id": "aktif", "label": "Submodul siap", "nilai": aktif_t},
+    {"id": "separa", "label": "Sebahagian", "nilai": separa_t},
+    {"id": "belum", "label": "Belum bermula", "nilai": belum_t},
+    {"id": "peratus", "label": "Kemajuan pembangunan", "nilai": round(aktif_t / tot, 4)},
+    {"id": "proses", "label": "Proses SRS", "nilai": proses_t},
+    {"id": "langkah", "label": "Langkah SRS", "nilai": langkah_t},
+    {"id": "terbuka", "label": "Soalan DOA menunggu", "nilai": terbuka_t},
+    {"id": "diputuskan", "label": "Soalan diputuskan", "nilai": diputuskan_t},
 ]
 
 # ── CSVs ─────────────────────────────────────────────────────────────────────────────────
@@ -117,83 +117,90 @@ for r in kerja_rows:
     by_module_unfinished.setdefault(r["modul"], []).append(r["submodul"])
 
 dash = {
-    "title": "MyLRMP 模块开发进度 · 快照 2026-12-15",
+    "title": "Kemajuan Pembangunan Modul myLRMP · Snapshot 2026-12-15",
     "params": {"fasa": "", "modul": ""},
     "datasets": {
         "modul": {
-            "title": "模块进度（13 个注册表分组 → 11 个 SRS 模块）",
-            "description": "来源 config/mylrmp-modules.php（子模块状态：17 Okt 2026 审计）；RACUN 拆成 3 组：Pendaftaran / Label / Teknikal。",
+            "title": "Kemajuan modul (13 kumpulan registri → 11 modul SRS)",
+            "description": "Sumber config/mylrmp-modules.php (status submodul: audit 17 Okt 2026); RACUN dipecah kepada 3 kumpulan: Pendaftaran / Label / Teknikal.",
             "source": {"kind": "rows", "rows": modul_rows},
             "types": {"submodul": "number", "aktif": "number", "separa": "number", "belum": "number", "progress": "number"},
         },
         "kerja": {
-            "title": "还没做完的子模块（28 separa + 1 dalam pembangunan）",
-            "description": "来源 config/mylrmp-modules.php 的 catatan 字段（原型真实状态）。",
+            "title": "Submodul belum siap (28 separa + 1 dalam pembangunan)",
+            "description": "Sumber medan catatan config/mylrmp-modules.php (keadaan sebenar prototaip).",
             "source": {"kind": "rows", "rows": kerja_rows},
         },
         "status": {
-            "title": "子模块状态合计",
-            "description": "从 modul 汇总：95 个子模块。",
+            "title": "Jumlah status submodul",
+            "description": "Dijumlah daripada modul: 95 submodul.",
             "source": {"kind": "rows", "rows": status_rows},
             "types": {"bil": "number"},
         },
         "soalan": {
-            "title": "DOA 问题（按 SRS 模块）",
-            "description": "来源 docs/data/srs-v2/soalan.json，707 题：496 待答 / 211 已定。",
+            "title": "Soalan DOA (mengikut modul SRS)",
+            "description": "Sumber docs/data/srs-v2/soalan.json, 707 soalan: 496 menunggu / 211 diputuskan.",
             "source": {"kind": "rows", "rows": soalan_rows},
             "types": {"terbuka": "number", "diputuskan": "number", "jumlah": "number"},
         },
         "fakta": {
-            "title": "常数（KPI 卡）",
-            "description": "从上述 data 汇总，不手写。",
+            "title": "Pemalar (kad KPI)",
+            "description": "Dijumlah daripada data di atas, tidak ditulis tangan.",
             "source": {"kind": "rows", "rows": fakta_rows},
             "types": {"nilai": "number"},
         },
     },
     "layout": [
-        {"type": "header", "title": "MyLRMP 开发进度（快照 2026-12-15）",
-         "subtitle": "**{aktif}** / 95 个子模块已建，进度 **{peratus}**；**{separa}** 个子模块部分完成、**{belum}** 个未开始；DOA 仍有 **{terbuka}** 个问题待答。"},
+        {"type": "header", "title": "Kemajuan Pembangunan Modul myLRMP (snapshot 2026-12-15)",
+         "subtitle": "**{aktif}** / 95 submodul sudah dibina, kemajuan **{peratus}**; **{separa}** submodul sebahagian dan **{belum}** belum bermula; DOA masih ada **{terbuka}** soalan menunggu jawapan."},
         {"type": "filters", "items": [
-            {"param": "fasa", "label": "阶段", "input": "select", "options": {"source": "modul", "field": "fasa"}},
-            {"param": "modul", "label": "模块", "input": "select", "options": {"source": "modul", "field": "modul"}},
+            {"param": "fasa", "label": "Fasa", "input": "select", "options": {"source": "modul", "field": "fasa"}},
+            {"param": "modul", "label": "Modul", "input": "select", "options": {"source": "modul", "field": "modul"}},
         ]},
         {"type": "kpis", "items": [
-            {"id": "aktif", "label": "已建子模块 (aktif)", "source": "fakta", "field": "nilai", "where": {"id": "aktif"}, "agg": "first", "format": "int", "note": "共 95 个子模块"},
-            {"id": "peratus", "label": "开发进度", "source": "fakta", "field": "nilai", "where": {"id": "peratus"}, "agg": "first", "format": "percent", "note": "已建 ÷ 95"},
-            {"id": "separa", "label": "部分完成 (separa)", "source": "fakta", "field": "nilai", "where": {"id": "separa"}, "agg": "first", "format": "int"},
-            {"id": "belum", "label": "未开始 (dalam pembangunan)", "source": "fakta", "field": "nilai", "where": {"id": "belum"}, "agg": "first", "format": "int"},
-            {"id": "terbuka", "label": "DOA 待答问题", "source": "fakta", "field": "nilai", "where": {"id": "terbuka"}, "agg": "first", "format": "int", "note": "另有 211 已定"},
-            {"id": "diputuskan", "label": "已决定问题", "source": "fakta", "field": "nilai", "where": {"id": "diputuskan"}, "agg": "first", "format": "int"},
+            {"id": "aktif", "label": "Submodul siap (aktif)", "source": "fakta", "field": "nilai", "where": {"id": "aktif"}, "agg": "first", "format": "int", "note": "daripada 95 submodul"},
+            {"id": "peratus", "label": "Kemajuan pembangunan", "source": "fakta", "field": "nilai", "where": {"id": "peratus"}, "agg": "first", "format": "percent", "note": "Siap ÷ 95"},
+            {"id": "separa", "label": "Sebahagian (separa)", "source": "fakta", "field": "nilai", "where": {"id": "separa"}, "agg": "first", "format": "int"},
+            {"id": "belum", "label": "Belum bermula (dalam pembangunan)", "source": "fakta", "field": "nilai", "where": {"id": "belum"}, "agg": "first", "format": "int"},
+            {"id": "terbuka", "label": "Soalan DOA menunggu jawapan", "source": "fakta", "field": "nilai", "where": {"id": "terbuka"}, "agg": "first", "format": "int", "note": "211 lagi sudah diputuskan"},
+            {"id": "diputuskan", "label": "Soalan diputuskan", "source": "fakta", "field": "nilai", "where": {"id": "diputuskan"}, "agg": "first", "format": "int"},
         ]},
-        {"type": "chart", "kind": "hbar", "title": "各模块子模块状态（个）", "note": "每模块一列，三段：已建 / 部分 / 未开始",
+        {"type": "chart", "kind": "hbar", "title": "Status submodul setiap modul (bil.)", "note": "Setiap modul satu bar: siap / sebahagian / belum",
          "source": "modul", "x": "modul", "y": ["aktif", "separa", "belum"], "sort": "-aktif",
          "height": 380, "where": {"fasa": "{fasa}", "modul": "{modul}"}},
-        {"type": "chart", "kind": "donut", "title": "子模块状态占比", "note": "95 个子模块", "source": "status", "x": "status", "y": "bil"},
-        {"type": "chart", "kind": "hbar", "title": "DOA 待答问题（按模块）", "note": "共 496 题待答", "source": "soalan", "x": "modul", "y": "terbuka", "sort": "-terbuka", "height": 380},
-        {"type": "table", "title": "模块进度表", "note": "来源 config/mylrmp-modules.php；进度 = 已建 ÷ 子模块", "source": "modul", "key": "id",
+        {"type": "chart", "kind": "donut", "title": "Bahagian status submodul", "note": "95 submodul", "source": "status", "x": "status", "y": "bil", "height": 320},
+        {"type": "chart", "kind": "hbar", "title": "Soalan DOA menunggu jawapan (mengikut modul)", "note": "496 soalan menunggu", "source": "soalan", "x": "modul", "y": "terbuka", "sort": "-terbuka", "height": 380},
+        {"type": "table", "title": "Jadual kemajuan modul", "note": "Sumber config/mylrmp-modules.php; kemajuan = siap ÷ submodul", "source": "modul", "key": "id",
          "search": True, "sort": "-submodul", "width": "full", "where": {"fasa": "{fasa}", "modul": "{modul}"},
          "columns": [
-             {"field": "modul", "label": "模块"}, {"field": "nama", "label": "名称"}, {"field": "fasa", "label": "阶段"},
-             {"field": "sistem", "label": "系统"}, {"field": "submodul", "label": "子模块", "format": "int", "align": "right"},
-             {"field": "aktif", "label": "已建", "format": "int", "align": "right"},
-             {"field": "separa", "label": "部分", "format": "int", "align": "right"},
-             {"field": "belum", "label": "未开始", "format": "int", "align": "right"},
-             {"field": "progress", "label": "进度", "format": "percent", "bar": True},
+             {"field": "modul", "label": "Modul"}, {"field": "nama", "label": "Nama"}, {"field": "fasa", "label": "Fasa"},
+             {"field": "sistem", "label": "Sistem"}, {"field": "submodul", "label": "Submodul", "format": "int", "align": "right"},
+             {"field": "aktif", "label": "Siap", "format": "int", "align": "right"},
+             {"field": "separa", "label": "Sebahagian", "format": "int", "align": "right"},
+             {"field": "belum", "label": "Belum", "format": "int", "align": "right"},
+             {"field": "progress", "label": "Kemajuan", "format": "percent", "bar": True},
          ]},
-        {"type": "table", "title": "还没做完的子模块（29 项：28 separa + 1 dalam pembangunan）", "note": "catatan = 缺什么（来自注册表审计）",
+        {"type": "table", "title": "Submodul belum siap (29: 28 sebahagian + 1 dalam pembangunan)", "note": "catatan = apa yang belum ada (audit registri)",
          "source": "kerja", "key": "id", "search": True, "sort": "modul", "maxHeight": 430, "width": "full",
          "where": {"modul": "{modul}", "fasa": "{fasa}"},
-         "columns": [{"field": "modul", "label": "模块"}, {"field": "submodul", "label": "子模块"}, {"field": "status", "label": "状态"}, {"field": "catatan", "label": "缺什么"}]},
-        {"type": "table", "title": "DOA 问题（按模块）", "note": "来源 docs/data/srs-v2/soalan.json，15 Dis 2026", "source": "soalan", "key": "modul",
+         "columns": [{"field": "modul", "label": "Modul"}, {"field": "submodul", "label": "Submodul"}, {"field": "status", "label": "Status"}, {"field": "catatan", "label": "Apa yang belum ada"}]},
+        {"type": "table", "title": "Soalan DOA (mengikut modul)", "note": "Sumber docs/data/srs-v2/soalan.json, 15 Dis 2026", "source": "soalan", "key": "modul",
          "search": True, "sort": "-terbuka", "width": "full",
-         "columns": [{"field": "modul", "label": "模块"}, {"field": "terbuka", "label": "待答", "format": "int", "bar": True, "align": "right"},
-                     {"field": "diputuskan", "label": "已定", "format": "int", "align": "right"}, {"field": "jumlah", "label": "总数", "format": "int", "align": "right"}]},
+         "columns": [{"field": "modul", "label": "Modul"}, {"field": "terbuka", "label": "Menunggu", "format": "int", "bar": True, "align": "right"},
+                     {"field": "diputuskan", "label": "Diputuskan", "format": "int", "align": "right"}, {"field": "jumlah", "label": "Jumlah", "format": "int", "align": "right"}]},
         {"type": "text", "text": (
-            "**还没做完的是什么**：95 个子模块里 66 个已建（69.5%），28 个部分完成，1 个未开始（i-SERVICES · myRepositori，SRS 还没有流程描述）。"
-            "剩余最多的是 i-SERVICES（15 个子模块里 9 个部分 + 1 个未开始）、e-LESEN（4 个部分）、e-IMPORT（3 个部分）、e-IKLAN（2 个）、i-MONITORING（2 个）、i-SURVEILLANCE（2 个）、BAJA（3 个）、RACUN（e-Perawis、e-MRL）、ADMIN（Konfigurasi：tempoh proses dan kadar fi 未完整，即 T6 的 09-05 / 09-08）。\n\n"
-            "**e-LESEN 与 e-IMPORT**：按 K-1016 / K-1190，两个模块跑在 e-Lesen LRMP（门户里是外链，16 个子模块标了 elesen），所以它们的状态要连同 e-Lesen 一起看。\n\n"
-            "**本任务（ADMIN T1–T7）还欠**：T6 的 09-04 通知模板 / 09-05 处理期限 / 09-08 费率表等 Syafiq 的数据模型；T1 Alat projek 的 Super Admin 过滤；T3 模块页的待处理申请块；T4「标记完成」与 2 个标题；T5 的 (i) 帮助与 S-135 的 Sorok/Padam 决定。\n\n"
-            "**口径**：无 baseline（未发布过 baseline），本表是 2026-12-15 快照：模块状态取自 config/mylrmp-modules.php 的 17 Okt 2026 审计字段，DOA 问题取自 soalan.json（15 Dis 2026），SRS 流程/步骤取自 resources/data/srs-proses.json（55 流程 / 370 步）。"
+            "**Apa yang belum siap**: daripada 95 submodul, 66 sudah dibina (69.5%), 28 sebahagian dan 1 belum bermula "
+            "(i-SERVICES · myRepositori — SRS belum menerangkan prosesnya). Baki terbanyak: i-SERVICES (9 sebahagian + 1 belum "
+            "daripada 15), e-LESEN (4 sebahagian), e-IMPORT (3), BAJA (3), e-IKLAN (2), i-MONITORING (2), i-SURVEILLANCE (2), "
+            "RACUN (e-Perawis, e-MRL) dan ADMIN (Konfigurasi: tempoh proses dan kadar fi belum lengkap — iaitu T6 09-05 / 09-08).\n\n"
+            "**e-LESEN dan e-IMPORT**: menurut K-1016 / K-1190, kedua-dua modul berjalan dalam e-Lesen LRMP (pautan luar di portal, "
+            "16 submodul bertanda elesen), jadi statusnya perlu dilihat bersama e-Lesen.\n\n"
+            "**Tugasan ADMIN (T1–T7) masih kurang**: T6 09-04 templat notifikasi / 09-05 tempoh proses / 09-08 kadar fi menunggu "
+            "model data Syafiq; tapisan Super Admin untuk T1 Alat projek; blok permohonan menunggu di halaman modul (T3); "
+            "«tandakan selesai» dan 2 tajuk (T4); teks bantuan (i) dan keputusan S-135 Sorok/Padam (T5).\n\n"
+            "**Asas angka**: tiada baseline (belum pernah dikeluarkan); ini snapshot 2026-12-15: status modul daripada medan audit "
+            "config/mylrmp-modules.php (17 Okt 2026), soalan DOA daripada soalan.json (15 Dis 2026), proses/langkah SRS daripada "
+            "resources/data/srs-proses.json (55 proses / 370 langkah)."
         )},
     ],
 }

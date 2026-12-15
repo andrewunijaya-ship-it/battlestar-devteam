@@ -1,30 +1,30 @@
 ﻿id,modul,kod,fasa,submodul,nama,status,catatan
-admin::Konfigurasi,ADMIN,ADMIN,Fasa 1,Konfigurasi,Tetapan Sistem,部分 (separa),Tempoh proses dan kadar fi belum lengkap.
-baja::Pangkalan,BAJA,BAJA,Fasa 2,Pangkalan,Pangkalan Data Baja Kebangsaan,部分 (separa),e-Price dan e-Warta belum disambung; verifikasi makmal ialah cadangan prototaip.
-baja::Permohonan,BAJA,BAJA,Fasa 2,Permohonan,Permohonan Baja,部分 (separa),Saringan nama dagangan sebelum Borang A Pendaftaran Baja belum ada.
-baja::e-Sijil,BAJA,BAJA,Fasa 2,e-Sijil,Sijil Pendaftaran (QR),部分 (separa),Teks sijil dan tandatangan digital belum disahkan DOA.
-ecert::e-Perawis,RACUN · Pendaftaran,RACUN,Fasa 1,e-Perawis,Perawis Aktif,部分 (separa),Cadangan perawis aktif oleh Jabatan belum ada.
-etech::e-MRL,RACUN · Teknikal,RACUN,Fasa 1,e-MRL,Had Residu Maksimum,部分 (separa),Notifikasi MRL luar negara sahaja; MRL domestik (myRESLAB) belum ada.
-eiklan::Pembatalan,e-IKLAN,e-IKLAN,Fasa 2,Pembatalan,Pembatalan Sijil Iklan,部分 (separa),"Permohonan syarikat, atau arahan Urus Setia yang syarikat jawab dahulu; kedua-duanya melalui syor JIRP dan kelulusan Lembaga. Apabila produk RACUN dibatalkan, sijilnya dibatalkan terus oleh sistem."
-eiklan::Permohonan,e-IKLAN,e-IKLAN,Fasa 2,Permohonan,Permohonan Iklan,部分 (separa),Urus Setia dibaca sebagai Pendaftar dan merekod keputusan JIRP dan Lembaga; peranan sendiri belum ada. Tandatangan digital dan templat Borang B belum disahkan DOA.
-eimport::Notifikasi,e-IMPORT,e-IMPORT,Fasa 2,Notifikasi,Notifikasi Eksport,部分 (separa),Tandatangan digital Setiausaha Lembaga dan e-mel kepada Sekretariat disimulasikan.
-eimport::Pemantauan,e-IMPORT,e-IMPORT,Fasa 2,Pemantauan,Pemantauan & Pembatalan,部分 (separa),Pembatalan surat eksport ada; pembatalan permit dan pemantauan belum ada.
-eimport::Perawis,e-IMPORT,e-IMPORT,Fasa 2,Perawis,Pertanyaan Perawis Aktif,部分 (separa),"Surat dijana serta-merta tanpa pegawai (soalan N1 kepada DOA); medan pertanyaan dan carian bahan tempatan belum disahkan (N2, B6)."
-elesen::Pembaharuan SJ,e-LESEN,e-LESEN,Fasa 2,Pembaharuan SJ,Pembaharuan Lesen Simpan dan Jual,部分 (separa),Lesen SJ dikeluarkan semula apabila pembaharuan diluluskan; syarat semakan pematuhan ialah cadangan.
-elesen::Rekod Jualan,e-LESEN,e-LESEN,Fasa 2,Rekod Jualan,Rekod Penjualan Racun Terkawal,部分 (separa),"Rekod jualan, stok dan laporan bulanan ada; syarat pematuhan pembaharuan ialah cadangan."
-elesen::e-Exam,e-LESEN,e-LESEN,Fasa 2,e-Exam,Peperiksaan Dalam Talian,部分 (separa),Calon menjawab dan markah dikira serta-merta; keputusan rasmi dan slip berkod QR keluar selepas Lembaga meluluskan. Tandatangan digital PKI belum dipasang.
-elesen::e-HTP,e-LESEN,e-LESEN,Fasa 2,e-HTP,Surat Kebenaran Racun Terhad,部分 (separa),"Surat Kebenaran, rekod terima dan rekod guna ada; senarai racun amat berbahaya ialah cadangan."
-pemantauan::e-MRL,i-MONITORING,i-MONITORING,Fasa 2,e-MRL,Had Residu Maksimum,部分 (separa),"Kes MRL domestik (myRESLAB dan myGAP, kini data contoh) dan notifikasi MRL luar negara; sambungan sebenar ke myRESLAB dan myGAP belum ada."
-pemantauan::e-PRM,i-MONITORING,i-MONITORING,Fasa 2,e-PRM,Program Pemantauan (PRM),部分 (separa),"Agihan, pelan perancangan dan laporan hasil PRM; saringan automatik fail produk PRM belum ada."
-iservices::Bahan,i-SERVICES,i-SERVICES,Fasa 2,Bahan,Bahan Teknikal RMP,部分 (separa),Dipaparkan kepada pegawai sahaja; sama ada orang awam turut melihatnya belum disahkan (B9).
-iservices::SISMARP,i-SERVICES,i-SERVICES,Fasa 2,SISMARP,Carian Produk Awam,部分 (separa),Racun berdaftar sahaja; carian Jadual Pertama dan racun pertanian belum ada.
-iservices::e-Calculator,i-SERVICES,i-SERVICES,Fasa 2,e-Calculator,Kalkulator Dos,部分 (separa),Kalkulator bancuhan sahaja; kalibrasi dan dron belum ada.
-iservices::e-Complaint,i-SERVICES,i-SERVICES,Fasa 2,e-Complaint,Aduan,部分 (separa),"Aduan disalurkan kepada ketua unit penerima, yang mengagihkannya kepada pegawai unit. Senarai kategori dan unit rasmi masih ditanya (S-458)."
-iservices::e-Directory,i-SERVICES,i-SERVICES,Fasa 2,e-Directory,Direktori,部分 (separa),Senarai PCO dan premis berlesen sahaja; direktori pegawai dan pejabat DOA belum ada.
-iservices::e-Pay,i-SERVICES,i-SERVICES,Fasa 2,e-Pay,Kutipan Hasil,部分 (separa),Bayaran FPX dan iGFMAS masih simulasi; gerbang bayaran sebenar belum ada.
-iservices::e-Price,i-SERVICES,i-SERVICES,Fasa 2,e-Price,Rujukan Harga,部分 (separa),Ketersediaan stok dan lokasi premis belum ada; trend harga mengikut bulan belum ada kerana hanya harga semasa disimpan.
-iservices::myFile,i-SERVICES,i-SERVICES,Fasa 2,myFile,Pengurusan Fail,部分 (separa),"Semakan status ikut nombor sijil, lesen atau resit sahaja; jejak fail belum ada."
-iservices::myMesyuarat,i-SERVICES,i-SERVICES,Fasa 2,myMesyuarat,Pengurusan Mesyuarat,部分 (separa),Ahli belum mempunyai akaun sendiri: Urus Setia merekod pra-penilaian bagi pihak mereka.
-iservices::myRepositori,i-SERVICES,i-SERVICES,Fasa 2,myRepositori,Repositori Dokumen,未开始 (dalam pembangunan),"SRS belum menerangkan proses repositori, jadi tiada skrin draf."
-imonitoring::Aduan Risikan,i-SURVEILLANCE,i-SURVEILLANCE,Fasa 2,Aduan Risikan,Aduan awam (risikan),部分 (separa),"Aduan penguatkuasaan menjadi rekod risikan (Risikan, Pegawai Risikan membuat keputusan); di sini ia hanya dibaca dan statusnya mengikut rekod itu."
-imonitoring::e-Baja,i-SURVEILLANCE,i-SURVEILLANCE,Fasa 2,e-Baja,Kawalan Baja,部分 (separa),Kini modul Pendaftaran Baja (BAJA); penguatkuasaan baja tiada dalam SRS.
+admin::Konfigurasi,ADMIN,ADMIN,Fasa 1,Konfigurasi,Tetapan Sistem,Sebahagian (separa),Tempoh proses dan kadar fi belum lengkap.
+baja::Pangkalan,BAJA,BAJA,Fasa 2,Pangkalan,Pangkalan Data Baja Kebangsaan,Sebahagian (separa),e-Price dan e-Warta belum disambung; verifikasi makmal ialah cadangan prototaip.
+baja::Permohonan,BAJA,BAJA,Fasa 2,Permohonan,Permohonan Baja,Sebahagian (separa),Saringan nama dagangan sebelum Borang A Pendaftaran Baja belum ada.
+baja::e-Sijil,BAJA,BAJA,Fasa 2,e-Sijil,Sijil Pendaftaran (QR),Sebahagian (separa),Teks sijil dan tandatangan digital belum disahkan DOA.
+ecert::e-Perawis,RACUN · Pendaftaran,RACUN,Fasa 1,e-Perawis,Perawis Aktif,Sebahagian (separa),Cadangan perawis aktif oleh Jabatan belum ada.
+etech::e-MRL,RACUN · Teknikal,RACUN,Fasa 1,e-MRL,Had Residu Maksimum,Sebahagian (separa),Notifikasi MRL luar negara sahaja; MRL domestik (myRESLAB) belum ada.
+eiklan::Pembatalan,e-IKLAN,e-IKLAN,Fasa 2,Pembatalan,Pembatalan Sijil Iklan,Sebahagian (separa),"Permohonan syarikat, atau arahan Urus Setia yang syarikat jawab dahulu; kedua-duanya melalui syor JIRP dan kelulusan Lembaga. Apabila produk RACUN dibatalkan, sijilnya dibatalkan terus oleh sistem."
+eiklan::Permohonan,e-IKLAN,e-IKLAN,Fasa 2,Permohonan,Permohonan Iklan,Sebahagian (separa),Urus Setia dibaca sebagai Pendaftar dan merekod keputusan JIRP dan Lembaga; peranan sendiri belum ada. Tandatangan digital dan templat Borang B belum disahkan DOA.
+eimport::Notifikasi,e-IMPORT,e-IMPORT,Fasa 2,Notifikasi,Notifikasi Eksport,Sebahagian (separa),Tandatangan digital Setiausaha Lembaga dan e-mel kepada Sekretariat disimulasikan.
+eimport::Pemantauan,e-IMPORT,e-IMPORT,Fasa 2,Pemantauan,Pemantauan & Pembatalan,Sebahagian (separa),Pembatalan surat eksport ada; pembatalan permit dan pemantauan belum ada.
+eimport::Perawis,e-IMPORT,e-IMPORT,Fasa 2,Perawis,Pertanyaan Perawis Aktif,Sebahagian (separa),"Surat dijana serta-merta tanpa pegawai (soalan N1 kepada DOA); medan pertanyaan dan carian bahan tempatan belum disahkan (N2, B6)."
+elesen::Pembaharuan SJ,e-LESEN,e-LESEN,Fasa 2,Pembaharuan SJ,Pembaharuan Lesen Simpan dan Jual,Sebahagian (separa),Lesen SJ dikeluarkan semula apabila pembaharuan diluluskan; syarat semakan pematuhan ialah cadangan.
+elesen::Rekod Jualan,e-LESEN,e-LESEN,Fasa 2,Rekod Jualan,Rekod Penjualan Racun Terkawal,Sebahagian (separa),"Rekod jualan, stok dan laporan bulanan ada; syarat pematuhan pembaharuan ialah cadangan."
+elesen::e-Exam,e-LESEN,e-LESEN,Fasa 2,e-Exam,Peperiksaan Dalam Talian,Sebahagian (separa),Calon menjawab dan markah dikira serta-merta; keputusan rasmi dan slip berkod QR keluar selepas Lembaga meluluskan. Tandatangan digital PKI belum dipasang.
+elesen::e-HTP,e-LESEN,e-LESEN,Fasa 2,e-HTP,Surat Kebenaran Racun Terhad,Sebahagian (separa),"Surat Kebenaran, rekod terima dan rekod guna ada; senarai racun amat berbahaya ialah cadangan."
+pemantauan::e-MRL,i-MONITORING,i-MONITORING,Fasa 2,e-MRL,Had Residu Maksimum,Sebahagian (separa),"Kes MRL domestik (myRESLAB dan myGAP, kini data contoh) dan notifikasi MRL luar negara; sambungan sebenar ke myRESLAB dan myGAP belum ada."
+pemantauan::e-PRM,i-MONITORING,i-MONITORING,Fasa 2,e-PRM,Program Pemantauan (PRM),Sebahagian (separa),"Agihan, pelan perancangan dan laporan hasil PRM; saringan automatik fail produk PRM belum ada."
+iservices::Bahan,i-SERVICES,i-SERVICES,Fasa 2,Bahan,Bahan Teknikal RMP,Sebahagian (separa),Dipaparkan kepada pegawai sahaja; sama ada orang awam turut melihatnya belum disahkan (B9).
+iservices::SISMARP,i-SERVICES,i-SERVICES,Fasa 2,SISMARP,Carian Produk Awam,Sebahagian (separa),Racun berdaftar sahaja; carian Jadual Pertama dan racun pertanian belum ada.
+iservices::e-Calculator,i-SERVICES,i-SERVICES,Fasa 2,e-Calculator,Kalkulator Dos,Sebahagian (separa),Kalkulator bancuhan sahaja; kalibrasi dan dron belum ada.
+iservices::e-Complaint,i-SERVICES,i-SERVICES,Fasa 2,e-Complaint,Aduan,Sebahagian (separa),"Aduan disalurkan kepada ketua unit penerima, yang mengagihkannya kepada pegawai unit. Senarai kategori dan unit rasmi masih ditanya (S-458)."
+iservices::e-Directory,i-SERVICES,i-SERVICES,Fasa 2,e-Directory,Direktori,Sebahagian (separa),Senarai PCO dan premis berlesen sahaja; direktori pegawai dan pejabat DOA belum ada.
+iservices::e-Pay,i-SERVICES,i-SERVICES,Fasa 2,e-Pay,Kutipan Hasil,Sebahagian (separa),Bayaran FPX dan iGFMAS masih simulasi; gerbang bayaran sebenar belum ada.
+iservices::e-Price,i-SERVICES,i-SERVICES,Fasa 2,e-Price,Rujukan Harga,Sebahagian (separa),Ketersediaan stok dan lokasi premis belum ada; trend harga mengikut bulan belum ada kerana hanya harga semasa disimpan.
+iservices::myFile,i-SERVICES,i-SERVICES,Fasa 2,myFile,Pengurusan Fail,Sebahagian (separa),"Semakan status ikut nombor sijil, lesen atau resit sahaja; jejak fail belum ada."
+iservices::myMesyuarat,i-SERVICES,i-SERVICES,Fasa 2,myMesyuarat,Pengurusan Mesyuarat,Sebahagian (separa),Ahli belum mempunyai akaun sendiri: Urus Setia merekod pra-penilaian bagi pihak mereka.
+iservices::myRepositori,i-SERVICES,i-SERVICES,Fasa 2,myRepositori,Repositori Dokumen,Belum (dalam pembangunan),"SRS belum menerangkan proses repositori, jadi tiada skrin draf."
+imonitoring::Aduan Risikan,i-SURVEILLANCE,i-SURVEILLANCE,Fasa 2,Aduan Risikan,Aduan awam (risikan),Sebahagian (separa),"Aduan penguatkuasaan menjadi rekod risikan (Risikan, Pegawai Risikan membuat keputusan); di sini ia hanya dibaca dan statusnya mengikut rekod itu."
+imonitoring::e-Baja,i-SURVEILLANCE,i-SURVEILLANCE,Fasa 2,e-Baja,Kawalan Baja,Sebahagian (separa),Kini modul Pendaftaran Baja (BAJA); penguatkuasaan baja tiada dalam SRS.
