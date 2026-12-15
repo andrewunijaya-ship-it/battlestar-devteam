@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLRMP — Laporan kemajuan ADMIN · Progress Report — 14–15 Dis 2026</title>
+<style>
+  :root { --ink:#10192a; --ink2:#3d4a5f; --mut:#5b6b84; --line:#e2e6ee; --bg:#f6f7fb; --card:#fff; --navy:#12365c; --accent:#4f46e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15.5px/1.65 system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans SC","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(90deg,#0b2447,#12365c 55%,#1e3a8a); color:#fff; padding:20px 26px; position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+  header h1 { margin:0; font-size:19px; font-weight:700; }
+  header .sub { opacity:.78; font-size:13px; }
+  .switch { margin-left:auto; display:flex; gap:6px; }
+  .switch button { font:inherit; font-size:13.5px; font-weight:600; padding:6px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:#fff; color:var(--navy); border-color:#fff; }
+  main { max-width:960px; margin:0 auto; padding:22px 22px 60px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 30px; box-shadow:0 1px 2px rgba(16,25,42,.04); }
+  article[hidden] { display:none; }
+  h1 { font-size:24px; margin:0 0 6px; color:var(--navy); }
+  h2 { font-size:19px; margin:30px 0 10px; padding-top:14px; border-top:1px solid var(--line); color:var(--navy); }
+  article > h2:first-of-type { border-top:0; padding-top:0; }
+  h3 { font-size:16.5px; margin:22px 0 8px; color:var(--ink); }
+  p { margin:8px 0; color:var(--ink2); }
+  strong { color:var(--ink); }
+  code { font:13.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace; background:#eef1f8; border:1px solid #dde3ee; border-radius:4px; padding:1px 5px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f4fa; color:var(--ink); font-weight:600; }
+  td { color:var(--ink2); }
+  ul, ol { margin:8px 0 10px; padding-left:22px; color:var(--ink2); }
+  li { margin:3px 0; }
+  hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
+  .wrap { overflow-x:auto; }
+  @media (max-width:640px) { article { padding:18px 16px; } table { font-size:13px; } header h1 { font-size:16px; } }
+  @media print { header { position:static; } .switch { display:none; } article[hidden] { display:block; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Laporan Kemajuan ADMIN (Pentadbiran Sistem) · ADMIN Progress Report</h1>
+    <div class="sub">Andrew · 15 Disember 2026 · tempoh 14–15 Dis · andrew_dev @ b22324af · cabang mega @ f0db871b</div>
+  </div>
+  <div class="switch" role="group" aria-label="语言 Language">
+    <button type="button" id="btn-zh" aria-pressed="true">Bahasa Melayu</button>
+    <button type="button" id="btn-ms" aria-pressed="false">English</button>
+  </div>
+</header>
+<main>
+  <article id="art-zh" lang="ms"><table><thead><tr><th>Medan</th><th>Nilai</th></tr></thead><tbody><tr><td>Tajuk</td><td>Laporan Kemajuan — Tugasan ADMIN (Pentadbiran Sistem) + Varian «Mega + Stepper»</td></tr><tr><td>Projek</td><td>mylrmp (MyLRMP2)</td></tr><tr><td>Jenis dokumen</td><td>status-report</td></tr><tr><td>Versi</td><td>0.1</td></tr><tr><td>Tarikh</td><td>15 Disember 2026</td></tr><tr><td>Tempoh</td><td>14–15 Disember 2026</td></tr><tr><td>Penyedia</td><td>Andrew (BattleStar Workforce) — untuk Irfan</td></tr><tr><td>Baseline / ID perubahan</td><td>Tiada baseline dikeluarkan — <code>not applicable</code> (lihat §8)</td></tr><tr><td>Status</td><td>Draf untuk semakan Irfan</td></tr></tbody></table>
+<hr>
+<h2>1. Ringkasan eksekutif</h2>
+<ul>
+<li><strong>Tugasan ADMIN (T1–T7) selesai mengikut skop takrif tugasan</strong> pada <code>andrew_dev</code> @ <code>b22324af</code></li>
+</ul>
+<p>(14 Dis): menu dikumpulkan, nama diseragamkan, setiap skrin menyatakan tujuan/keadaan/langkah seterusnya, pautan «Langkah seterusnya» selepas kelulusan, gaya sebaris 98 → 0, skrin dan mesej flash dwibahasa (BM/EN), 24 fail berubah (+980/−410, tidak mengira <code>public/build</code>), 216 kunci baharu dalam <code>en.json</code>.</p>
+<ul>
+<li><strong>Hari ini (15 Dis)</strong> satu varian baharu dibina atas cabang sendiri — <code>andrew/admin-ui-mega</code>:</li>
+</ul>
+<p>mega menu «Semua menu» di bar atas, <strong>stepper</strong> susunan kerja di setiap skrin ADMIN, lencana warna lorong + nombor langkah Peta Aliran pada pautan menu yang ditempatkan (46 daripada 99), «P.Pemuka» + «Notifikasi» sebaris dengan <strong>lencana merah bilangan belum baca</strong> yang sama seperti loceng di bar atas.</p>
+<ul>
+<li><strong>Kesediaan</strong>: <code>andrew_dev</code> bersih dan segerak dengan <code>origin</code>; empat cabang varian</li>
+</ul>
+<p>(<code>admin-ui-a/-b/-c/-mega</code>) sudah ditolak ke GitHub; cabang basi tempatan dipadam; tangkapan layar bukti T7 di-commit (<code>438931d</code>).</p>
+<ul>
+<li><strong>Tertunggup</strong>: T6 (09-04/09-05/09-08) menunggu model data Syafiq; beberapa perkara kecil T4/T5</li>
+</ul>
+<p>dan keputusan pemilihan varian menu (lihat §8–§9). <strong>Harapan siap 31 Dis, semakan pertengahan 22 Dis.</strong></p>
+<h2>2. Status keseluruhan</h2>
+<table><thead><tr><th>Dimensi</th><th>RAG</th><th>Bukti</th></tr></thead><tbody><tr><td>Jadual</td><td><strong>G</strong></td><td>Skop tugasan T1–T7 siap 14 Dis; varian mega + stepper tambahan 15 Dis — dalam tempoh yang sama, tiada baseline untuk dislip</td></tr><tr><td>Skop</td><td><strong>G</strong></td><td>14 commit di <code>andrew_dev</code> (14 Dis) + 9 commit di cabang mega (14–15 Dis); tiada perubahan skop di luar tugasan tanpa keputusan</td></tr><tr><td>Kos</td><td><strong>N/A</strong></td><td>Tiada penjejakan kos dalam repo</td></tr><tr><td>Kualiti</td><td><strong>G</strong></td><td>11 kelas ujian ADMIN: <strong>66 lulus / 1 dilangkau / 1001 assertion</strong> (14 Dis); cabang mega: `NavigasiTest\</td><td>AdminAliranTest<code> <strong>15 lulus / 1 dilangkau / 333 assertion</strong> setiap commit; </code>vue-tsc<code> <strong>37 ralat lama, tiada yang baharu</strong>; </code>npm run build` lulus</td></tr></tbody></table>
+<h2>3. Disiapkan dalam tempoh ini</h2>
+<h3>3.1 Tugasan ADMIN (14 Dis)</h3>
+<table><thead><tr><th>Tugasan</th><th>Apa yang siap</th><th>Bukti (commit)</th></tr></thead><tbody><tr><td>T1</td><td>Menu ADMIN dikumpul: Pengguna dan akses · Tetapan sistem · Data rujukan · Log audit (+ Rekod, Akaun, Alat projek); kad halaman berkumpulan sama seperti sisi; pilihan dirender dahulu (A/B/C) sebelum dibina (B1 dipilih)</td><td><code>d67a0dd1</code>, <code>41b4b912</code></td></tr><tr><td>T2</td><td>Satu nama satu perkara: Pengguna, Hak Akses, Permohonan Pentadbiran, Tetapan Sistem, Integrasi Sistem, Pengumuman, Data Rujukan, Zon Penguatkuasaan, Log Audit; istilah «RBAC», «SLA», «Jejak Audit» tiada lagi (grep 0); catatan lapuk eksport audit dibuang; label EN</td><td><code>d67a0dd1</code>, <code>c55fa7d0</code></td></tr><tr><td>T3</td><td>Setiap 8 skrin ADMIN: ayat tujuan + baris keadaan + tindakan seterusnya (<code>keadaan</code> / <code>keadaan2</code> pada <code>PageHeader</code>)</td><td><code>537dbf1d</code>, <code>3aa46f58</code></td></tr><tr><td>T4</td><td>Kad «Langkah seterusnya» untuk 5 borang (<code>admin.pengguna</code>, <code>admin.peranan</code>, <code>admin.permintaan_akses</code>, <code>admin.konfigurasi</code>, <code>admin.keperluan_konfigurasi</code>) → pautan ke Pengguna / Hak Akses / Tetapan Sistem, hanya bila <code>lulus</code></td><td><code>3aa46f58</code>, <code>b22324af</code></td></tr><tr><td>T5</td><td>Keadaan kosong setiap skrin; butang menunjukkan «Menyimpan…»; pengesahan untuk tindakan tidak boleh diundur (nyahaktif akaun, padam peranan, padam nilai rujukan)</td><td><code>d67a0dd1</code>, <code>3aa46f58</code></td></tr><tr><td>T7</td><td>Gaya sebaris 98 → <strong>0</strong>; <code>t()</code> pada 10 skrin ADMIN termasuk dialog, keadaan kosong, kepala jadual; <code>__()</code> untuk mesej flash (Pengguna, Tetapan Sistem, Hak Akses) dengan <code>:slot</code>; <code>en.json</code> +216 kunci</td><td><code>9a28c82b</code>, <code>3c5a3b00</code>, <code>0d584752</code>, <code>0cd18212</code>, <code>60229ae1</code>, <code>11370526</code>, <code>2f825d06</code>, <code>f864fa0e</code></td></tr><tr><td>T7 (tutup)</td><td>Teks «Langkah seterusnya» T4 untuk rekod ADMIN melalui <code>__()</code>; halaman Sejarah Log Masuk dwibahasa (tajuk/sub dinamik dengan slot)</td><td><code>b22324af</code></td></tr><tr><td>T6</td><td><strong>Belum</strong> — menunggu model data Syafiq (09-04 templat notifikasi, 09-05 tempoh proses, 09-08 kadar fi)</td><td>—</td></tr></tbody></table>
+<h3>3.2 Varian menu + perubahan 15 Dis (cabang <code>andrew/admin-ui-mega</code>, <code>f0db871b</code>)</h3>
+<table><thead><tr><th>Perubahan</th><th>Butir</th><th>Commit</th></tr></thead><tbody><tr><td>Asas varian B</td><td>Jalur panduan «Ikut urutan ini», <code>&#x27;sisi&#x27; =&gt; false</code> untuk alat projek dan pautan akaun</td><td><code>8c9ba625</code></td></tr><tr><td>Mega menu + stepper</td><td>Butang «Menu» di bar atas → panel <code>Semua menu</code> (12 lajur modul, kod + nama, halaman di bawah kapsyen sisi, dialog natif); stepper bernombor di atas setiap skrin ADMIN daripada <code>officerModuleCtx.panduan</code></td><td><code>fe6d973a</code></td></tr><tr><td>Lencana Peta Aliran</td><td><code>PetaAliran::rujukan(route)</code> + <code>rujukanBorang(type)</code>; lencana bulat warna <strong>lorong</strong> («Siapa buat»: Syarikat hijau / Pegawai biru / Pengurusan ungu / Lembaga merah tua / Sistem kelabu) + nombor langkah + rujukan <code>P1·2</code>; tooltip menamakan pelaku; <strong>46 daripada 99</strong> pautan bertanda</td><td><code>a28a83f5</code>, <code>05237cfe</code>, <code>a007862e</code></td></tr><tr><td>Legenda + maksud nombor</td><td>«Siapa buat: ● …» kembali di kepala panel; baris nota: «Lencana: warna = siapa yang buat; nombor = langkah dalam proses (P1·2 = proses P1, langkah 2). Bagi Pentadbiran Sistem, 1–5 ialah urutan kerja pada stepper.»</td><td><code>491eec57</code></td></tr><tr><td>«P.Pemuka»</td><td>Papan Pemuka → «P.Pemuka» (EN: Dashboard) supaya pasangan sebaris muat; nama penuh kekal dalam title &amp; breadcrumb</td><td><code>ed25d1f4</code></td></tr><tr><td>Satu baris</td><td>Papan Pemuka + Notifikasi sebaris (<code>.nav-baris-dua</code>)</td><td><code>a28a83f5</code></td></tr><tr><td>Lencana notifikasi</td><td>Lencana merah bilangan belum baca yang sama pada loceng bar atas dan baris «Notifikasi» sisi (3 belum baca untuk Super Admin); <code>.notif-badge</code>, <code>.nav-badge-notif</code>; <code>9+</code> bila lebih 9; tooltip «Notifikasi, :n belum dibaca»</td><td><code>f0db871b</code></td></tr></tbody></table>
+<h2>4. Cabang dan cara melihat</h2>
+<table><thead><tr><th>Cabang</th><th>Bentuk</th><th>Item ADMIN</th><th>Kumpulan</th></tr></thead><tbody><tr><td><code>andrew/admin-ui-a</code></td><td>Empat kumpulan tugas; Rekod pindah ke Pendaftaran Racun</td><td>9</td><td>4</td></tr><tr><td><code>andrew/admin-ui-b</code></td><td>Empat kumpulan + Rekod (cadangan)</td><td>12</td><td>5</td></tr><tr><td><code>andrew/admin-ui-c</code></td><td>Enam tugas + «Lagi (cari)»</td><td>6 + 6</td><td>5</td></tr><tr><td><code>andrew/admin-ui-mega</code></td><td>Mega menu bar atas + stepper + lencana Peta Aliran + P.Pemuka + lencana notifikasi</td><td>12</td><td>5</td></tr></tbody></table>
+<ul>
+<li>Semua cabang ditolak ke <code>origin</code> (<code>developer-unijaya/mylrmp2</code>), berasaskan <code>andrew_dev</code> @ <code>b22324af</code>.</li>
+<li>Demo: <code>C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c|m</code> (menukar cabang dan membuka</li>
+</ul>
+<p><code>/pegawai/modul/admin</code>); tangkapan layar: <code>C:\Users\Admin\work\lrmp-ui-tiga\</code>.</p>
+<ul>
+<li>Halaman perbandingan empat varian: artefak <code>11-artifacts/admin-ui-tiga/index.html</code> (versi 9).</li>
+</ul>
+<h2>5. Pengesahan yang dijalankan</h2>
+<p>``` andrew_dev (14 Dis): php artisan test --filter=&#x27;AddUserTest|AdminAliranTest|AdminKebenaranTest|KawalanAksesTest| DataRujukanTest|SystemConfigTest|UserLifecycleTest|ZonPenguatkuasaanTest|SuperAdminMasukSebagaiTest| AuthAuditTest|NavigasiTest&#x27;              → 66 lulus, 1 dilangkau, 1001 assertion npx vue-tsc --noEmit                        → 37 ralat (sama seperti baseline) grep -rc &#x27;style=&quot;&#x27; (9 skrin ADMIN)          → kosong (0)</p>
+<p>Cabang andrew/admin-ui-mega (14–15 Dis, setiap commit): php artisan test --filter=&#x27;NavigasiTest|AdminAliranTest&#x27; → 15 lulus, 1 dilangkau, 333 assertion npx vue-tsc --noEmit                        → 37 ralat (tiada yang baharu) npm run build                               → lulus Pelayar (1440 &amp; 390): lencana, tooltip, legenda, notifikasi 3 pada loceng &amp; sisi, tiada scroll sisi ```</p>
+<p>Semakan silang tugasan penuh (setiap keperluan + bukti): <code>02-design/admin/cross-check-andrew.md</code>.</p>
+<h2>6. Dokumen dan bukti yang dihasilkan</h2>
+<table><thead><tr><th>Dokumen</th><th>Lokasi</th></tr></thead><tbody><tr><td>Laporan ini (MS)</td><td><code>03-dev/laporan-kemajuan-admin-2026-12-15.ms.md</code></td></tr><tr><td>Senarai semak silang T1–T7</td><td><code>02-design/admin/cross-check-andrew.md</code></td></tr><tr><td>Buku kerja T3/T5/T6/T7</td><td><code>02-design/admin/workbook-t3-t5-t6-t7.md</code></td></tr><tr><td>Perbandingan 4 varian menu (tangkapan layar)</td><td><code>11-artifacts/admin-ui-tiga/</code> (v9)</td></tr><tr><td>Laporan pengenalan sistem (中文 + MS)</td><td><code>00-brief/panduan-sistem-{zh,ms}.md</code>; <code>11-artifacts/panduan-sistem/</code></td></tr><tr><td>Tangkapan layar EN sembilan skrin T7</td><td><code>02-design/admin/t7/*-en.png</code> (commit <code>438931d</code>)</td></tr><tr><td>Panduan aliran &amp; demo</td><td><code>11-artifacts/panduan-aliran/</code>, <code>admin-demo-runbook/</code>, <code>demo-runner/</code></td></tr></tbody></table>
+<h2>7. Kerosakan repo (dikemaskan 15 Dis)</h2>
+<ul>
+<li><code>andrew_dev</code>: pokok kerja bersih, segerak dengan <code>origin</code> (<code>b22324af</code>).</li>
+<li>Empat cabang varian: segerak dengan <code>origin</code>; cabang basi tempatan (<code>demo/admin-t1-<em></code>, <code>fix/</em></code></li>
+</ul>
+<p>yang sudah tergabung) dipadam.</p>
+<ul>
+<li><code>battlestar-devteam</code> (cabang <code>docs/admin-modul-artifacts</code>): tangkapan layar T7 di-commit dan</li>
+</ul>
+<p>ditolak ke <code>fork</code> (<code>438931d</code>); log pemantau dibiarkan tidak di-commit (dikemas kini oleh cron).</p>
+<ul>
+<li>Kerja bercabang tidak digabung ke <code>andrew_dev</code> sehingga varian menu dipilih (§9).</li>
+</ul>
+<h2>8. Belum siap / isu (jujur)</h2>
+<table><thead><tr><th>Perkara</th><th>Kesan</th><th>Tindakan</th></tr></thead><tbody><tr><td>T6: 09-04 templat notifikasi, 09-05 tempoh proses, 09-08 kadar fi</td><td>Skop tugasan belum lengkap</td><td>Menunggu model data Syafiq (20 Dis); bina 09-05 &amp; 09-08 dahulu</td></tr><tr><td>T1: «Alat projek» hanya dikumpulkan, belum ditapis untuk Super Admin sahaja</td><td>Keperluan T1 separa</td><td>Tambah <code>&#x27;can&#x27;</code> / semakan peranan (keputusan §9)</td></tr><tr><td>T3: halaman modul belum ada blok «Permohonan Pentadbiran menunggu»</td><td>Keperluan T3 separa</td><td>Guna kad <code>tindakan</code> seperti modul lain</td></tr><tr><td>T4: «tandakan selesai selepas perubahan dibuat» belum ada</td><td>T4 separa</td><td>Perlu keputusan (S-071) atau butang «Tandakan selesai»</td></tr><tr><td>T4: 2 tajuk (<code>admin.permintaan_akses</code>, <code>admin.keperluan_konfigurasi</code>) belum <code>__()</code></td><td>Inggeris kekal BM pada butang</td><td>Pembaikan kecil</td></tr><tr><td>T5: teks bantuan (i) tiada; nilai rujukan «Padam» bukan «Sorok» (S-135)</td><td>T5 separa</td><td>Bincang dengan Irfan (S-135)</td></tr><tr><td>Tangkapan 390 untuk semua 8 skrin; tangkapan «sebelum» per skrin</td><td>Bukti untuk Irfan kurang</td><td>Lengkapkan sebelum 22 Dis</td></tr><tr><td>496 soalan DOA terbuka</td><td>Data menunggu</td><td>Direkod dalam <code>soalan.json</code>; guna <code>[?] menunggu S-xxx</code></td></tr></tbody></table>
+<h2>9. Keputusan diperlukan</h2>
+<ul>
+<li><strong>Pilih varian menu</strong> untuk digabung ke <code>andrew_dev</code>: A, B, C atau «Mega + stepper» (disyorkan:</li>
+</ul>
+<p>B atau Mega). Digabung hanya selepas pilihan Irfan.</p>
+<ul>
+<li><strong>S-135</strong>: nilai rujukan yang digunakan — «Sorok» (cadangan buku kerja) atau «Padam» (kod hari ini).</li>
+<li><strong>S-071</strong>: perubahan dibuat automatik selepas kelulusan permohonan, atau kekal manual (pautan «Langkah seterusnya» sahaja).</li>
+<li><strong>T1</strong>: sama ada «Alat projek» perlu ditapis untuk Super Admin sahaja atau cukup keluar dari sisi.</li>
+</ul>
+<h2>10. Rancangan tempoh berikut</h2>
+<table><thead><tr><th>Perkara</th><th>Pemilik</th><th>Tarikh</th></tr></thead><tbody><tr><td>Semakan pertengahan dengan Irfan (tugasan + varian menu)</td><td>Andrew</td><td>22 Dis</td></tr><tr><td>T6: 09-05 tempoh proses, 09-08 kadar fi, kemudian 09-04 templat notifikasi</td><td>Andrew</td><td>31 Dis (model Syafiq 20 Dis)</td></tr><tr><td>Kemas T4 (tandakan selesai / 2 tajuk), T5 (i), T1 tapisan, tangkapan 390 &amp; «sebelum»</td><td>Andrew</td><td>sebelum 22 Dis</td></tr><tr><td>Gabung varian pilihan ke <code>andrew_dev</code></td><td>Andrew</td><td>selepas pilihan Irfan</td></tr></tbody></table>
+<h2>11. Ringkasan varians</h2>
+<p>Tiada baseline pernah dikeluarkan untuk projek ini: <strong>laluan kritikal bergerak: <code>not applicable</code>; penampan digunakan: <code>not applicable</code></strong>. Kerja tempoh ini dilaporkan dalam hari bekerja: <strong>2 hari bekerja (14–15 Dis 2026)</strong> — semua kerja di bawah pemilik Andrew.</p>
+<hr>
+<h3>Lampiran A — Commit <code>andrew_dev</code> (14 Dis 2026, <code>163e8b84..b22324af</code>)</h3>
+<p>``<code> b22324af feat(admin): T4 next-step texts and the sign-in history read in English f864fa0e fix(admin): type-safe t() slots and English reference-field labels 2f825d06 feat(admin): server flashes read in English too (T7 i18n, batch 4) 11370526 feat(admin): the remaining ADMIN screens read in English (T7 i18n, batch 3) 60229ae1 feat(admin): Log Audit reads in English (T7 i18n, batch 2) 0cd18212 feat(admin): Tetapan Sistem, Hak Akses and Pengguna read in English (T7 i18n, batch 1) 0d584752 refactor(admin): the last ADMIN screens carry no inline styles (T7) 3c5a3b00 refactor(admin): Hak Akses moves to classes (T7) 9a28c82b refactor(admin): Tetapan Sistem carries no inline styles (T7, first page) 3aa46f58 feat(admin): T3 on the remaining screens and the T4 next-step card 537dbf1d feat(admin): each ADMIN screen states its purpose, state and next step (T3, first four screens) 41b4b912 docs(admin): strategi review of Pentadbiran Sistem (A-F), pre-build basis for T1/T2 c55fa7d0 chore(admin): English labels for the regrouped menu and captions (T2) d67a0dd1 feat(admin): regroup Pentadbiran Sistem menu, one name per thing, group the module cards (T1/T2) </code>``</p>
+<h3>Lampiran B — Commit cabang <code>andrew/admin-ui-mega</code></h3>
+<p>``<code> f0db871b feat(admin): the sidebar «Notifikasi» row carries the same red unread number as the bell in the top bar 491eec57 feat(admin): mega menu — «Siapa buat» legend back in the head + a line saying what a badge means a007862e feat(admin): tag every menu page that the flow map places; drop the legend from the mega menu 05237cfe feat(admin): guide badges follow the flow map&#x27;s «Siapa buat» lanes again; legend in the mega menu, actor in the tooltip ed25d1f4 feat(admin): nav menu shortens Papan Pemuka to «P.Pemuka» so the one-row pair reads even eeb7eaa3 feat(admin): nav guide badges and stepper coloured by process (P1..P5), lane kept in the title a28a83f5 feat(admin): flow-map colour labels and step numbers in the nav; Papan Pemuka + Notifikasi share one row fe6d973a feat(admin): T1 variant «mega + stepper» — mega menu in the top bar, work-order stepper on ADMIN pages 8c9ba625 feat(admin): T1 hint — numbered «Ikut urutan ini» strip on the module page, sidebar trimmed to the work items </code>``</p>
+<h3>Lampiran C — Fail utama yang berubah (<code>andrew_dev</code>, 24 fail, tidak mengira <code>public/build</code>)</h3>
+<ul>
+<li><code>config/mylrmp-modules.php</code> — kumpulan menu, label, kad berkumpulan, <code>panduan</code></li>
+<li><code>app/Http/Middleware/HandleInertiaRequests.php</code> — <code>officerNav</code> / <code>officerModuleCtx</code> (panduan, peta, langkah)</li>
+<li><code>app/Support/PetaAliran.php</code>, <code>config/mylrmp-peta.php</code> — <code>rujukan()</code>, <code>rujukanBorang()</code>, <code>officer.rujukan.index</code> → P4·3</li>
+<li><code>app/Http/Controllers/Officer/SpecApplicationController.php</code> — <code>langkahAdmin()</code> (5 borang) + <code>__()</code></li>
+<li><code>app/Http/Controllers/Officer/{UserController,SystemConfigController,AccessControlController}.php</code> — flash <code>__()</code></li>
+<li><code>resources/js/Pages/Officer/…</code> — 10 skrin ADMIN (gaya, <code>t()</code>, keadaan, langkah seterusnya)</li>
+<li><code>resources/js/Layouts/OfficerLayout.vue</code>, <code>resources/js/Components/MegaMenu.vue</code>, <code>resources/css/app.css</code></li>
+<li><code>resources/lang/en.json</code> (+216 kunci), <code>tests/Feature/{NavigasiTest,AdminAliranTest}.php</code></li>
+</ul></article>
+  <article id="art-ms" lang="en" hidden><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Title</td><td>Progress Report — ADMIN (Pentadbiran Sistem) Task + the «Mega + Stepper» Variant</td></tr><tr><td>Project</td><td>mylrmp (MyLRMP2)</td></tr><tr><td>Document type</td><td>status-report</td></tr><tr><td>Version</td><td>0.1</td></tr><tr><td>Date</td><td>15 December 2026</td></tr><tr><td>Period</td><td>14–15 December 2026</td></tr><tr><td>Prepared by</td><td>Andrew (BattleStar Workforce) — for Irfan</td></tr><tr><td>Baseline / Change ID</td><td>No baseline issued — <code>not applicable</code> (see §11)</td></tr><tr><td>Status</td><td>Draft for Irfan&#x27;s review</td></tr></tbody></table>
+<hr>
+<h2>1. Executive summary</h2>
+<ul>
+<li><strong>The ADMIN task (T1–T7) is complete within the scope the brief defines</strong> on <code>andrew_dev</code> @ <code>b22324af</code></li>
+</ul>
+<p>(14 Dec): menu grouped, names unified, every screen states purpose/state/next step, the «Langkah seterusnya» links after approval, inline styles 98 → 0, screens and flash messages bilingual (BM/EN), 24 files changed (+980/−410, excluding <code>public/build</code>), 216 new keys in <code>en.json</code>.</p>
+<ul>
+<li><strong>Today (15 Dec)</strong> a new variant was built on its own branch — <code>andrew/admin-ui-mega</code>: a mega menu «Semua</li>
+</ul>
+<p>menu» in the top bar, a <strong>stepper</strong> of the work order on every ADMIN screen, lane-coloured badges with the flow-map step numbers on the menu links the map places (46 of 99), «P.Pemuka» + «Notifikasi» on one row with the <strong>same red unread badge</strong> as the top-bar bell.</p>
+<ul>
+<li><strong>Readiness</strong>: <code>andrew_dev</code> clean and in sync with <code>origin</code>; the four variant branches (<code>admin-ui-a/-b/-c/-mega</code>)</li>
+</ul>
+<p>pushed to GitHub; stale local branches deleted; T7 evidence screenshots committed (<code>438931d</code>).</p>
+<ul>
+<li><strong>Open</strong>: T6 (09-04/09-05/09-08) waits on Syafiq&#x27;s data model; a few small T4/T5 items and the menu-variant</li>
+</ul>
+<p>choice (see §8–§9). <strong>Target 31 Dec, mid-review 22 Dec.</strong></p>
+<h2>2. Overall status</h2>
+<table><thead><tr><th>Dimension</th><th>RAG</th><th>Evidence</th></tr></thead><tbody><tr><td>Schedule</td><td><strong>G</strong></td><td>T1–T7 scope done 14 Dec; the mega + stepper variant 15 Dec — within the same period, no baseline to slip against</td></tr><tr><td>Scope</td><td><strong>G</strong></td><td>14 commits on <code>andrew_dev</code> (14 Dec) + 9 commits on the mega branch (14–15 Dec); no scope change outside the brief without a decision</td></tr><tr><td>Cost</td><td><strong>N/A</strong></td><td>No cost tracking in the repo</td></tr><tr><td>Quality</td><td><strong>G</strong></td><td>11 ADMIN test classes: <strong>66 passed / 1 skipped / 1001 assertions</strong> (14 Dec); mega branch: `NavigasiTest\</td><td>AdminAliranTest<code> <strong>15 passed / 1 skipped / 333 assertions</strong> on every commit; </code>vue-tsc<code> <strong>37 old errors, none new</strong>; </code>npm run build` passes</td></tr></tbody></table>
+<h2>3. Completed in this period</h2>
+<h3>3.1 ADMIN task (14 Dec)</h3>
+<table><thead><tr><th>Task</th><th>What is done</th><th>Evidence (commit)</th></tr></thead><tbody><tr><td>T1</td><td>ADMIN menu grouped: Pengguna dan akses · Tetapan sistem · Data rujukan · Log audit (+ Rekod, Akaun, Alat projek); module page cards grouped like the sidebar; rendered options shown first (A/B/C) before building (B1 chosen)</td><td><code>d67a0dd1</code>, <code>41b4b912</code></td></tr><tr><td>T2</td><td>One name per thing: Pengguna, Hak Akses, Permohonan Pentadbiran, Tetapan Sistem, Integrasi Sistem, Pengumuman, Data Rujukan, Zon Penguatkuasaan, Log Audit; «RBAC», «SLA», «Jejak Audit» gone (grep 0); stale audit-export note removed; EN labels</td><td><code>d67a0dd1</code>, <code>c55fa7d0</code></td></tr><tr><td>T3</td><td>Each of the 8 ADMIN screens: purpose sentence + state line + next action (<code>keadaan</code> / <code>keadaan2</code> on <code>PageHeader</code>)</td><td><code>537dbf1d</code>, <code>3aa46f58</code></td></tr><tr><td>T4</td><td>«Langkah seterusnya» card for five forms (<code>admin.pengguna</code>, <code>admin.peranan</code>, <code>admin.permintaan_akses</code>, <code>admin.konfigurasi</code>, <code>admin.keperluan_konfigurasi</code>) → link to Pengguna / Hak Akses / Tetapan Sistem, only when <code>lulus</code></td><td><code>3aa46f58</code>, <code>b22324af</code></td></tr><tr><td>T5</td><td>Empty states on every screen; buttons show «Menyimpan…»; confirmations for irreversible actions (deactivate account, delete role, delete reference value)</td><td><code>d67a0dd1</code>, <code>3aa46f58</code></td></tr><tr><td>T7</td><td>Inline styles 98 → <strong>0</strong>; <code>t()</code> on 10 ADMIN screens including dialogs, empty states, table heads; <code>__()</code> for flash messages (Pengguna, Tetapan Sistem, Hak Akses) with <code>:slot</code>; <code>en.json</code> +216 keys</td><td><code>9a28c82b</code>, <code>3c5a3b00</code>, <code>0d584752</code>, <code>0cd18212</code>, <code>60229ae1</code>, <code>11370526</code>, <code>2f825d06</code>, <code>f864fa0e</code></td></tr><tr><td>T7 (close-out)</td><td>The T4 «Langkah seterusnya» texts for ADMIN records through <code>__()</code>; the Sign-in History page bilingual (dynamic title/subtitle with slots)</td><td><code>b22324af</code></td></tr><tr><td>T6</td><td><strong>Not done</strong> — waits on Syafiq&#x27;s data model (09-04 notification templates, 09-05 process duration, 09-08 fee rates)</td><td>—</td></tr></tbody></table>
+<h3>3.2 Menu variant + changes of 15 Dec (branch <code>andrew/admin-ui-mega</code>, <code>f0db871b</code>)</h3>
+<table><thead><tr><th>Change</th><th>Detail</th><th>Commit</th></tr></thead><tbody><tr><td>Variant B base</td><td>«Ikut urutan ini» guide strip, <code>&#x27;sisi&#x27; =&gt; false</code> for project tools and account links</td><td><code>8c9ba625</code></td></tr><tr><td>Mega menu + stepper</td><td>«Menu» button in the top bar → «Semua menu» panel (12 module columns, code + name, pages under the sidebar captions, native dialog); numbered stepper above every ADMIN screen from <code>officerModuleCtx.panduan</code></td><td><code>fe6d973a</code></td></tr><tr><td>Flow-map badges</td><td><code>PetaAliran::rujukan(route)</code> + <code>rujukanBorang(type)</code>; round badge in the <strong>lane</strong> colour («Siapa buat»: Syarikat green / Pegawai blue / Pengurusan purple / Lembaga crimson / Sistem slate) + step number + <code>P1·2</code> reference; tooltip names the actor; <strong>46 of 99</strong> links tagged</td><td><code>a28a83f5</code>, <code>05237cfe</code>, <code>a007862e</code></td></tr><tr><td>Legend + badge meaning</td><td>«Siapa buat: ● …» back in the panel head; a note line: «Lencana: warna = siapa yang buat; nombor = langkah dalam proses (P1·2 = proses P1, langkah 2). Bagi Pentadbiran Sistem, 1–5 ialah urutan kerja pada stepper.»</td><td><code>491eec57</code></td></tr><tr><td>«P.Pemuka»</td><td>Papan Pemuka → «P.Pemuka» (EN: Dashboard) so the one-row pair fits; full name stays in the title and breadcrumb</td><td><code>ed25d1f4</code></td></tr><tr><td>One row</td><td>Papan Pemuka + Notifikasi side by side (<code>.nav-baris-dua</code>)</td><td><code>a28a83f5</code></td></tr><tr><td>Notification badge</td><td>The same red unread-count badge on the top-bar bell and the sidebar «Notifikasi» row (3 unread for Super Admin); <code>.notif-badge</code>, <code>.nav-badge-notif</code>; <code>9+</code> over nine; tooltip «Notifikasi, :n belum dibaca»</td><td><code>f0db871b</code></td></tr></tbody></table>
+<h2>4. Branches and how to view them</h2>
+<table><thead><tr><th>Branch</th><th>Shape</th><th>ADMIN items</th><th>Groups</th></tr></thead><tbody><tr><td><code>andrew/admin-ui-a</code></td><td>Four task groups; Rekod moves to Pendaftaran Racun</td><td>9</td><td>4</td></tr><tr><td><code>andrew/admin-ui-b</code></td><td>Four groups + Rekod (proposed)</td><td>12</td><td>5</td></tr><tr><td><code>andrew/admin-ui-c</code></td><td>Six tasks + «Lagi (cari)»</td><td>6 + 6</td><td>5</td></tr><tr><td><code>andrew/admin-ui-mega</code></td><td>Top-bar mega menu + stepper + flow-map badges + P.Pemuka + notification badge</td><td>12</td><td>5</td></tr></tbody></table>
+<ul>
+<li>All branches pushed to <code>origin</code> (<code>developer-unijaya/mylrmp2</code>), based on <code>andrew_dev</code> @ <code>b22324af</code>.</li>
+<li>Demo: <code>C:\Users\Admin\work\lrmp-demo-runner\TUKAR-UI.cmd a|b|c|m</code> (switches the branch and opens</li>
+</ul>
+<p><code>/pegawai/modul/admin</code>); screenshots: <code>C:\Users\Admin\work\lrmp-ui-tiga\</code>.</p>
+<ul>
+<li>Four-variant comparison page: artifact <code>11-artifacts/admin-ui-tiga/index.html</code> (version 9).</li>
+</ul>
+<h2>5. Verification run</h2>
+<p>``` andrew_dev (14 Dec): php artisan test --filter=&#x27;AddUserTest|AdminAliranTest|AdminKebenaranTest|KawalanAksesTest| DataRujukanTest|SystemConfigTest|UserLifecycleTest|ZonPenguatkuasaanTest|SuperAdminMasukSebagaiTest| AuthAuditTest|NavigasiTest&#x27;              → 66 passed, 1 skipped, 1001 assertions npx vue-tsc --noEmit                        → 37 errors (the same baseline) grep -rc &#x27;style=&quot;&#x27; (9 ADMIN screens)        → empty (0)</p>
+<p>Branch andrew/admin-ui-mega (14–15 Dec, every commit): php artisan test --filter=&#x27;NavigasiTest|AdminAliranTest&#x27; → 15 passed, 1 skipped, 333 assertions npx vue-tsc --noEmit                        → 37 errors (none new) npm run build                               → passes Browser (1440 &amp; 390): badges, tooltip, legend, notification 3 on bell &amp; sidebar, no side scroll ```</p>
+<p>Full cross-check of the brief (every requirement + evidence): <code>02-design/admin/cross-check-andrew.md</code>.</p>
+<h2>6. Documents and evidence produced</h2>
+<table><thead><tr><th>Document</th><th>Location</th></tr></thead><tbody><tr><td>This report (MS)</td><td><code>03-dev/laporan-kemajuan-admin-2026-12-15.ms.md</code></td></tr><tr><td>This report (EN)</td><td><code>03-dev/laporan-kemajuan-admin-2026-12-15.en.md</code></td></tr><tr><td>Cross-check list T1–T7</td><td><code>02-design/admin/cross-check-andrew.md</code></td></tr><tr><td>Workbook T3/T5/T6/T7</td><td><code>02-design/admin/workbook-t3-t5-t6-t7.md</code></td></tr><tr><td>Four-variant menu comparison (screenshots)</td><td><code>11-artifacts/admin-ui-tiga/</code> (v9)</td></tr><tr><td>System onboarding report (中文 + MS)</td><td><code>00-brief/panduan-sistem-{zh,ms}.md</code>; <code>11-artifacts/panduan-sistem/</code></td></tr><tr><td>EN screenshots of the nine T7 screens</td><td><code>02-design/admin/t7/*-en.png</code> (commit <code>438931d</code>)</td></tr><tr><td>Flow handbook &amp; demo</td><td><code>11-artifacts/panduan-aliran/</code>, <code>admin-demo-runbook/</code>, <code>demo-runner/</code></td></tr></tbody></table>
+<h2>7. Repo tidy (done 15 Dec)</h2>
+<ul>
+<li><code>andrew_dev</code>: clean working tree, in sync with <code>origin</code> (<code>b22324af</code>).</li>
+<li>Four variant branches: in sync with <code>origin</code>; stale local branches (<code>demo/admin-t1-<em></code>, merged <code>fix/</em></code>) deleted.</li>
+<li><code>battlestar-devteam</code> (branch <code>docs/admin-modul-artifacts</code>): T7 screenshots committed and pushed to <code>fork</code></li>
+</ul>
+<p>(<code>438931d</code>); monitor logs left uncommitted (updated by cron).</p>
+<ul>
+<li>No variant branch merged into <code>andrew_dev</code> until the menu variant is chosen (§9).</li>
+</ul>
+<h2>8. Not done / issues (plainly)</h2>
+<table><thead><tr><th>Item</th><th>Impact</th><th>Action</th></tr></thead><tbody><tr><td>T6: 09-04 notification templates, 09-05 process duration, 09-08 fee rates</td><td>Brief scope incomplete</td><td>Waiting on Syafiq&#x27;s data model (20 Dec); build 09-05 &amp; 09-08 first</td></tr><tr><td>T1: «Alat projek» only grouped, not yet gated to Super Admin</td><td>T1 partly</td><td>Add <code>&#x27;can&#x27;</code> / role check (decision §9)</td></tr><tr><td>T3: module page lacks the «Permohonan Pentadbiran menunggu» block</td><td>T3 partly</td><td>Reuse the <code>tindakan</code> card other modules use</td></tr><tr><td>T4: «mark complete after the change is made» not built</td><td>T4 partly</td><td>Needs a decision (S-071) or a «Tandakan selesai» button</td></tr><tr><td>T4: two titles (<code>admin.permintaan_akses</code>, <code>admin.keperluan_konfigurasi</code>) not through <code>__()</code></td><td>English keeps Malay on those buttons</td><td>Small fix</td></tr><tr><td>T5: (i) help text missing; reference values use «Padam» not «Sorok» (S-135)</td><td>T5 partly</td><td>Discuss with Irfan (S-135)</td></tr><tr><td>390 screenshots for all 8 screens; per-screen «before» screenshots</td><td>Evidence for Irfan incomplete</td><td>Complete before 22 Dec</td></tr><tr><td>496 open DOA questions</td><td>Data pending</td><td>Recorded in <code>soalan.json</code>; use <code>[?] menunggu S-xxx</code></td></tr></tbody></table>
+<h2>9. Decisions needed</h2>
+<ul>
+<li><strong>Pick the menu variant</strong> to merge into <code>andrew_dev</code>: A, B, C or «Mega + stepper» (recommended: B or Mega).</li>
+</ul>
+<p>Merge only after Irfan chooses.</p>
+<ul>
+<li><strong>S-135</strong>: used reference values — «Sorok» (workbook proposal) or «Padam» (today&#x27;s code).</li>
+<li><strong>S-071</strong>: changes made automatically after an application is approved, or kept manual (the «Langkah seterusnya» link only).</li>
+<li><strong>T1</strong>: whether «Alat projek» must be gated to Super Admin or leaving the sidebar is enough.</li>
+</ul>
+<h2>10. Plan for the next period</h2>
+<table><thead><tr><th>Item</th><th>Owner</th><th>Date</th></tr></thead><tbody><tr><td>Mid-review with Irfan (task + menu variant)</td><td>Andrew</td><td>22 Dec</td></tr><tr><td>T6: 09-05 process duration, 09-08 fee rates, then 09-04 notification templates</td><td>Andrew</td><td>31 Dec (Syafiq&#x27;s model 20 Dec)</td></tr><tr><td>Close T4 (mark complete / two titles), T5 (i), T1 gate, 390 &amp; «before» screenshots</td><td>Andrew</td><td>before 22 Dec</td></tr><tr><td>Merge the chosen variant into <code>andrew_dev</code></td><td>Andrew</td><td>after Irfan picks</td></tr></tbody></table>
+<h2>11. Variance summary</h2>
+<p>No baseline was ever issued for this project: <strong>critical path moved: <code>not applicable</code>; buffer consumed: <code>not applicable</code></strong>. The period&#x27;s work is reported in working days: <strong>2 working days (14–15 Dec 2026)</strong> — all work under Andrew&#x27;s ownership.</p>
+<hr>
+<h3>Appendix A — Commits on <code>andrew_dev</code> (14 Dec 2026, <code>163e8b84..b22324af</code>)</h3>
+<p>``<code> b22324af feat(admin): T4 next-step texts and the sign-in history read in English f864fa0e fix(admin): type-safe t() slots and English reference-field labels 2f825d06 feat(admin): server flashes read in English too (T7 i18n, batch 4) 11370526 feat(admin): the remaining ADMIN screens read in English (T7 i18n, batch 3) 60229ae1 feat(admin): Log Audit reads in English (T7 i18n, batch 2) 0cd18212 feat(admin): Tetapan Sistem, Hak Akses and Pengguna read in English (T7 i18n, batch 1) 0d584752 refactor(admin): the last ADMIN screens carry no inline styles (T7) 3c5a3b00 refactor(admin): Hak Akses moves to classes (T7) 9a28c82b refactor(admin): Tetapan Sistem carries no inline styles (T7, first page) 3aa46f58 feat(admin): T3 on the remaining screens and the T4 next-step card 537dbf1d feat(admin): each ADMIN screen states its purpose, state and next step (T3, first four screens) 41b4b912 docs(admin): strategi review of Pentadbiran Sistem (A-F), pre-build basis for T1/T2 c55fa7d0 chore(admin): English labels for the regrouped menu and captions (T2) d67a0dd1 feat(admin): regroup Pentadbiran Sistem menu, one name per thing, group the module cards (T1/T2) </code>``</p>
+<h3>Appendix B — Commits on branch <code>andrew/admin-ui-mega</code></h3>
+<p>``<code> f0db871b feat(admin): the sidebar «Notifikasi» row carries the same red unread number as the bell in the top bar 491eec57 feat(admin): mega menu — «Siapa buat» legend back in the head + a line saying what a badge means a007862e feat(admin): tag every menu page that the flow map places; drop the legend from the mega menu 05237cfe feat(admin): guide badges follow the flow map&#x27;s «Siapa buat» lanes again; legend in the mega menu, actor in the tooltip ed25d1f4 feat(admin): nav menu shortens Papan Pemuka to «P.Pemuka» so the one-row pair reads even eeb7eaa3 feat(admin): nav guide badges and stepper coloured by process (P1..P5), lane kept in the title a28a83f5 feat(admin): flow-map colour labels and step numbers in the nav; Papan Pemuka + Notifikasi share one row fe6d973a feat(admin): T1 variant «mega + stepper» — mega menu in the top bar, work-order stepper on ADMIN pages 8c9ba625 feat(admin): T1 hint — numbered «Ikut urutan ini» strip on the module page, sidebar trimmed to the work items </code>``</p>
+<h3>Appendix C — Main files changed (<code>andrew_dev</code>, 24 files, excluding <code>public/build</code>)</h3>
+<ul>
+<li><code>config/mylrmp-modules.php</code> — menu groups, labels, grouped cards, <code>panduan</code></li>
+<li><code>app/Http/Middleware/HandleInertiaRequests.php</code> — <code>officerNav</code> / <code>officerModuleCtx</code> (panduan, peta, langkah)</li>
+<li><code>app/Support/PetaAliran.php</code>, <code>config/mylrmp-peta.php</code> — <code>rujukan()</code>, <code>rujukanBorang()</code>, <code>officer.rujukan.index</code> → P4·3</li>
+<li><code>app/Http/Controllers/Officer/SpecApplicationController.php</code> — <code>langkahAdmin()</code> (5 forms) + <code>__()</code></li>
+<li><code>app/Http/Controllers/Officer/{UserController,SystemConfigController,AccessControlController}.php</code> — flash <code>__()</code></li>
+<li><code>resources/js/Pages/Officer/…</code> — 10 ADMIN screens (styles, <code>t()</code>, states, next step)</li>
+<li><code>resources/js/Layouts/OfficerLayout.vue</code>, <code>resources/js/Components/MegaMenu.vue</code>, <code>resources/css/app.css</code></li>
+<li><code>resources/lang/en.json</code> (+216 keys), <code>tests/Feature/{NavigasiTest,AdminAliranTest}.php</code></li>
+</ul></article>
+</main>
+<script>
+  const bz = document.getElementById('btn-zh'), bm = document.getElementById('btn-ms');
+  const az = document.getElementById('art-zh'), am = document.getElementById('art-ms');
+  const pilih = (zh) => {
+    az.hidden = !zh; am.hidden = zh;
+    bz.setAttribute('aria-pressed', zh ? 'true' : 'false');
+    bm.setAttribute('aria-pressed', zh ? 'false' : 'true');
+    document.documentElement.lang = zh ? 'ms' : 'en';
+  };
+  bz.addEventListener('click', () => pilih(true));
+  bm.addEventListener('click', () => pilih(false));
+</script>
+</body>
+</html>
