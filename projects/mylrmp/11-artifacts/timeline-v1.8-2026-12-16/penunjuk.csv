@@ -1,0 +1,7 @@
+﻿penunjuk,formula,bacaan,sasaran,kekerapan
+Tugasan daun siap (%),bil peratus=100 ÷ 404,0%,100% pada tarikh siap,Dua minggu
+Liputan pautan peringkat daun,daun dengan pautan ÷ 404,199/404 (49.3%),≥ 90% (CPM boleh dipercayai),Bulanan
+Pautan melibatkan tugas ringkasan,pautan dgn ringkasan ÷ 361,171/361 (47.4%),≤ 10%,Bulanan
+Tugasan lewat tarikh (tamat < 15 Dis 2026),"bil tamat < hari ini, 0%",80,0,Mingguan
+Fasa sedang berjalan (15 Dis 2026),mula ≤ hari ini ≤ tamat,"2 (PEMBANGUNAN SISTEM, Pembekalan SQL Server)",—,Bulanan
+Ralat pengesahan jadual (validate-schedule.py),bil ralat,"0 ralat, 0 amaran",0,Setiap perubahan

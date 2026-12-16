@@ -1,0 +1,631 @@
+﻿id,wbs,nama,fasa,jenis,mula,tamat,hari,bulan,pautan,peratus
+1,1,Projek Pembangunan Sistem Bersepadu Racun Makhluk Perosak (myLRMP),(induk) Projek Pembangunan Sistem Bersepadu Racun Makhluk Perosak (myLRMP),Ringkasan,2026-06-15,2029-08-08,823.0,2026-06,0,0.0
+2,1.1,Pengurusan Projek MyLRMP,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-06-15,2026-11-30,121.0,2026-06,0,0.0
+3,1.1.1,Permulaan Projek & Kick-Off,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-06-15,2026-07-09,19.0,2026-06,0,0.0
+4,1.1.1.1,Permulaan Projek,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-06-15,2026-06-17,3.0,2026-06,0,0.0
+5,1.1.1.2,Penentuan & mobilisasi pasukan projek,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-06-18,2026-06-24,5.0,2026-06,1,0.0
+6,1.1.1.3,Penyediaan Kick-Off Meeting,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-06-25,2026-07-08,10.0,2026-06,1,0.0
+7,1.1.1.3.1,Penyediaan pembentangan,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-06-25,2026-07-01,5.0,2026-06,0,0.0
+8,1.1.1.3.2,Semakan dokumen kick-off,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-02,2026-07-03,2.0,2026-07,1,0.0
+9,1.1.1.3.3,Penetapan saluran komunikasi rasmi,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-06,2026-07-08,3.0,2026-07,1,0.0
+10,1.1.1.4,Mesyuarat Kick-Off,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-09,2026-07-09,1.0,2026-07,1,0.0
+1019,1.1.2,Pelan Pembangunan Sistem (PPS),Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-07-10,2026-07-24,11.0,2026-07,1,0.0
+1020,1.1.2.1,Penyediaan Pelan Pembangunan Sistem,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-10,2026-07-21,8.0,2026-07,0,0.0
+1021,1.1.2.2,Semakan Pelan Pembangunan Sistem,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-22,2026-07-24,3.0,2026-07,1,0.0
+1022,1.1.2.3,Pengesahan PPS,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-07-24,2026-07-24,0.0,2026-07,1,0.0
+1023,1.1.2.3.1,Sign Off,Projek · Pengurusan Projek MyLRMP,Milestone,2026-07-24,2026-07-24,0.0,2026-07,0,0.0
+12,1.1.3,Pelan Pengurusan Projek (PMP),Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-07-10,2026-07-24,11.0,2026-07,1,0.0
+13,1.1.3.1,Penyediaan Pelan Pengurusan Projek,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-10,2026-07-21,8.0,2026-07,0,0.0
+14,1.1.3.2,Semakan Pelan Pengurusan Projek,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-22,2026-07-24,3.0,2026-07,1,0.0
+15,1.1.3.3,Pengesahan PMP,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-07-24,2026-07-24,0.0,2026-07,1,0.0
+16,1.1.3.3.1,Sign Off,Projek · Pengurusan Projek MyLRMP,Milestone,2026-07-24,2026-07-24,0.0,2026-07,0,0.0
+17,1.1.4,Formalisasi Kontrak,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-07-27,2026-11-30,91.0,2026-07,2,0.0
+18,1.1.4.1,Penyediaan Draf Kontrak,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-07-27,2026-10-16,60.0,2026-07,0,0.0
+19,1.1.4.2,Semakan Kontrak oleh kedua-dua pihak,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-10-19,2026-11-27,30.0,2026-10,1,0.0
+20,1.1.4.3,Proses formalize & meterai kontrak,Projek · Pengurusan Projek MyLRMP,Ringkasan,2026-11-30,2026-11-30,1.0,2026-11,1,0.0
+21,1.1.4.3.1,Sign Off,Projek · Pengurusan Projek MyLRMP,Tugasan,2026-11-30,2026-11-30,1.0,2026-11,0,0.0
+29,1.2,Fasa Analisis & Rekabentuk + Prototaip,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-07-10,2026-10-08,65.0,2026-07,1,0.0
+30,1.2.1,Kajian Keperluan Bisnes (BRS),Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-07-10,2026-08-25,33.0,2026-07,0,0.0
+31,1.2.1.1,Persediaan bengkel BRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-07-10,2026-07-27,12.0,2026-07,0,0.0
+32,1.2.1.1.1,Penyediaan modul bengkel & soal selidik,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-07-10,2026-07-16,5.0,2026-07,0,0.0
+33,1.2.1.1.2,Pengesahan senarai peserta (min. 30 orang),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-07-17,2026-07-23,5.0,2026-07,1,0.0
+34,1.2.1.1.3,Pengesahan lokasi & logistik bengkel,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-07-24,2026-07-27,2.0,2026-07,1,0.0
+35,1.2.1.2,"Bengkel BRS Sesi 1 (min. 2 hari, min. 30 peserta, lokasi Lembah Klang/Luar LK)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-07-28,2026-07-31,4.0,2026-07,1,0.0
+36,1.2.1.2.1,Fasilitasi bengkel – rakaman keperluan bisnes sesi 1,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-07-28,2026-07-29,2.0,2026-07,0,0.0
+37,1.2.1.2.2,Penyediaan ringkasan dapatan sesi 1,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-07-30,2026-07-31,2.0,2026-07,1,0.0
+38,1.2.1.3,"Bengkel BRS Sesi 2 (min. 2 hari, min. 30 peserta)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-03,2026-08-07,5.0,2026-08,1,0.0
+39,1.2.1.3.1,Fasilitasi bengkel – rakaman keperluan bisnes sesi 2,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-03,2026-08-04,2.0,2026-08,0,0.0
+40,1.2.1.3.2,Penyediaan ringkasan dapatan sesi 2,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-05,2026-08-07,3.0,2026-08,1,0.0
+41,1.2.1.4,Penyediaan Dokumen BRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-10,2026-08-14,5.0,2026-08,1,0.0
+43,1.2.1.4.1,Cadangan penambahbaikan proses sedia ada,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-10,2026-08-12,3.0,2026-08,0,0.0
+44,1.2.1.4.2,Semakan dalaman BRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-13,2026-08-14,2.0,2026-08,1,0.0
+45,1.2.1.5,Semakan BRS oleh DOA & pemegang taruh,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-17,2026-08-24,6.0,2026-08,1,0.0
+46,1.2.1.5.1,"Sesi semakan dengan Pegawai DOA (penglibatan SME, BA, System Owner)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-17,2026-08-18,2.0,2026-08,0,0.0
+47,1.2.1.5.2,Pindaan berdasarkan maklum balas pemegang taruh,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-19,2026-08-20,2.0,2026-08,1,0.0
+48,1.2.1.5.3,Versi final BRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-21,2026-08-24,2.0,2026-08,1,0.0
+49,1.2.1.6,Pengesahan & Sign-Off BRS oleh DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-25,2026-08-25,1.0,2026-08,1,0.0
+50,1.2.1.6.1,Sign Off,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-25,2026-08-25,1.0,2026-08,0,0.0
+51,1.2.2,Spesifikasi Keperluan Sistem (SRS),Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-17,2026-10-06,37.0,2026-08,1,0.0
+52,1.2.2.1,Persediaan bengkel SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-17,2026-08-18,2.0,2026-08,0,0.0
+53,1.2.2.1.1,Penyediaan modul bengkel SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-17,2026-08-18,2.0,2026-08,0,0.0
+54,1.2.2.1.2,Pengesahan senarai peserta (min. 10 orang),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-17,2026-08-18,2.0,2026-08,0,0.0
+55,1.2.2.2,"Bengkel SRS Sesi 1 (min. 2 hari, min. 10 peserta)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-08-26,2026-08-31,4.0,2026-08,2,0.0
+56,1.2.2.2.1,Pemodelan use case & fungsi sistem,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-26,2026-08-27,2.0,2026-08,0,0.0
+57,1.2.2.2.2,Analisis jurang (Gap Analysis) sistem sedia ada,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-08-28,2026-08-31,2.0,2026-08,1,0.0
+58,1.2.2.3,"Bengkel SRS Sesi 2 (min. 2 hari, min. 10 peserta)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-10,2026-09-15,4.0,2026-09,1,0.0
+59,1.2.2.3.1,Keperluan bukan fungsian & kekangan sistem,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-10,2026-09-11,2.0,2026-09,0,0.0
+60,1.2.2.3.2,Pengesahan keperluan dengan pemegang taruh,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-14,2026-09-15,2.0,2026-09,1,0.0
+61,1.2.2.4,Penyediaan Dokumen SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-22,5.0,2026-09,1,0.0
+62,1.2.2.4.1,Pemodelan fungsi sistem,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+63,1.2.2.4.2,Pemodelan use case (UML),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+64,1.2.2.4.3,Pemodelan keperluan data,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+65,1.2.2.4.4,Pemodelan proses sistem & keperluan bukan fungsian,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+66,1.2.2.5,Semakan & Pengesahan SRS oleh DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-23,2026-10-06,10.0,2026-09,1,0.0
+67,1.2.2.5.1,Semakan dalaman & semakan DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-23,2026-09-29,5.0,2026-09,0,0.0
+68,1.2.2.5.2,Pindaan & kemaskini SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-30,2026-10-01,2.0,2026-09,1,0.0
+69,1.2.2.5.3,Versi final SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-02,2026-10-05,2.0,2026-10,1,0.0
+70,1.2.2.5.4,Sign-Off SRS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-06,2026-10-06,1.0,2026-10,1,0.0
+72,1.2.3,Spesifikasi Rekabentuk Sistem (SDS),Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-10-07,16.0,2026-09,1,0.0
+73,1.2.3.1,Rekabentuk Arkitektur Sistem,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+75,1.2.3.1.1,Pelan infrastruktur – Dev / Staging / Production,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+77,1.2.3.2,Rekabentuk UI/UX,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+78,1.2.3.2.1,"Wireframe & mockup skrin utama (GUI, mesra OKU)",Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+79,1.2.3.2.2,Panduan gaya korporat (style guide & template),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+81,1.2.3.3,Rekabentuk Pangkalan Data,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+82,1.2.3.3.1,ERD & skema pangkalan data (RDBMS open source),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+83,1.2.3.3.2,Kamus Data (DDSA Jabatan Digital Negara),Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+84,1.2.3.3.3,Reka bentuk Stored Procedure & scheduled events,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+85,1.2.3.4,Rekabentuk Integrasi & API,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+86,1.2.3.4.1,Spesifikasi REST/SOAP API untuk 14 sistem sedia ada,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+87,1.2.3.4.2,Pemetaan data integrasi & peraturan integrasi,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-22,5.0,2026-09,0,0.0
+88,1.2.3.5,Semakan & Pengesahan SDS oleh DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-23,2026-10-07,11.0,2026-09,1,0.0
+89,1.2.3.5.1,Semakan dalaman SDS,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-23,2026-09-29,5.0,2026-09,0,0.0
+90,1.2.3.5.2,Pengesahan oleh DOA & kemaskini,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-30,2026-10-06,5.0,2026-09,1,0.0
+91,1.2.3.5.3,Sign Off,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-07,2026-10-07,1.0,2026-10,1,0.0
+92,1.2.4,Prototaip Sistem,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-10-08,17.0,2026-09,1,0.0
+93,1.2.4.1,Pembangunan Prototype,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-16,2026-09-29,10.0,2026-09,0,0.0
+94,1.2.4.1.1,Prototaip,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-16,2026-09-29,10.0,2026-09,0,0.0
+97,1.2.4.2,Pembentangan Prototaip kepada DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-09-30,2026-09-30,1.0,2026-09,1,0.0
+99,1.2.4.2.1,Sesi demo & kutipan maklum balas DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-09-30,2026-09-30,1.0,2026-09,0,0.0
+101,1.2.4.3,Penambahbaikan & Pengesahan Prototaip,Projek · Fasa Analisis & Rekabentuk + Prototaip,Ringkasan,2026-10-01,2026-10-08,6.0,2026-10,1,0.0
+102,1.2.4.3.1,Pindaan prototaip berdasarkan maklum balas,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-01,2026-10-05,3.0,2026-10,0,0.0
+103,1.2.4.3.2,Pengesahan akhir prototaip oleh DOA,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-06,2026-10-07,2.0,2026-10,1,0.0
+104,1.2.4.3.3,Sign Off,Projek · Fasa Analisis & Rekabentuk + Prototaip,Tugasan,2026-10-08,2026-10-08,1.0,2026-10,1,0.0
+106,1.3,PEMBANGUNAN SISTEM,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2028-09-08,501.0,2026-10,1,0.0
+107,1.3.1,Fasa 1,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2027-07-14,199.0,2026-10,0,0.0
+832,1.3.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2027-04-09,131.0,2026-10,0,0.0
+603,1.3.1.1.1,Modul Admin – Pengurusan Sistem & Kawalan Akses,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2026-12-23,54.0,2026-10,0,0.0
+604,1.3.1.1.1.1,"Pengurusan Pengguna (User Management) – tambah, edit, padam, aktif/nyahaktif",Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2026-10-22,10.0,2026-10,0,0.0
+605,1.3.1.1.1.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-10-09,2026-10-20,8.0,2026-10,0,0.0
+606,1.3.1.1.1.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-10-21,2026-10-22,2.0,2026-10,1,0.0
+607,1.3.1.1.1.2,Kawalan Akses berasaskan peranan (RBAC – Role/Permission Mapping),Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-23,2026-11-05,10.0,2026-10,1,0.0
+608,1.3.1.1.1.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-10-23,2026-11-03,8.0,2026-10,0,0.0
+609,1.3.1.1.1.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-04,2026-11-05,2.0,2026-11,1,0.0
+610,1.3.1.1.1.3,"Konfigurasi Sistem – parameter, aliran kerja free-flow, kawalan pegawai",Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-11-06,2026-11-17,8.0,2026-11,1,0.0
+611,1.3.1.1.1.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-06,2026-11-13,6.0,2026-11,0,0.0
+612,1.3.1.1.1.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-16,2026-11-17,2.0,2026-11,1,0.0
+613,1.3.1.1.1.4,Log Aktiviti & Jejak Audit (Audit Trail) – rekod semua transaksi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-11-18,2026-11-27,8.0,2026-11,1,0.0
+614,1.3.1.1.1.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-18,2026-11-25,6.0,2026-11,0,0.0
+615,1.3.1.1.1.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-26,2026-11-27,2.0,2026-11,1,0.0
+616,1.3.1.1.1.5,Kawalan sesi pengguna – auto log-out selepas idle 15 minit,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-11-30,2026-12-04,5.0,2026-11,1,0.0
+617,1.3.1.1.1.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-30,2026-12-02,3.0,2026-11,0,0.0
+618,1.3.1.1.1.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-03,2026-12-04,2.0,2026-12,1,0.0
+619,1.3.1.1.1.6,"Keselamatan: MFA/2SV, enkripsi HTTPS, Kriptografi Hibrid PQC",Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-07,2026-12-16,8.0,2026-12,1,0.0
+620,1.3.1.1.1.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-07,2026-12-14,6.0,2026-12,0,0.0
+621,1.3.1.1.1.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-15,2026-12-16,2.0,2026-12,1,0.0
+622,1.3.1.1.1.7,Ujian unit keseluruhan modul Admin,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-17,2026-12-23,5.0,2026-12,1,0.0
+623,1.3.1.1.1.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-17,2026-12-21,3.0,2026-12,0,0.0
+624,1.3.1.1.1.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-22,2026-12-23,2.0,2026-12,1,0.0
+108,1.3.1.1.2,Modul Racun – Pendaftaran & Pensijilan Produk RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-24,2027-04-09,77.0,2026-12,1,0.0
+109,1.3.1.1.2.1,"e-Daftar – Pendaftaran Baharu: Komoditi, Proprietary, Data Waiver, Tukar Sumber",Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-24,2027-01-13,15.0,2026-12,0,0.0
+110,1.3.1.1.2.1.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-24,2027-01-08,12.0,2026-12,0,0.0
+111,1.3.1.1.2.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-11,2027-01-13,3.0,2027-01,1,0.0
+112,1.3.1.1.2.2,e-Daftar – Pendaftaran Baharu: Perubahan Komposisi Minor,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-14,2027-01-27,10.0,2027-01,1,0.0
+113,1.3.1.1.2.2.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-14,2027-01-22,7.0,2027-01,0,0.0
+114,1.3.1.1.2.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-25,2027-01-27,3.0,2027-01,1,0.0
+115,1.3.1.1.2.3,e-Daftar – Pendaftaran Semula (setiap 5 tahun sekali),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-28,2027-02-10,10.0,2027-01,1,0.0
+116,1.3.1.1.2.3.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-28,2027-02-05,7.0,2027-01,0,0.0
+117,1.3.1.1.2.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-08,2027-02-10,3.0,2027-02,1,0.0
+118,1.3.1.1.2.4,e-Daftar – Pembatalan Sijil Pendaftaran Produk,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-11,2027-02-22,8.0,2027-02,1,0.0
+119,1.3.1.1.2.4.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-11,2027-02-17,5.0,2027-02,0,0.0
+120,1.3.1.1.2.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-18,2027-02-22,3.0,2027-02,1,0.0
+121,1.3.1.1.2.5,"e-Notify – Pindaan Maklumat Borang A (tukar nama agen, alamat, premis)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-23,2027-03-04,8.0,2027-02,1,0.0
+122,1.3.1.1.2.5.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-23,2027-03-01,5.0,2027-02,0,0.0
+123,1.3.1.1.2.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-02,2027-03-04,3.0,2027-03,1,0.0
+124,1.3.1.1.2.6,e-Perawis – Pendaftaran & Pewartaan Perawis Aktif Baharu dalam Jadual Pertama,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-05,2027-03-16,8.0,2027-03,1,0.0
+125,1.3.1.1.2.6.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-05,2027-03-11,5.0,2027-03,0,0.0
+126,1.3.1.1.2.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-12,2027-03-16,3.0,2027-03,1,0.0
+127,1.3.1.1.2.7,Sistem pembayaran fi permohonan (integrasi MyDoaXchange & eTerimaan),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-17,2027-03-26,8.0,2027-03,1,0.0
+128,1.3.1.1.2.7.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-17,2027-03-23,5.0,2027-03,0,0.0
+129,1.3.1.1.2.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-24,2027-03-26,3.0,2027-03,1,0.0
+130,1.3.1.1.2.8,"Dashboard & laporan statistik e-Cert (Excel, PDF, CSV format)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-29,2027-04-02,5.0,2027-03,1,0.0
+131,1.3.1.1.2.8.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-29,2027-03-30,2.0,2027-03,0,0.0
+132,1.3.1.1.2.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-31,2027-04-02,3.0,2027-03,1,0.0
+133,1.3.1.1.2.9,Ujian unit keseluruhan modul e-Cert,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-05,2027-04-09,5.0,2027-04,1,0.0
+134,1.3.1.1.2.9.1,Pembangunan kod & pangkalan data,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-05,2027-04-06,2.0,2027-04,0,0.0
+135,1.3.1.1.2.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-07,2027-04-09,3.0,2027-04,1,0.0
+136,1.3.1.1.3,Modul e-Lab – Pengurusan Analisis Makmal,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-24,2027-02-09,34.0,2026-12,1,0.0
+137,1.3.1.1.3.1,e-Piawai – Penghantaran standard piawai RMP untuk analisis makmal,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-24,2027-01-04,8.0,2026-12,0,0.0
+138,1.3.1.1.3.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-24,2026-12-31,6.0,2026-12,0,0.0
+139,1.3.1.1.3.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-01,2027-01-04,2.0,2027-01,1,0.0
+140,1.3.1.1.3.2,e-Cerakin – Penghantaran sampel rampasan serbuan untuk pendakwaan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-05,2027-01-14,8.0,2027-01,1,0.0
+141,1.3.1.1.3.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-05,2027-01-12,6.0,2027-01,0,0.0
+142,1.3.1.1.3.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-13,2027-01-14,2.0,2027-01,1,0.0
+143,1.3.1.1.3.3,e-Cerakin – Penghantaran sampel post-registration monitoring kualiti,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-15,2027-01-26,8.0,2027-01,1,0.0
+144,1.3.1.1.3.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-15,2027-01-22,6.0,2027-01,0,0.0
+145,1.3.1.1.3.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-25,2027-01-26,2.0,2027-01,1,0.0
+146,1.3.1.1.3.4,Laporan Analisis Makmal & Data Statistik (format Excel/PDF),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-27,2027-02-03,6.0,2027-01,1,0.0
+147,1.3.1.1.3.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-27,2027-02-01,4.0,2027-01,0,0.0
+148,1.3.1.1.3.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-02,2027-02-03,2.0,2027-02,1,0.0
+149,1.3.1.1.3.5,Ujian unit keseluruhan modul e-Lab,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-04,2027-02-09,4.0,2027-02,1,0.0
+150,1.3.1.1.3.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-04,2027-02-05,2.0,2027-02,0,0.0
+151,1.3.1.1.3.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-08,2027-02-09,2.0,2027-02,1,0.0
+152,1.3.1.1.4,Modul e-Import – (sebahagian submodul),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-10,2027-03-24,31.0,2027-02,1,0.0
+153,1.3.1.1.4.1,Tambah Pek Saiz – permohonan & kelulusan saiz pek baharu,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-10,2027-02-23,10.0,2027-02,0,0.0
+154,1.3.1.1.4.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-10,2027-02-19,8.0,2027-02,0,0.0
+155,1.3.1.1.4.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-22,2027-02-23,2.0,2027-02,1,0.0
+156,1.3.1.1.4.2,"Tukar Label – perubahan dimensi, warna, alamat, barcode, nombor telefon, gambar",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-24,2027-03-11,12.0,2027-02,1,0.0
+157,1.3.1.1.4.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-24,2027-03-09,10.0,2027-02,0,0.0
+158,1.3.1.1.4.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-10,2027-03-11,2.0,2027-03,1,0.0
+159,1.3.1.1.4.3,Laporan & data statistik e-Label,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-12,2027-03-18,5.0,2027-03,1,0.0
+160,1.3.1.1.4.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-12,2027-03-16,3.0,2027-03,0,0.0
+161,1.3.1.1.4.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-17,2027-03-18,2.0,2027-03,1,0.0
+162,1.3.1.1.4.4,Ujian unit keseluruhan modul e-Label,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-19,2027-03-24,4.0,2027-03,1,0.0
+163,1.3.1.1.4.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-19,2027-03-22,2.0,2027-03,0,0.0
+164,1.3.1.1.4.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-23,2027-03-24,2.0,2027-03,1,0.0
+165,1.3.1.1.5,Modul i-Service – (sebahagian submodul),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-07,10.0,2027-03,1,0.0
+166,1.3.1.1.5.1,"e-Efisidu – Tambah/tukar/gugur syor tanaman, perosak, kadar, PHI",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-07,10.0,2027-03,0,0.0
+167,1.3.1.1.5.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-04-05,8.0,2027-03,0,0.0
+168,1.3.1.1.5.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-06,2027-04-07,2.0,2027-04,1,0.0
+169,1.3.1.1.5.2,e-Tox – Tukar kelas toksisiti/kebisaan produk RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-05,8.0,2027-03,0,0.0
+170,1.3.1.1.5.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+171,1.3.1.1.5.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-02,2027-04-05,2.0,2027-04,1,0.0
+172,1.3.1.1.5.3,e-Shelf – Perlanjutan tarikh luput/hayat simpan produk,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-05,8.0,2027-03,0,0.0
+173,1.3.1.1.5.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+174,1.3.1.1.5.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-02,2027-04-05,2.0,2027-04,1,0.0
+175,1.3.1.1.5.4,e-Pack – Tukar jenis pembungkusan produk RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-05,8.0,2027-03,0,0.0
+176,1.3.1.1.5.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+177,1.3.1.1.5.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-02,2027-04-05,2.0,2027-04,1,0.0
+178,1.3.1.1.5.5,e-MRL – Pelaporan & pemantauan ketidakpatuhan Maximum Residue Limit,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-05,8.0,2027-03,0,0.0
+179,1.3.1.1.5.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+180,1.3.1.1.5.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-02,2027-04-05,2.0,2027-04,1,0.0
+181,1.3.1.1.5.6,e-Case – Pelaporan kes keracunan racun perosak di Malaysia,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+182,1.3.1.1.5.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-03-30,4.0,2027-03,0,0.0
+183,1.3.1.1.5.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-31,2027-04-01,2.0,2027-03,1,0.0
+184,1.3.1.1.5.7,e-Recycle – Pemantauan program kitar semula bekas RMP di negeri,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-04-01,6.0,2027-03,0,0.0
+185,1.3.1.1.5.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-03-30,4.0,2027-03,0,0.0
+186,1.3.1.1.5.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-31,2027-04-01,2.0,2027-03,1,0.0
+187,1.3.1.1.5.8,Laporan & data statistik e-Tech,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-03-31,5.0,2027-03,0,0.0
+188,1.3.1.1.5.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-03-29,3.0,2027-03,0,0.0
+189,1.3.1.1.5.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-30,2027-03-31,2.0,2027-03,1,0.0
+190,1.3.1.1.5.9,Ujian unit keseluruhan modul e-Tech,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-25,2027-03-31,5.0,2027-03,0,0.0
+191,1.3.1.1.5.9.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-25,2027-03-29,3.0,2027-03,0,0.0
+192,1.3.1.1.5.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-30,2027-03-31,2.0,2027-03,1,0.0
+215,1.3.1.2,Integrasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-10,2027-04-16,48.0,2027-02,1,0.0
+711,1.3.1.2.1,MyDoaXchange – gerbang pembayaran FPX/MPGS,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-10,2027-03-09,20.0,2027-02,0,0.0
+712,1.3.1.2.1.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-10,2027-03-02,15.0,2027-02,0,0.0
+713,1.3.1.2.1.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-03,2027-03-09,5.0,2027-03,1,0.0
+714,1.3.1.2.2,eTerimaan DOA – penerimaan pembayaran,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-10,2027-03-19,8.0,2027-03,1,0.0
+715,1.3.1.2.2.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-10,2027-03-15,4.0,2027-03,0,0.0
+716,1.3.1.2.2.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-16,2027-03-19,4.0,2027-03,1,0.0
+218,1.3.1.2.3,Sistem e-Lesen LRMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-22,2027-04-16,20.0,2027-03,1,0.0
+718,1.3.1.2.3.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-22,2027-04-09,15.0,2027-03,0,0.0
+719,1.3.1.2.3.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-12,2027-04-16,5.0,2027-04,1,0.0
+656,1.3.1.3,Migrasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2027-03-17,114.0,2026-10,0,0.0
+678,1.3.1.3.1,myPesticide – data pendaftaran produk & penilaian teknikal,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-10-09,2026-11-11,24.0,2026-10,0,0.0
+679,1.3.1.3.1.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-10-09,2026-10-20,8.0,2026-10,0,0.0
+680,1.3.1.3.1.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-10-21,2026-10-30,8.0,2026-10,1,0.0
+681,1.3.1.3.1.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-02,2026-11-11,8.0,2026-11,1,0.0
+682,1.3.1.3.2,Sistem Maklumat Racun Perosak SISMARP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-11-12,2026-12-02,15.0,2026-11,1,0.0
+683,1.3.1.3.2.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-12,2026-11-18,5.0,2026-11,0,0.0
+684,1.3.1.3.2.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-19,2026-11-25,5.0,2026-11,1,0.0
+685,1.3.1.3.2.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-11-26,2026-12-02,5.0,2026-11,1,0.0
+686,1.3.1.3.3,Sistem Racun Makhluk Perosak Berdaftar,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-03,2026-12-23,15.0,2026-12,1,0.0
+687,1.3.1.3.3.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-03,2026-12-09,5.0,2026-12,0,0.0
+688,1.3.1.3.3.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-10,2026-12-16,5.0,2026-12,1,0.0
+689,1.3.1.3.3.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-17,2026-12-23,5.0,2026-12,1,0.0
+690,1.3.1.3.4,Sistem Jadual Pertama Racun Makhluk Perosak,Projek · PEMBANGUNAN SISTEM,Ringkasan,2026-12-24,2027-01-05,9.0,2026-12,1,0.0
+691,1.3.1.3.4.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-24,2026-12-28,3.0,2026-12,0,0.0
+692,1.3.1.3.4.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2026-12-29,2026-12-31,3.0,2026-12,1,0.0
+693,1.3.1.3.4.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-01,2027-01-05,3.0,2027-01,1,0.0
+694,1.3.1.3.5,Sistem Maklumat Racun Tidak Berdaftar,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-06,2027-01-18,9.0,2027-01,1,0.0
+695,1.3.1.3.5.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-06,2027-01-08,3.0,2027-01,0,0.0
+696,1.3.1.3.5.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-11,2027-01-13,3.0,2027-01,1,0.0
+697,1.3.1.3.5.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-14,2027-01-18,3.0,2027-01,1,0.0
+698,1.3.1.3.6,Sistem e-Lesen LRMP – migrasi data & naik taraf sebagai platform induk,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-01-19,2027-02-19,24.0,2027-01,1,0.0
+699,1.3.1.3.6.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-19,2027-01-28,8.0,2027-01,0,0.0
+700,1.3.1.3.6.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-01-29,2027-02-09,8.0,2027-01,1,0.0
+701,1.3.1.3.6.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-10,2027-02-19,8.0,2027-02,1,0.0
+702,1.3.1.3.7,Sistem Pengurusan Ekshibit,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-02-22,2027-03-04,9.0,2027-02,1,0.0
+703,1.3.1.3.7.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-22,2027-02-24,3.0,2027-02,0,0.0
+704,1.3.1.3.7.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-02-25,2027-03-01,3.0,2027-02,1,0.0
+705,1.3.1.3.7.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-02,2027-03-04,3.0,2027-03,1,0.0
+706,1.3.1.3.8,Sistem myFILE – data penjejak pergerakan fail,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-03-05,2027-03-17,9.0,2027-03,1,0.0
+707,1.3.1.3.8.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-05,2027-03-09,3.0,2027-03,0,0.0
+708,1.3.1.3.8.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-10,2027-03-12,3.0,2027-03,1,0.0
+709,1.3.1.3.8.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-03-15,2027-03-17,3.0,2027-03,1,0.0
+932,1.3.1.4,Pengujian,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-12,2027-06-08,42.0,2027-04,1,0.0
+933,1.3.1.4.1,Penyediaan Master Test Plan (MTP),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-12,2027-04-16,5.0,2027-04,0,0.0
+934,1.3.1.4.1.1,Penyediaan Pelan Induk Ujian (MTP),Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-12,2027-04-16,5.0,2027-04,0,0.0
+935,1.3.1.4.2,Ujian Integrasi Sistem (SIT) – Keseluruhan Sistem,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-19,2027-04-28,8.0,2027-04,1,0.0
+936,1.3.1.4.2.1,Persediaan SIT – data ujian & skrip ujian hardcopy,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-19,2027-04-20,2.0,2027-04,0,0.0
+937,1.3.1.4.2.2,Pelaksanaan SIT,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-21,2027-04-23,3.0,2027-04,1,0.0
+938,1.3.1.4.2.3,Pembetulan ralat SIT & pengesahan semula,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-26,2027-04-27,2.0,2027-04,1,0.0
+939,1.3.1.4.2.4,Laporan SIT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-28,2027-04-28,1.0,2027-04,1,0.0
+940,1.3.1.4.2.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-28,2027-04-28,1.0,2027-04,0,0.0
+941,1.3.1.4.3,Ujian Penerimaan Pengguna (UAT),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-29,2027-05-20,16.0,2027-04,1,0.0
+942,1.3.1.4.3.1,Persediaan UAT – skrip ujian & persekitaran UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-29,2027-05-05,5.0,2027-04,0,0.0
+943,1.3.1.4.3.2,Pelaksanaan UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-06,2027-05-12,5.0,2027-05,1,0.0
+944,1.3.1.4.3.3,Penambahbaikan berdasarkan dapatan UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-13,2027-05-19,5.0,2027-05,1,0.0
+945,1.3.1.4.3.4,Laporan UAT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-05-20,2027-05-20,1.0,2027-05,1,0.0
+946,1.3.1.4.3.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-20,2027-05-20,1.0,2027-05,0,0.0
+947,1.3.1.4.4,Penilaian Tahap Keselamatan (SPA) & Ujian Prestasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-04-29,2027-05-19,15.0,2027-04,1,0.0
+948,1.3.1.4.4.1,Penyediaan dokumen & persediaan SPA,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-04-29,2027-05-03,3.0,2027-04,0,0.0
+949,1.3.1.4.4.2,Penilaian Tahap Keselamatan (SPA) oleh NACSA,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-04,2027-05-12,7.0,2027-05,1,0.0
+950,1.3.1.4.4.3,"Ujian Prestasi (load test, stress test, performance benchmark)",Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-04,2027-05-10,5.0,2027-05,1,0.0
+951,1.3.1.4.4.4,Pembetulan isu keselamatan & prestasi pasca-SPA,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-13,2027-05-19,5.0,2027-05,1,0.0
+952,1.3.1.4.4.5,Laporan SPA & Ujian Prestasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-05-19,2027-05-19,0.0,2027-05,1,0.0
+953,1.3.1.4.4.5.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2027-05-19,2027-05-19,0.0,2027-05,0,0.0
+954,1.3.1.4.5,Ujian Penerimaan Akhir (FAT),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-05-21,2027-06-08,13.0,2027-05,1,0.0
+955,1.3.1.4.5.1,Persediaan FAT – checklist & infrastruktur,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-21,2027-05-24,2.0,2027-05,0,0.0
+956,1.3.1.4.5.2,Pelaksanaan FAT oleh DOA,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-05-25,2027-05-31,5.0,2027-05,1,0.0
+957,1.3.1.4.5.3,Penambahbaikan berdasarkan dapatan FAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-01,2027-06-07,5.0,2027-06,1,0.0
+958,1.3.1.4.5.4,Laporan FAT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-08,2027-06-08,1.0,2027-06,1,0.0
+959,1.3.1.4.5.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-08,2027-06-08,1.0,2027-06,0,0.0
+797,1.3.1.5,Latihan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-08,2027-06-18,8.0,2027-06,1,0.0
+798,1.3.1.5.1,Latihan Pengguna,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-08,2027-06-18,8.0,2027-06,0,0.0
+799,1.3.1.5.1.1,Latihan Pengguna Akhir (End-User Training),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-08,2027-06-18,8.0,2027-06,0,0.0
+800,1.3.1.5.1.1.1,Persediaan bahan latihan & modul pengguna,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-09,2027-06-11,3.0,2027-06,0,0.0
+801,1.3.1.5.1.1.2,Sesi latihan pengguna sistem: kumpulan Industri RMP,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-14,2027-06-18,5.0,2027-06,1,0.0
+803,1.3.1.5.1.1.3,Laporan latihan pengguna akhir,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-08,2027-06-08,0.0,2027-06,0,0.0
+804,1.3.1.5.1.1.3.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2027-06-08,2027-06-08,0.0,2027-06,0,0.0
+805,1.3.1.5.1.2,Latihan Pentadbir Sistem (Admin Training),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-09,2027-06-17,7.0,2027-06,0,0.0
+806,1.3.1.5.1.2.1,Persediaan bahan latihan pentadbir sistem,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-09,2027-06-10,2.0,2027-06,0,0.0
+807,1.3.1.5.1.2.2,Sesi latihan Pentadbir Sistem – Pegawai DOA (BKRPB),Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-11,2027-06-17,5.0,2027-06,1,0.0
+808,1.3.1.5.1.2.3,Laporan latihan pentadbir sistem,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-17,2027-06-17,0.0,2027-06,1,0.0
+809,1.3.1.5.1.2.3.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2027-06-17,2027-06-17,0.0,2027-06,0,0.0
+831,1.3.1.6,Pemasangan + Go Live,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-18,2027-07-14,18.0,2027-06,1,0.0
+816,1.3.1.6.1,Pemasangan & Cut-Over,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-21,2027-07-14,18.0,2027-06,0,0.0
+817,1.3.1.6.1.1,Konfigurasi & pengujian persekitaran produksi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-21,2027-06-25,5.0,2027-06,0,0.0
+818,1.3.1.6.1.2,Pelan cut-over & checklist Go-Live,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-28,2027-06-30,3.0,2027-06,1,0.0
+819,1.3.1.6.1.3,Pelaksanaan cut-over – pemindahan data produksi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-01,2027-07-07,5.0,2027-07,1,0.0
+820,1.3.1.6.1.4,Parallel run & pemantauan pasca cut-over,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-08,2027-07-14,5.0,2027-07,1,0.0
+823,1.3.1.6.2,GO LIVE,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-18,2027-06-28,6.0,2027-06,0,0.0
+824,1.3.1.6.2.1,Pelan & checklist Go-Live akhir,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-21,2027-06-22,2.0,2027-06,0,0.0
+825,1.3.1.6.2.2,Pelancaran rasmi sistem myLRMP,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-23,2027-06-23,1.0,2027-06,1,0.0
+826,1.3.1.6.2.3,Pemantauan Go-Live – 24 jam pertama,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-06-24,2027-06-28,3.0,2027-06,1,0.0
+828,1.3.1.6.2.4,★ GO LIVE myLRMP  - Fasa 1,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-06-18,2027-06-18,0.0,2027-06,0,0.0
+829,1.3.1.6.2.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2027-06-18,2027-06-18,0.0,2027-06,0,0.0
+225,1.3.2,Fasa 2,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2028-09-08,302.0,2027-07,1,0.0
+833,1.3.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2028-06-06,234.0,2027-07,0,0.0
+226,1.3.2.1.1,Modul Baja,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2027-09-21,49.0,2027-07,0,0.0
+227,1.3.2.1.1.1,Permohonan Iklan Baharu – Biasa,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2027-07-30,12.0,2027-07,0,0.0
+228,1.3.2.1.1.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-15,2027-07-28,10.0,2027-07,0,0.0
+229,1.3.2.1.1.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-29,2027-07-30,2.0,2027-07,1,0.0
+230,1.3.2.1.1.2,Permohonan Iklan Baharu – Fast Track,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-08-02,2027-08-11,8.0,2027-08,1,0.0
+231,1.3.2.1.1.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-02,2027-08-09,6.0,2027-08,0,0.0
+232,1.3.2.1.1.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-10,2027-08-11,2.0,2027-08,1,0.0
+233,1.3.2.1.1.3,Pembaharuan Sijil Iklan produk RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-08-12,2027-08-23,8.0,2027-08,1,0.0
+234,1.3.2.1.1.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-12,2027-08-19,6.0,2027-08,0,0.0
+235,1.3.2.1.1.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-20,2027-08-23,2.0,2027-08,1,0.0
+236,1.3.2.1.1.4,Pemantauan Iklan produk RMP di pasaran,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-08-24,2027-08-31,6.0,2027-08,1,0.0
+237,1.3.2.1.1.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-24,2027-08-27,4.0,2027-08,0,0.0
+238,1.3.2.1.1.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-30,2027-08-31,2.0,2027-08,1,0.0
+239,1.3.2.1.1.5,Penggantungan & Pembatalan Sijil Pengiklanan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-01,2027-09-08,6.0,2027-09,1,0.0
+240,1.3.2.1.1.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-01,2027-09-06,4.0,2027-09,0,0.0
+241,1.3.2.1.1.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-07,2027-09-08,2.0,2027-09,1,0.0
+242,1.3.2.1.1.6,"Laporan & profail iklan / data statistik (senarai, status, fi)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-09,2027-09-15,5.0,2027-09,1,0.0
+243,1.3.2.1.1.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-09,2027-09-13,3.0,2027-09,0,0.0
+244,1.3.2.1.1.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-14,2027-09-15,2.0,2027-09,1,0.0
+245,1.3.2.1.1.7,Ujian unit keseluruhan modul e-Iklan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-16,2027-09-21,4.0,2027-09,1,0.0
+246,1.3.2.1.1.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-16,2027-09-17,2.0,2027-09,0,0.0
+247,1.3.2.1.1.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-20,2027-09-21,2.0,2027-09,1,0.0
+248,1.3.2.1.2,Modul e-Import (baki submodul),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-22,2027-12-10,58.0,2027-09,1,0.0
+249,1.3.2.1.2.1,Permit Import R&D – permohonan & kelulusan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-22,2027-10-07,12.0,2027-09,0,0.0
+250,1.3.2.1.2.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-22,2027-10-05,10.0,2027-09,0,0.0
+251,1.3.2.1.2.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-06,2027-10-07,2.0,2027-10,1,0.0
+252,1.3.2.1.2.2,Pemantauan Permit Import R&D,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-08,2027-10-19,8.0,2027-10,1,0.0
+253,1.3.2.1.2.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-08,2027-10-15,6.0,2027-10,0,0.0
+254,1.3.2.1.2.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-18,2027-10-19,2.0,2027-10,1,0.0
+255,1.3.2.1.2.3,Penggantungan & Pembatalan Permit Import R&D,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-20,2027-10-27,6.0,2027-10,1,0.0
+256,1.3.2.1.2.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-20,2027-10-25,4.0,2027-10,0,0.0
+257,1.3.2.1.2.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-26,2027-10-27,2.0,2027-10,1,0.0
+258,1.3.2.1.2.4,Surat Sokongan Eksport RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-28,2027-11-08,8.0,2027-10,1,0.0
+259,1.3.2.1.2.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-28,2027-11-04,6.0,2027-10,0,0.0
+260,1.3.2.1.2.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-05,2027-11-08,2.0,2027-11,1,0.0
+261,1.3.2.1.2.5,Semakan protokol kajian efikasi & residu bagi Permit Import R&D,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-09,2027-11-16,6.0,2027-11,1,0.0
+262,1.3.2.1.2.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-09,2027-11-12,4.0,2027-11,0,0.0
+263,1.3.2.1.2.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-15,2027-11-16,2.0,2027-11,1,0.0
+264,1.3.2.1.2.6,Pertanyaan Perawis Aktif,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-17,2027-11-23,5.0,2027-11,1,0.0
+265,1.3.2.1.2.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-17,2027-11-19,3.0,2027-11,0,0.0
+266,1.3.2.1.2.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-22,2027-11-23,2.0,2027-11,1,0.0
+267,1.3.2.1.2.7,Pautan ke Sistem DagangNet JKDM (https://newepermit2.dagangnet.com.my),Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-24,2027-11-29,4.0,2027-11,1,0.0
+268,1.3.2.1.2.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-24,2027-11-25,2.0,2027-11,0,0.0
+269,1.3.2.1.2.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-26,2027-11-29,2.0,2027-11,1,0.0
+270,1.3.2.1.2.8,Laporan & data statistik e-Import,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-30,2027-12-06,5.0,2027-11,1,0.0
+271,1.3.2.1.2.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-30,2027-12-02,3.0,2027-11,0,0.0
+272,1.3.2.1.2.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-03,2027-12-06,2.0,2027-12,1,0.0
+273,1.3.2.1.2.9,Ujian unit keseluruhan modul e-Import,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-07,2027-12-10,4.0,2027-12,1,0.0
+274,1.3.2.1.2.9.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-07,2027-12-08,2.0,2027-12,0,0.0
+275,1.3.2.1.2.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-09,2027-12-10,2.0,2027-12,1,0.0
+276,1.3.2.1.3,Modul e-Iklan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-13,2028-03-20,71.0,2027-12,1,0.0
+277,1.3.2.1.3.1,e-Exam – Pengendalian peperiksaan PAL & APAL secara online,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-13,2027-12-28,12.0,2027-12,0,0.0
+278,1.3.2.1.3.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-13,2027-12-24,10.0,2027-12,0,0.0
+279,1.3.2.1.3.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-27,2027-12-28,2.0,2027-12,1,0.0
+280,1.3.2.1.3.2,e-Exam – Bank soalan & pengurusan keputusan peperiksaan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-29,2028-01-07,8.0,2027-12,1,0.0
+281,1.3.2.1.3.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-29,2028-01-05,6.0,2027-12,0,0.0
+282,1.3.2.1.3.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-06,2028-01-07,2.0,2028-01,1,0.0
+283,1.3.2.1.3.3,e-HTP – Surat Kebenaran Pembelian Racun Makhluk Perosak Terhad (RMPT),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-10,2028-01-21,10.0,2028-01,1,0.0
+284,1.3.2.1.3.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-10,2028-01-19,8.0,2028-01,0,0.0
+285,1.3.2.1.3.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-20,2028-01-21,2.0,2028-01,1,0.0
+286,1.3.2.1.3.4,e-Premis – Laporan inventori & penggunaan produk PCO/Fumigan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-24,2028-02-02,8.0,2028-01,1,0.0
+287,1.3.2.1.3.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-24,2028-01-31,6.0,2028-01,0,0.0
+288,1.3.2.1.3.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-01,2028-02-02,2.0,2028-02,1,0.0
+289,1.3.2.1.3.5,e-PCO – Lesen Pengendali Kawalan Makhluk Perosak (PCO) kategori pertanian baharu,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-03,2028-02-18,12.0,2028-02,1,0.0
+290,1.3.2.1.3.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-03,2028-02-16,10.0,2028-02,0,0.0
+291,1.3.2.1.3.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-17,2028-02-18,2.0,2028-02,1,0.0
+292,1.3.2.1.3.6,e-PCO – Lesen Pemakai RMP (PA) & Lesen Pembantu Pemakai RMP (APA),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-21,2028-03-03,10.0,2028-02,1,0.0
+293,1.3.2.1.3.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-21,2028-03-01,8.0,2028-02,0,0.0
+294,1.3.2.1.3.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-02,2028-03-03,2.0,2028-03,1,0.0
+295,1.3.2.1.3.7,"Laporan & data statistik e-Lesen (senarai calon, keputusan, fi lesen)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-06,2028-03-13,6.0,2028-03,1,0.0
+296,1.3.2.1.3.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-06,2028-03-09,4.0,2028-03,0,0.0
+297,1.3.2.1.3.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-10,2028-03-13,2.0,2028-03,1,0.0
+298,1.3.2.1.3.8,Ujian unit keseluruhan modul e-Lesen,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-14,2028-03-20,5.0,2028-03,1,0.0
+299,1.3.2.1.3.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-14,2028-03-16,3.0,2028-03,0,0.0
+300,1.3.2.1.3.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-17,2028-03-20,2.0,2028-03,1,0.0
+314,1.3.2.1.4,Modul i-Monitoring – Penguatkuasaan & Pemantauan Lapangan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2027-11-12,87.0,2027-07,0,0.0
+315,1.3.2.1.4.1,e-Serbu – Rekod aktiviti serbuan & senarai bongkar selepas serbuan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-15,2027-07-28,10.0,2027-07,0,0.0
+316,1.3.2.1.4.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-15,2027-07-26,8.0,2027-07,0,0.0
+317,1.3.2.1.4.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-27,2027-07-28,2.0,2027-07,1,0.0
+318,1.3.2.1.4.2,e-Siasat – Penyediaan kertas siasatan (IP) bagi penguatkuasaan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-07-29,2027-08-11,10.0,2027-07,1,0.0
+319,1.3.2.1.4.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-07-29,2027-08-09,8.0,2027-07,0,0.0
+320,1.3.2.1.4.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-10,2027-08-11,2.0,2027-08,1,0.0
+321,1.3.2.1.4.3,"e-Dakwa – Pengurusan kes pendakwaan, rekod & profail OKS",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-08-12,2027-08-25,10.0,2027-08,1,0.0
+322,1.3.2.1.4.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-12,2027-08-23,8.0,2027-08,0,0.0
+323,1.3.2.1.4.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-24,2027-08-25,2.0,2027-08,1,0.0
+324,1.3.2.1.4.4,e-PRM – Post Registration Monitoring: pemantauan produk di lapangan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-08-26,2027-09-08,10.0,2027-08,1,0.0
+325,1.3.2.1.4.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-08-26,2027-09-06,8.0,2027-08,0,0.0
+326,1.3.2.1.4.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-07,2027-09-08,2.0,2027-09,1,0.0
+327,1.3.2.1.4.5,"e-Ekshibit – Pengurusan rekod bahan ekshibit, inventori, stok masuk/keluar & pelupusan",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-09,2027-09-22,10.0,2027-09,1,0.0
+328,1.3.2.1.4.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-09,2027-09-20,8.0,2027-09,0,0.0
+329,1.3.2.1.4.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-21,2027-09-22,2.0,2027-09,1,0.0
+330,1.3.2.1.4.6,"e-Warta – Senarai pindaan akta, kaedah, peraturan, perintah pengecualian & profail PYDK/PP",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-23,2027-10-04,8.0,2027-09,1,0.0
+331,1.3.2.1.4.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-23,2027-09-30,6.0,2027-09,0,0.0
+332,1.3.2.1.4.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-01,2027-10-04,2.0,2027-10,1,0.0
+333,1.3.2.1.4.7,e-Baja – Pendaftaran produk baja & pangkalan data lokasi premis/kilang,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-05,2027-10-18,10.0,2027-10,1,0.0
+334,1.3.2.1.4.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-05,2027-10-14,8.0,2027-10,0,0.0
+335,1.3.2.1.4.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-15,2027-10-18,2.0,2027-10,1,0.0
+336,1.3.2.1.4.8,"Pemetaan (GIS Map): Taburan Stor Ekshibit, Kes Serbuan, Pelesenan, Trend Keracunan",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-19,2027-10-28,8.0,2027-10,1,0.0
+337,1.3.2.1.4.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-19,2027-10-26,6.0,2027-10,0,0.0
+338,1.3.2.1.4.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-27,2027-10-28,2.0,2027-10,1,0.0
+339,1.3.2.1.4.9,"Laporan & statistik i-Monitoring (serbuan, siasatan, pendakwaan, rekod rampasan)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-29,2027-11-05,6.0,2027-10,1,0.0
+340,1.3.2.1.4.9.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-29,2027-11-03,4.0,2027-10,0,0.0
+341,1.3.2.1.4.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-04,2027-11-05,2.0,2027-11,1,0.0
+342,1.3.2.1.4.10,Ujian unit keseluruhan modul i-Monitoring,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-08,2027-11-12,5.0,2027-11,1,0.0
+343,1.3.2.1.4.10.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-08,2027-11-10,3.0,2027-11,0,0.0
+344,1.3.2.1.4.10.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-11,2027-11-12,2.0,2027-11,1,0.0
+345,1.3.2.1.5,Modul i-Surveillance,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-15,2028-03-10,85.0,2027-11,1,0.0
+346,1.3.2.1.5.1,e-Directory – Maklumat lokasi pejabat & pegawai BKRPB,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-15,2027-11-19,5.0,2027-11,0,0.0
+347,1.3.2.1.5.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-15,2027-11-17,3.0,2027-11,0,0.0
+348,1.3.2.1.5.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-18,2027-11-19,2.0,2027-11,1,0.0
+349,1.3.2.1.5.2,e-Pay – Pembayaran online bagi semua urusan RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-22,2027-12-14,17.0,2027-11,1,0.0
+350,1.3.2.1.5.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-22,2027-12-10,15.0,2027-11,0,0.0
+351,1.3.2.1.5.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-13,2027-12-14,2.0,2027-12,1,0.0
+352,1.3.2.1.5.3,"myMesyuarat – Pengurusan mesyuarat digital (folder, kertas kerja, pembentangan, dokumen)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-15,2027-12-28,10.0,2027-12,1,0.0
+353,1.3.2.1.5.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-15,2027-12-24,8.0,2027-12,0,0.0
+354,1.3.2.1.5.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-27,2027-12-28,2.0,2027-12,1,0.0
+355,1.3.2.1.5.4,"myRepositori – Perpustakaan digital (profil produk, pekeliling, akta, garis panduan, SOP)",Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-29,2028-01-11,10.0,2027-12,1,0.0
+356,1.3.2.1.5.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-29,2028-01-07,8.0,2027-12,0,0.0
+357,1.3.2.1.5.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-10,2028-01-11,2.0,2028-01,1,0.0
+358,1.3.2.1.5.5,"e-Price – Pangkalan data harga, ketersediaan stok & lokasi premis racun dan baja",Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-12,2028-01-21,8.0,2028-01,1,0.0
+359,1.3.2.1.5.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-12,2028-01-19,6.0,2028-01,0,0.0
+360,1.3.2.1.5.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-20,2028-01-21,2.0,2028-01,1,0.0
+361,1.3.2.1.5.6,e-Complaint – Sistem aduan & cadangan dari orang awam,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-24,2028-02-02,8.0,2028-01,1,0.0
+362,1.3.2.1.5.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-24,2028-01-31,6.0,2028-01,0,0.0
+363,1.3.2.1.5.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-01,2028-02-02,2.0,2028-02,1,0.0
+364,1.3.2.1.5.7,myFile – Sistem penjejak pergerakan fail (integrasi sistem sedia ada),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-03,2028-02-10,6.0,2028-02,1,0.0
+365,1.3.2.1.5.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-03,2028-02-08,4.0,2028-02,0,0.0
+366,1.3.2.1.5.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-09,2028-02-10,2.0,2028-02,1,0.0
+367,1.3.2.1.5.8,e-Info – Laporan aktiviti peringkat negeri oleh KU Negeri & maklumat teknikal RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-11,2028-02-18,6.0,2028-02,1,0.0
+368,1.3.2.1.5.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-11,2028-02-16,4.0,2028-02,0,0.0
+369,1.3.2.1.5.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-17,2028-02-18,2.0,2028-02,1,0.0
+370,1.3.2.1.5.9,e-Consult – Pengurusan temujanji khidmat nasihat bersemuka,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-21,2028-02-25,5.0,2028-02,1,0.0
+371,1.3.2.1.5.9.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-21,2028-02-23,3.0,2028-02,0,0.0
+372,1.3.2.1.5.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-24,2028-02-25,2.0,2028-02,1,0.0
+373,1.3.2.1.5.10,e-Calculator – Kalkulator pengiraan kadar/dos racun untuk petani & orang awam,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-28,2028-03-03,5.0,2028-02,1,0.0
+374,1.3.2.1.5.10.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-28,2028-03-01,3.0,2028-02,0,0.0
+375,1.3.2.1.5.10.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-02,2028-03-03,2.0,2028-03,1,0.0
+376,1.3.2.1.5.11,Ujian unit keseluruhan modul i-Services,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-06,2028-03-10,5.0,2028-03,1,0.0
+377,1.3.2.1.5.11.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-06,2028-03-08,3.0,2028-03,0,0.0
+378,1.3.2.1.5.11.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-09,2028-03-10,2.0,2028-03,1,0.0
+379,1.3.2.1.6,Aplikasi Mudah Alih (Hybrid – Android & iOS),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-13,2028-06-06,62.0,2028-03,1,0.0
+380,1.3.2.1.6.1,Jejak status permohonan secara real-time,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-13,2028-03-20,6.0,2028-03,0,0.0
+381,1.3.2.1.6.1.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-13,2028-03-16,4.0,2028-03,0,0.0
+382,1.3.2.1.6.1.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-17,2028-03-20,2.0,2028-03,1,0.0
+383,1.3.2.1.6.2,Portal semakan klien,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-21,2028-03-28,6.0,2028-03,1,0.0
+384,1.3.2.1.6.2.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-21,2028-03-24,4.0,2028-03,0,0.0
+385,1.3.2.1.6.2.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-27,2028-03-28,2.0,2028-03,1,0.0
+386,1.3.2.1.6.3,Sokongan pemantauan lapangan – QR code papar maklumat produk,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-03-29,2028-04-07,8.0,2028-03,1,0.0
+387,1.3.2.1.6.3.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-03-29,2028-04-05,6.0,2028-03,0,0.0
+388,1.3.2.1.6.3.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-06,2028-04-07,2.0,2028-04,1,0.0
+389,1.3.2.1.6.4,Dashboard statistik & laporan maklumat RMP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-04-10,2028-04-17,6.0,2028-04,1,0.0
+390,1.3.2.1.6.4.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-10,2028-04-13,4.0,2028-04,0,0.0
+391,1.3.2.1.6.4.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-14,2028-04-17,2.0,2028-04,1,0.0
+392,1.3.2.1.6.5,Kalkulator Kadar/Dos Racun untuk petani/orang awam,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-04-18,2028-04-24,5.0,2028-04,1,0.0
+393,1.3.2.1.6.5.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-18,2028-04-20,3.0,2028-04,0,0.0
+394,1.3.2.1.6.5.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-21,2028-04-24,2.0,2028-04,1,0.0
+395,1.3.2.1.6.6,"Notifikasi push – status permohonan, kelulusan, peringatan tamat tempoh",Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-04-25,2028-05-02,6.0,2028-04,1,0.0
+396,1.3.2.1.6.6.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-04-25,2028-04-28,4.0,2028-04,0,0.0
+397,1.3.2.1.6.6.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-01,2028-05-02,2.0,2028-05,1,0.0
+398,1.3.2.1.6.7,Geolocation – rekod koordinat lokasi syarikat & perancangan pemeriksaan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-05-03,2028-05-09,5.0,2028-05,1,0.0
+399,1.3.2.1.6.7.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-03,2028-05-05,3.0,2028-05,0,0.0
+400,1.3.2.1.6.7.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-08,2028-05-09,2.0,2028-05,1,0.0
+401,1.3.2.1.6.8,"QR code generator dalam sijil, permit & label RMP",Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-05-10,2028-05-16,5.0,2028-05,1,0.0
+402,1.3.2.1.6.8.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-10,2028-05-12,3.0,2028-05,0,0.0
+403,1.3.2.1.6.8.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-15,2028-05-16,2.0,2028-05,1,0.0
+404,1.3.2.1.6.9,Sokongan offline asas (mode lapangan tanpa internet),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-05-17,2028-05-23,5.0,2028-05,1,0.0
+405,1.3.2.1.6.9.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-17,2028-05-19,3.0,2028-05,0,0.0
+406,1.3.2.1.6.9.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-22,2028-05-23,2.0,2028-05,1,0.0
+407,1.3.2.1.6.10,Pengujian cross-platform Android & iOS,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-05-24,2028-05-30,5.0,2028-05,1,0.0
+408,1.3.2.1.6.10.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-24,2028-05-26,3.0,2028-05,0,0.0
+409,1.3.2.1.6.10.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-29,2028-05-30,2.0,2028-05,1,0.0
+410,1.3.2.1.6.11,Ujian unit & integrasi aplikasi mudah alih,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-05-31,2028-06-06,5.0,2028-05,1,0.0
+411,1.3.2.1.6.11.1,Pembangunan,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-05-31,2028-06-02,3.0,2028-05,0,0.0
+412,1.3.2.1.6.11.2,Ujian unit,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-05,2028-06-06,2.0,2028-06,1,0.0
+643,1.3.2.2,Integrasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-13,2028-02-28,56.0,2027-12,1,0.0
+735,1.3.2.2.1,Integrasi myToxinSign – tanda keracunan perawis aktif,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-13,2027-12-28,12.0,2027-12,0,0.0
+736,1.3.2.2.1.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-13,2027-12-20,6.0,2027-12,0,0.0
+737,1.3.2.2.1.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-21,2027-12-28,6.0,2027-12,1,0.0
+738,1.3.2.2.2,Integrasi myMRL – had maksimum residu mengikut komoditi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-29,2028-01-13,12.0,2027-12,1,0.0
+739,1.3.2.2.2.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-29,2028-01-05,6.0,2027-12,0,0.0
+740,1.3.2.2.2.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-06,2028-01-13,6.0,2028-01,1,0.0
+741,1.3.2.2.3,Integrasi iLatihan DOA – pengurusan latihan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-14,2028-01-27,10.0,2028-01,1,0.0
+742,1.3.2.2.3.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-14,2028-01-20,5.0,2028-01,0,0.0
+743,1.3.2.2.3.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-21,2028-01-27,5.0,2028-01,1,0.0
+744,1.3.2.2.4,Integrasi Reslab – sistem analisis makmal,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-01-28,2028-02-14,12.0,2028-01,1,0.0
+745,1.3.2.2.4.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-28,2028-02-04,6.0,2028-01,0,0.0
+746,1.3.2.2.4.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-07,2028-02-14,6.0,2028-02,1,0.0
+747,1.3.2.2.5,Integrasi DagangNet JKDM – permit import online,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-15,2028-02-28,10.0,2028-02,1,0.0
+748,1.3.2.2.5.1,Penyediaan API & persekitaran integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-15,2028-02-21,5.0,2028-02,0,0.0
+749,1.3.2.2.5.2,Pembangunan & ujian integrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-22,2028-02-28,5.0,2028-02,1,0.0
+751,1.3.2.3,Migrasi,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-22,2028-02-28,114.0,2027-09,1,0.0
+752,1.3.2.3.1,myPesticide – data pendaftaran produk & penilaian teknikal,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-09-22,2027-10-25,24.0,2027-09,0,0.0
+753,1.3.2.3.1.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-09-22,2027-10-01,8.0,2027-09,0,0.0
+754,1.3.2.3.1.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-04,2027-10-13,8.0,2027-10,1,0.0
+755,1.3.2.3.1.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-14,2027-10-25,8.0,2027-10,1,0.0
+756,1.3.2.3.2,Sistem Maklumat Racun Perosak SISMARP,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-10-26,2027-11-15,15.0,2027-10,1,0.0
+757,1.3.2.3.2.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-10-26,2027-11-01,5.0,2027-10,0,0.0
+758,1.3.2.3.2.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-02,2027-11-08,5.0,2027-11,1,0.0
+759,1.3.2.3.2.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-09,2027-11-15,5.0,2027-11,1,0.0
+760,1.3.2.3.3,Sistem Racun Makhluk Perosak Berdaftar,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-11-16,2027-12-06,15.0,2027-11,1,0.0
+761,1.3.2.3.3.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-16,2027-11-22,5.0,2027-11,0,0.0
+762,1.3.2.3.3.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-23,2027-11-29,5.0,2027-11,1,0.0
+763,1.3.2.3.3.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-11-30,2027-12-06,5.0,2027-11,1,0.0
+764,1.3.2.3.4,Sistem Jadual Pertama Racun Makhluk Perosak,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-07,2027-12-17,9.0,2027-12,1,0.0
+765,1.3.2.3.4.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-07,2027-12-09,3.0,2027-12,0,0.0
+766,1.3.2.3.4.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-10,2027-12-14,3.0,2027-12,1,0.0
+767,1.3.2.3.4.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-15,2027-12-17,3.0,2027-12,1,0.0
+768,1.3.2.3.5,Sistem Maklumat Racun Tidak Berdaftar,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-20,2027-12-30,9.0,2027-12,1,0.0
+769,1.3.2.3.5.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-20,2027-12-22,3.0,2027-12,0,0.0
+770,1.3.2.3.5.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-23,2027-12-27,3.0,2027-12,1,0.0
+771,1.3.2.3.5.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-28,2027-12-30,3.0,2027-12,1,0.0
+772,1.3.2.3.6,Sistem e-Lesen LRMP – migrasi data & naik taraf sebagai platform induk,Projek · PEMBANGUNAN SISTEM,Ringkasan,2027-12-31,2028-02-02,24.0,2027-12,1,0.0
+773,1.3.2.3.6.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2027-12-31,2028-01-11,8.0,2027-12,0,0.0
+774,1.3.2.3.6.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-12,2028-01-21,8.0,2028-01,1,0.0
+775,1.3.2.3.6.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-01-24,2028-02-02,8.0,2028-01,1,0.0
+776,1.3.2.3.7,Sistem Pengurusan Ekshibit,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-03,2028-02-15,9.0,2028-02,1,0.0
+777,1.3.2.3.7.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-03,2028-02-07,3.0,2028-02,0,0.0
+778,1.3.2.3.7.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-08,2028-02-10,3.0,2028-02,1,0.0
+779,1.3.2.3.7.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-11,2028-02-15,3.0,2028-02,1,0.0
+780,1.3.2.3.8,Sistem myFILE – data penjejak pergerakan fail,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-02-16,2028-02-28,9.0,2028-02,1,0.0
+781,1.3.2.3.8.1,Analisis & pemetaan data sumber,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-16,2028-02-18,3.0,2028-02,0,0.0
+782,1.3.2.3.8.2,Pembangunan skrip migrasi & ETL,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-21,2028-02-23,3.0,2028-02,1,0.0
+783,1.3.2.3.8.3,Ujian & pengesahan data migrasi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-02-24,2028-02-28,3.0,2028-02,1,0.0
+989,1.3.2.4,Pengujian,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-06-07,2028-08-03,42.0,2028-06,1,0.0
+990,1.3.2.4.1,Penyediaan Master Test Plan (MTP),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-06-07,2028-06-13,5.0,2028-06,0,0.0
+991,1.3.2.4.1.1,Penyediaan Pelan Induk Ujian (MTP),Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-07,2028-06-13,5.0,2028-06,0,0.0
+992,1.3.2.4.2,Ujian Integrasi Sistem (SIT) – Keseluruhan Sistem,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-06-14,2028-06-23,8.0,2028-06,1,0.0
+993,1.3.2.4.2.1,Persediaan SIT – data ujian & skrip ujian hardcopy,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-14,2028-06-15,2.0,2028-06,0,0.0
+994,1.3.2.4.2.2,Pelaksanaan SIT,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-16,2028-06-20,3.0,2028-06,1,0.0
+995,1.3.2.4.2.3,Pembetulan ralat SIT & pengesahan semula,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-21,2028-06-22,2.0,2028-06,1,0.0
+996,1.3.2.4.2.4,Laporan SIT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-06-23,2028-06-23,1.0,2028-06,1,0.0
+997,1.3.2.4.2.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-23,2028-06-23,1.0,2028-06,0,0.0
+998,1.3.2.4.3,Ujian Penerimaan Pengguna (UAT),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-06-26,2028-07-17,16.0,2028-06,1,0.0
+999,1.3.2.4.3.1,Persediaan UAT – skrip ujian & persekitaran UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-06-26,2028-06-30,5.0,2028-06,0,0.0
+1000,1.3.2.4.3.2,Pelaksanaan UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-03,2028-07-07,5.0,2028-07,1,0.0
+1001,1.3.2.4.3.3,Penambahbaikan berdasarkan dapatan UAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-10,2028-07-14,5.0,2028-07,1,0.0
+1002,1.3.2.4.3.4,Laporan UAT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-07-17,2028-07-17,1.0,2028-07,1,0.0
+1003,1.3.2.4.3.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-17,2028-07-17,1.0,2028-07,0,0.0
+1011,1.3.2.4.4,Ujian Penerimaan Akhir (FAT),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-07-18,2028-08-03,13.0,2028-07,1,0.0
+1012,1.3.2.4.4.1,Persediaan FAT – checklist & infrastruktur,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-18,2028-07-19,2.0,2028-07,0,0.0
+1013,1.3.2.4.4.2,Pelaksanaan FAT oleh DOA,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-20,2028-07-26,5.0,2028-07,1,0.0
+1014,1.3.2.4.4.3,Penambahbaikan berdasarkan dapatan FAT,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-07-27,2028-08-02,5.0,2028-07,1,0.0
+1015,1.3.2.4.4.4,Laporan FAT,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-03,2028-08-03,1.0,2028-08,1,0.0
+1016,1.3.2.4.4.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-03,2028-08-03,1.0,2028-08,0,0.0
+834,1.3.2.5,Latihan,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-03,2028-08-15,8.0,2028-08,1,0.0
+835,1.3.2.5.1,Latihan Pengguna,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-03,2028-08-15,8.0,2028-08,0,0.0
+836,1.3.2.5.1.1,Latihan Pengguna Akhir (End-User Training),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-03,2028-08-15,8.0,2028-08,0,0.0
+837,1.3.2.5.1.1.1,Persediaan bahan latihan & modul pengguna,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-04,2028-08-08,3.0,2028-08,0,0.0
+838,1.3.2.5.1.1.2,Sesi latihan pengguna sistem: kumpulan Industri RMP,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-09,2028-08-15,5.0,2028-08,1,0.0
+839,1.3.2.5.1.1.3,Laporan latihan pengguna akhir,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-03,2028-08-03,0.0,2028-08,0,0.0
+840,1.3.2.5.1.1.3.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2028-08-03,2028-08-03,0.0,2028-08,0,0.0
+841,1.3.2.5.1.2,Latihan Pentadbir Sistem (Admin Training),Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-04,2028-08-14,7.0,2028-08,0,0.0
+842,1.3.2.5.1.2.1,Persediaan bahan latihan pentadbir sistem,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-04,2028-08-07,2.0,2028-08,0,0.0
+843,1.3.2.5.1.2.2,Sesi latihan Pentadbir Sistem – Pegawai DOA (BKRPB),Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-08,2028-08-14,5.0,2028-08,1,0.0
+844,1.3.2.5.1.2.3,Laporan latihan pentadbir sistem,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-14,2028-08-14,0.0,2028-08,1,0.0
+845,1.3.2.5.1.2.3.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2028-08-14,2028-08-14,0.0,2028-08,0,0.0
+846,1.3.2.6,Pemasangan + Go Live,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-15,2028-09-08,18.0,2028-08,1,0.0
+847,1.3.2.6.1,Pemasangan & Cut-Over,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-16,2028-09-08,18.0,2028-08,0,0.0
+848,1.3.2.6.1.1,Konfigurasi & pengujian persekitaran produksi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-16,2028-08-22,5.0,2028-08,0,0.0
+849,1.3.2.6.1.2,Pelan cut-over & checklist Go-Live,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-23,2028-08-25,3.0,2028-08,1,0.0
+850,1.3.2.6.1.3,Pelaksanaan cut-over – pemindahan data produksi,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-28,2028-09-01,5.0,2028-08,1,0.0
+851,1.3.2.6.1.4,Parallel run & pemantauan pasca cut-over,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-09-04,2028-09-08,5.0,2028-09,1,0.0
+852,1.3.2.6.2,GO LIVE,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-15,2028-08-23,6.0,2028-08,0,0.0
+853,1.3.2.6.2.1,Pelan & checklist Go-Live akhir,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-16,2028-08-17,2.0,2028-08,0,0.0
+854,1.3.2.6.2.2,Pelancaran rasmi sistem myLRMP,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-18,2028-08-18,1.0,2028-08,1,0.0
+855,1.3.2.6.2.3,Pemantauan Go-Live – 24 jam pertama,Projek · PEMBANGUNAN SISTEM,Tugasan,2028-08-21,2028-08-23,3.0,2028-08,1,0.0
+856,1.3.2.6.2.4,★ GO LIVE myLRMP  - Fasa 2,Projek · PEMBANGUNAN SISTEM,Ringkasan,2028-08-15,2028-08-15,0.0,2028-08,0,0.0
+857,1.3.2.6.2.4.1,Sign Off,Projek · PEMBANGUNAN SISTEM,Milestone,2028-08-15,2028-08-15,0.0,2028-08,0,0.0
+886,1.4,Pembekalan perisian SQL Server,Projek · Pembekalan perisian SQL Server,Ringkasan,2026-10-09,2026-12-15,48.0,2026-10,1,0.0
+888,1.4.1,Procument,Projek · Pembekalan perisian SQL Server,Tugasan,2026-10-09,2026-11-05,20.0,2026-10,0,0.0
+890,1.4.2,Penghantaran,Projek · Pembekalan perisian SQL Server,Tugasan,2026-11-06,2026-12-03,20.0,2026-11,1,0.0
+889,1.4.3,DO,Projek · Pembekalan perisian SQL Server,Tugasan,2026-12-04,2026-12-08,3.0,2026-12,1,0.0
+892,1.4.4,Pemasangan,Projek · Pembekalan perisian SQL Server,Tugasan,2026-12-09,2026-12-15,5.0,2026-12,1,0.0
+891,1.4.5,Sign Off,Projek · Pembekalan perisian SQL Server,Milestone,2026-12-15,2026-12-15,0.0,2026-12,1,0.0
+419,1.5,Migrasi data & sistem sedia ada,Projek · Migrasi data & sistem sedia ada,Ringkasan,2028-02-29,2028-03-14,11.0,2028-02,1,0.0
+481,1.5.1,Laporan Migrasi & Integrasi Akhir,Projek · Migrasi data & sistem sedia ada,Ringkasan,2028-02-29,2028-03-14,11.0,2028-02,0,0.0
+601,1.5.1.1,Laporan Migrasi + Integrasi,Projek · Migrasi data & sistem sedia ada,Tugasan,2028-02-29,2028-03-13,10.0,2028-02,0,0.0
+482,1.5.1.2,Sign Off,Projek · Migrasi data & sistem sedia ada,Tugasan,2028-03-14,2028-03-14,1.0,2028-03,1,0.0
+515,1.6,"Pelaksanaan, latihan & pengurusan perubahan","Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-09-11,2028-10-16,26.0,2028-09,1,0.0
+516,1.6.1,Latihan Pengguna,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-09-11,2028-09-20,8.0,2028-09,0,0.0
+528,1.6.1.1,Pemindahan Teknologi & Pengetahuan (TOT),"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-09-11,2028-09-20,8.0,2028-09,0,0.0
+529,1.6.1.1.1,Sesi TOT kepada pasukan ICT DOA – arkitektur & pembangunan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-11,2028-09-13,3.0,2028-09,0,0.0
+530,1.6.1.1.2,Sesi TOT – pengurusan pangkalan data & kod sumber,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-14,2028-09-18,3.0,2028-09,1,0.0
+531,1.6.1.1.3,Serahan dokumentasi teknikal & manual pengguna (soft & hard copy),"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-19,2028-09-20,2.0,2028-09,1,0.0
+532,1.6.1.1.4,Laporan TOT & penerimaan pengetahuan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-09-20,2028-09-20,0.0,2028-09,1,0.0
+533,1.6.1.1.4.1,Sign Off,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Milestone,2028-09-20,2028-09-20,0.0,2028-09,0,0.0
+863,1.6.2,Dokumentasi Keseluruhan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-09-21,2028-10-11,15.0,2028-09,1,0.0
+864,1.6.2.1,"BRS, SRS, SDS versi final (bertanda tangan)","Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+865,1.6.2.2,"Master Test Plan (MTP), Laporan SIT, UAT, SPA/Prestasi, FAT","Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+866,1.6.2.3,Manual Pengguna & Manual Pentadbir Sistem (BM & BI),"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+867,1.6.2.4,Dokumentasi Pangkalan Data (Kamus Data DDSA JDN),"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+868,1.6.2.5,Dokumentasi Spesifikasi Integrasi & API,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+869,1.6.2.6,Dokumentasi Spesifikasi Migrasi Data,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+870,1.6.2.7,Laporan Kemajuan Projek Bulanan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+871,1.6.2.8,Kod sumber dalam repositori Kerajaan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+872,1.6.2.9,Data minimal SQL dump untuk tujuan pemasangan & latihan,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+873,1.6.2.10,Laporan Akhir Projek,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-09-21,2028-10-11,15.0,2028-09,0,0.0
+874,1.6.3,Serahan Projek Akhir,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-10-12,2028-10-16,3.0,2028-10,1,0.0
+875,1.6.3.1,"Penyerahan kod sumber, pangkalan data & dokumentasi lengkap","Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-10-12,2028-10-16,3.0,2028-10,0,0.0
+876,1.6.3.2,Mesyuarat Akhir Penyerahan Projek,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Tugasan,2028-10-12,2028-10-13,2.0,2028-10,0,0.0
+877,1.6.3.3,Sign-Off Projek & Penerimaan Sistem oleh DOA,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Ringkasan,2028-10-13,2028-10-13,0.0,2028-10,1,0.0
+878,1.6.3.3.1,Sign Off,"Projek · Pelaksanaan, latihan & pengurusan perubahan",Milestone,2028-10-13,2028-10-13,0.0,2028-10,0,0.0
+568,1.7,TEMPOH JAMINAN / WARRANTY,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2028-08-04,2029-08-08,264.0,2028-08,1,0.0
+569,1.7.1,Penyelenggaraan Pembetulan (Corrective Maintenance),Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2028-08-04,2029-08-08,264.0,2028-08,0,0.0
+570,1.7.1.1,"SLA Kritikal, Sederhana + Rendah",Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2028-08-04,2029-08-08,264.0,2028-08,0,0.0
+583,1.7.2,Penyelenggaraan Pencegahan (Preventive Maintenance),Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-02-13,2029-06-13,87.0,2029-02,0,0.0
+584,1.7.2.1,PM 1 – Bulan 5,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-02-13,2029-02-14,2.0,2029-02,0,0.0
+585,1.7.2.1.1,Semakan prestasi & optimumkan sistem,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-02-13,2029-02-13,1.0,2029-02,0,0.0
+586,1.7.2.1.2,Kemaskini patch keselamatan,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-02-14,2029-02-14,1.0,2029-02,1,0.0
+587,1.7.2.1.3,Laporan Penyelenggaraan Pencegahan PM 1,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-02-14,2029-02-14,0.0,2029-02,1,0.0
+588,1.7.2.1.3.1,Sign Off,Projek · TEMPOH JAMINAN / WARRANTY,Milestone,2029-02-14,2029-02-14,0.0,2029-02,0,0.0
+589,1.7.2.2,PM 2 – Bulan 10,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-06-12,2029-06-13,2.0,2029-06,0,0.0
+590,1.7.2.2.1,Semakan prestasi & optimumkan sistem,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-06-12,2029-06-12,1.0,2029-06,0,0.0
+591,1.7.2.2.2,Kemaskini patch keselamatan,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-06-13,2029-06-13,1.0,2029-06,1,0.0
+592,1.7.2.2.3,Laporan Penyelenggaraan Pencegahan PM 2,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-06-13,2029-06-13,0.0,2029-06,1,0.0
+593,1.7.2.2.3.1,Sign Off,Projek · TEMPOH JAMINAN / WARRANTY,Milestone,2029-06-13,2029-06-13,0.0,2029-06,0,0.0
+880,1.7.3,PIR,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2028-12-19,2029-06-19,131.0,2028-12,0,0.0
+883,1.7.3.1,PIR 1 - Bulan 3,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2028-12-19,2028-12-19,1.0,2028-12,0,0.0
+882,1.7.3.2,PIR 2 - Bulan 6,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-03-13,2029-03-13,1.0,2029-03,0,0.0
+881,1.7.3.3,PIR 3 - Bulan 10,Projek · TEMPOH JAMINAN / WARRANTY,Tugasan,2029-06-19,2029-06-19,1.0,2029-06,0,0.0
+599,1.7.4,Tamat Tempoh Jaminan,Projek · TEMPOH JAMINAN / WARRANTY,Ringkasan,2029-08-08,2029-08-08,0.0,2029-08,1,0.0
+600,1.7.4.1,Sign-Off Akhir Penutupan Jaminan oleh DOA,Projek · TEMPOH JAMINAN / WARRANTY,Milestone,2029-08-08,2029-08-08,0.0,2029-08,0,0.0
+631,2,Pembayaran,(induk) Pembayaran,Ringkasan,2026-10-30,2029-09-28,760.0,2026-10,0,0.0
+632,2.1,Pengurusan Projek MyLRMP,Pembayaran · Pengurusan Projek MyLRMP,Milestone,2027-03-31,2027-03-31,0.0,2027-03,1,0.0
+633,2.2,Fasa Analisis & Rekabentuk + Prototaip,Pembayaran · Fasa Analisis & Rekabentuk + Prototaip,Milestone,2026-10-30,2026-10-30,0.0,2026-10,1,0.0
+634,2.3,Fasa 1 Pembangunan,Pembayaran · Fasa 1 Pembangunan,Milestone,2027-10-29,2027-10-29,0.0,2027-10,1,0.0
+635,2.4,Fasa 2 Pembangunan,Pembayaran · Fasa 2 Pembangunan,Milestone,2028-10-31,2028-10-31,0.0,2028-10,1,0.0
+636,2.5,"Pembekalan perisian SQL Server (4 unit @97,500)","Pembayaran · Pembekalan perisian SQL Server (4 unit @97,500)",Milestone,2027-06-30,2027-06-30,0.0,2027-06,1,0.0
+637,2.6,Migrasi data & sistem sedia ada,Pembayaran · Migrasi data & sistem sedia ada,Milestone,2028-06-30,2028-06-30,0.0,2028-06,1,0.0
+638,2.7,Penilaian keselamatan (SPA) + ujian prestasi,Pembayaran · Penilaian keselamatan (SPA) + ujian prestasi,Milestone,2028-06-30,2028-06-30,0.0,2028-06,1,0.0
+639,2.8,"Pelaksanaan, latihan & pengurusan perubahan","Pembayaran · Pelaksanaan, latihan & pengurusan perubahan",Milestone,2029-09-28,2029-09-28,0.0,2029-09,1,0.0

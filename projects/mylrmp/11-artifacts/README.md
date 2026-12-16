@@ -14,6 +14,7 @@ Self-contained HTML artifacts and change records for the MyLRMP project. Every f
 | `panduan-aliran-interaktif/` | Interactive single-file flow guide (module / process / actor walk, step links) |
 | `aliran-peranan-board/` | Board data: 14 role lanes, 98 boxes, 219 items |
 | `panduan-sistem/` | Onboarding report for a newcomer: what MyLRMP does, the main flow, prototype status, ADMIN brief — 中文 + Bahasa Melayu toggle |
+| `timeline-v1.8-2026-12-16/` | MyLRMP Timeline v1.8 (.mpp → MPXJ 16.12.1 → MSPDI XML → projplanner schedule.json + validate + dashboard artifact): 630 tugas, 404 daun, 23 milestone, 15 fasa, 2026-06-15 → 2029-09-28 (39.5 bulan), 0 errors |
 | `progress-dashboard-2026-12-15/` | Module progress dashboard artifact (2026-12-15 snapshot): datasets + build script; 95 submodules 66 aktif / 28 separa / 1 belum, 496 DOA questions open |
 | `laporan-kemajuan-admin-2026-12-15/` | Progress report (BM + EN toggle): ADMIN T1–T7 (14 Dec) + «Mega + Stepper» variant (15 Dec), evidence, open items, decisions needed |
 | `status-report-2026-12-14-v0.1.md` | Status report issued 2026-12-14 |
