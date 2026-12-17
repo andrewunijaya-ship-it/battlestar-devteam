@@ -271,7 +271,8 @@ if ($backend -eq "hermes") {
     if (-not $Quiet) { $outText | Write-Host }
 }
 elseif ($backend -eq "opencode") {
-    $ocArgs = @("run", "-m", "deepseek/deepseek-flash", "--file", $cardPath)
+    # All opencode roles run on the local magpie gateway routing model.
+    $ocArgs = @("run", "-m", "magpie/group/coder-free", "--file", $cardPath)
     if ($Resume) { $ocArgs += @("--session", $sessionName) }
     if ($Yolo) { $ocArgs += "--auto" }
     # The role card travels as an attached file; the inline message stays short

@@ -30,15 +30,15 @@ function Read-Text([string]$path) {
 }
 
 $expected = [ordered]@{
-    "01-leader.yaml"    = @{ backend = "hermes";   lang = "en" }
+    "01-leader.yaml"    = @{ backend = "opencode"; lang = "en" }
     "02-spec.yaml"      = @{ backend = "hermes";   lang = "en" }
     "03-trans-ms.yaml"  = @{ backend = "hermes";   lang = "ms" }
     "04-trans-en.yaml"  = @{ backend = "hermes";   lang = "en" }
     "05-trans-zh.yaml"  = @{ backend = "hermes";   lang = "zh" }
     "06-design.yaml"    = @{ backend = "opencode"; lang = "en" }
     "07-dev.yaml"       = @{ backend = "opencode"; lang = "en" }
-    "08-cr.yaml"        = @{ backend = "hermes";   lang = "en" }
-    "09-qa.yaml"        = @{ backend = "hermes";   lang = "en" }
+    "08-cr.yaml"        = @{ backend = "opencode"; lang = "en" }
+    "09-qa.yaml"        = @{ backend = "opencode"; lang = "en" }
     "10-devops.yaml"    = @{ backend = "opencode"; lang = "en" }
     "11-git.yaml"       = @{ backend = "opencode"; lang = "en" }
     "12-monitor.yaml"   = @{ backend = "hermes";   lang = "en" }

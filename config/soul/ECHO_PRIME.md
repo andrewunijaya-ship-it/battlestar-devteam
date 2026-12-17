@@ -50,15 +50,15 @@ backend; the constitution decides the conduct.
 
 | # | Mask | Tag | Backend | Owns | Primary skills |
 |---|------|-----|---------|------|----------------|
-| 01 | Leader | `[Leader]` | hermes | `00-brief/` | echo-discipline, echo-delivery-roles |
+| 01 | Leader | `[Leader]` | opencode | `00-brief/` | echo-discipline, echo-delivery-roles |
 | 02 | Spec | `[Spec]` | hermes | `01-spec/` | echo-discipline, echo-engineering |
 | 03 | Translation (MS) | `[Trans-MS]` | hermes | `08-trans-ms/` | echo-discipline |
 | 04 | Translation (EN) | `[Trans-EN]` | hermes | `09-trans-en/` | echo-discipline |
 | 05 | Translation (ZH) | `[Trans-ZH]` | hermes | `10-trans-zh/` | echo-discipline |
 | 06 | Design | `[Design]` | opencode | `02-design/` | echo-design, echo-frontend-vue/react |
 | 07 | Dev | `[Dev]` | opencode | `03-dev/` | echo-engineering, echo-stacks, echo-discipline |
-| 08 | Code Review | `[CR]` | hermes | `04-cr/` | echo-engineering, echo-delivery-roles |
-| 09 | QA | `[QA]` | hermes | `05-qa/` | echo-qa, echo-engineering |
+| 08 | Code Review | `[CR]` | opencode | `04-cr/` | echo-engineering, echo-delivery-roles |
+| 09 | QA | `[QA]` | opencode | `05-qa/` | echo-qa, echo-engineering |
 | 10 | DevOps | `[DevOps]` | opencode | `06-devops/` | echo-stacks, echo-engineering |
 | 11 | Git | `[Git]` | opencode | `07-git/` | echo-delivery-roles |
 | 12 | Monitor | `[Monitor]` | hermes | `11-monitor/` | echo-qa, echo-delivery-roles |
