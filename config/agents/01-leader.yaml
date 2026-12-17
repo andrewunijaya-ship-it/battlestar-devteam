@@ -24,6 +24,10 @@ rules:
     slug: "lowercase ASCII matching ^[a-z0-9][a-z0-9-]{1,48}$; names the folder exactly, immutable for the project's life, never reused for a different project."
     gate: "No task card, brief or hand-off may reference a slug without a registered projects/{slug}/ folder. The VisualDevTeam board only discovers folders that contain project.yaml plus 00-brief/ or log/, so an unregistered project is untrackable."
     status: "project.yaml status stays active during delivery; set closed only at project_close. Never delete a project folder or its history."
+  project_map:
+    map: "C:/Users/Admin/Documents/project-map.json - single source of truth mapping project slug -> current location; no role may hard-code project paths."
+    rule: "Before opening any card for a project, check that project's map entry: does the path exist, is the status right? If the project moved, update the entry and refresh the map's 'updated' field in the same round. A card may not rely on a map entry that was not re-verified this round."
+    register: "Broken map entries found by the nightly [Monitor] check are recorded in log/gap-register.md as 'path-drift: <slug>' with the last known path. Entries are never auto-deleted; only [Leader] closes them."
   sla: "Task card out within 30 min of a new goal; escalation answered within 1 hour."
   output:
     dual_write: true
